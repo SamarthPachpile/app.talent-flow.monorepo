@@ -79,23 +79,23 @@ export default function ServicesSection() {
       id="services"
       data-section="services"
       data-label="Services"
-      className="w-screen min-h-screen bg-[#f3f3f3] py-12 sm:py-16 overflow-hidden"
+      className="w-screen min-h-screen bg-anti-flash-white py-12 sm:py-16 overflow-hidden"
     >
       {/* Header */}
-      <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-1800px mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-14">
           <div>
-            <p className="text-[#33456b] text-lg sm:text-2xl mb-6 tracking-[-0.02em]">
+            <p className="text-deep-slate-blue text-lg sm:text-2xl mb-6 tracking-neg-1px">
               Our HR CRM Capabilities
             </p>
 
-            <h2 className="text-[#111625] font-light leading-[0.95] tracking-[-0.05em] text-[50px]">
+            <h2 className="text-graviton-dark font-light leading-50px tracking-neg-2px text-50px">
               Explore our software solutions
             </h2>
           </div>
 
           <div className="lg:pt-10 lg:pl-10">
-            <p className="text-[#33456b] text-lg sm:text-xl leading-[1.35] max-w-700px">
+            <p className="text-deep-slate-blue text-lg sm:text-xl max-w-700px">
               Unify candidate applications, smart candidature verification, and employee lifecycle
               management in one high-performance enterprise portal platform.
             </p>
@@ -116,23 +116,23 @@ export default function ServicesSection() {
               key={i}
               whileHover={{ y: -8 }}
               transition={{ duration: 0.35 }}
-              className="group w-360px sm:w-420px h-115 p-30px sm:h-520px bg-[#efeff1] hover:bg-[#ff5a1f] flex flex-col justify-between shrink-0 clip-service transition-colors duration-300 cursor-pointer"
+              className="group w-360px sm:w-420px p-30px sm:h-520px bg-light-grey-card hover:bg-graviton-orange flex flex-col justify-between shrink-0 clip-service transition-colors duration-300 cursor-pointer"
             >
               <div>
-                <h3 className="text-[#111625] group-hover:text-white transition-colors duration-300 text-[35px] leading-[1.05] tracking-[-0.04em] font-light">
+                <h3 className="text-graviton-dark group-hover:text-white transition-colors duration-300 text-35px tracking-neg-1px font-light">
                   {service.title}
                   <br />
                   {service.subtitle}
                 </h3>
 
-                <p className="mt-8 text-[#33456b] group-hover:text-white/90 transition-colors duration-300 text-[18px] leading-[1.35] max-w-300px">
+                <p className="mt-8 text-deep-slate-blue group-hover:text-white/90 transition-colors duration-300 text-18px max-w-300px">
                   {service.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-[#111625] group-hover:text-white transition-colors duration-300 text-[20px]">
+              <div className="flex items-center gap-4 text-graviton-dark group-hover:text-white transition-colors duration-300 text-20px">
                 Learn More
-                <ArrowRight className="w-8 h-8 text-[#ff5a1f] group-hover:text-white transition-all duration-300 group-hover:translate-x-2" />
+                <ArrowRight className="w-8 h-8 text-graviton-orange group-hover:text-white transition-all duration-300 group-hover:translate-x-2" />
               </div>
             </motion.div>
           ))}

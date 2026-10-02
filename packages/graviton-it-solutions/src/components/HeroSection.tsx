@@ -158,21 +158,21 @@ export default function HeroSection() {
       </FloatingIcon>
 
       {/* Content */}
-      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 w-full">
+      <div className="relative z-10 max-w-1400px mx-auto px-4 sm:px-8 w-full">
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center text-xs sm:text-sm uppercase tracking-[0.35em] text-foreground/60 mb-6"
+          className="text-center text-15px sm:text-15px uppercase tracking-5px text-foreground/60 mb-6"
         >
-          HR CRM · Candidate Application Management · Employee Lifecycle Suite
+          Candidate Management · HR CRM · Employee Lifecycle Suite
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[clamp(3rem,8vw,12rem)] leading-[0.9] tracking-[-0.0001em] text-foreground text-center mb-10 sm:mb-12"
+          className="text-120px text-foreground text-center mb-10 sm:mb-12"
         >
           Workforce Intelligence
         </motion.h1>

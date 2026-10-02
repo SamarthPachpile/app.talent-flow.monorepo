@@ -94,10 +94,10 @@ export default function Testimonials() {
         {/* Header */}
         <div className="flex items-end justify-between mb-16 gap-8 flex-wrap">
           <div>
-            <p className="text-11px tracking-[0.28em] uppercase text-orange-500 font-medium mb-3">
+            <p className="text-11px tracking-1px uppercase text-orange-500 font-medium mb-3">
               Employee testimonials
             </p>
-            <h2 className="text-[clamp(36px,5vw,58px)] leading-[1.1] text-[#2f3a4a] font-semibold">
+            <h2 className="text-clamp-testimonials-title text-charcoal-slate font-semibold">
               Hear from <span className="text-orange-500">our people</span>
             </h2>
           </div>
@@ -124,13 +124,13 @@ export default function Testimonials() {
                 {/* Left: Quote */}
                 <div className="px-10 py-16 md:px-16 md:py-20 flex flex-col justify-center">
                   <div
-                    className="text-100px leading-[0.6] text-orange-500 opacity-15 mb-4 select-none"
+                    className="text-100px leading-0.6 text-orange-500 opacity-15 mb-4 select-none"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
                     "
                   </div>
                   <blockquote
-                    className="text-[clamp(20px,2.5vw,32px)] leading-[1.45] text-[#2f3a4a] mb-10"
+                    className="text-clamp-testimonials-quote text-[#2f3a4a] mb-10"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
                     {item.quote} <span className="text-orange-500 italic">{item.highlight}</span>

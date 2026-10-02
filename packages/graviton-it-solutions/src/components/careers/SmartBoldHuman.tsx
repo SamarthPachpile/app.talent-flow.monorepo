@@ -37,17 +37,17 @@ export default function SmartBoldHuman() {
       </div>
 
       {/* CONTENT */}
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 h-full flex flex-col justify-center">
+      <div className="relative z-10 max-w-1400px mx-auto px-6 h-full flex flex-col justify-center">
         <motion.div
           initial={{ y: 60, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-10px sm:text-xs uppercase tracking-[0.35em] text-[#fcfcfc]">
+          <p className="text-10px sm:text-xs uppercase tracking-1px text-[#fcfcfc]">
             The Tapasys Group Company
           </p>
 
-          <h2 className="text-[3rem] sm:text-[5rem] lg:text-[10rem] font-semibold text-white leading-[0.95] tracking-[-0.03em]">
+          <h2 className="text-3rem sm:text-5rem lg:text-10rem font-semibold text-white leading-0.95 tracking-neg-1px">
             Make <span className="text-white/80">Bold</span> Human
           </h2>
         </motion.div>

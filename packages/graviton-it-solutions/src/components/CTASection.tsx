@@ -44,11 +44,11 @@ export const CTASection: React.FC<CTASectionProps> = ({
           ) : (
             <a
               href={buttonHref}
-              className="flex items-center gap-4 bg-[#ff5a1f] text-white px-7 py-4 rounded-full text-lg font-medium hover:scale-105 transition cursor-pointer shadow-lg"
+              className="flex items-center gap-4 bg-graviton-orange text-white px-7 py-4 rounded-full text-lg font-medium hover:scale-105 transition cursor-pointer shadow-lg"
             >
               <span>{buttonText}</span>
-              <span className="w-[50px] h-[50px] rounded-full bg-white flex items-center justify-center shrink-0">
-                <ArrowRight className="text-[#111625] w-5 h-5" />
+              <span className="w-50px h-50px rounded-full bg-white flex items-center justify-center shrink-0">
+                <ArrowRight className="text-graviton-dark w-5 h-5" />
               </span>
             </a>
           )}
@@ -56,22 +56,22 @@ export const CTASection: React.FC<CTASectionProps> = ({
 
         {/* BIG TYPOGRAPHY */}
         <div className="pt-20 lg:pt-16 select-none">
-          <h2 className="text-[#111625] leading-[0.9] tracking-[-0.04em] text-[4.5rem] sm:text-[6rem] lg:text-[10rem] xl:text-[10rem]">
+          <h2 className="text-graviton-dark tracking-neg-1px text-5rem lg:text-10rem">
             {headingLine1}
           </h2>
 
-          <h2 className="text-[#111625] leading-[0.9] tracking-[-0.04em] text-[4.5rem] sm:text-[6rem] lg:text-[10rem] xl:text-[10rem]">
+          <h2 className="text-graviton-dark tracking-neg-1px text-5rem lg:text-10rem">
             {headingLine2}
           </h2>
 
-          <h2 className="text-primary text-[#ff5a1f] leading-[0.9] tracking-[-0.04em] text-[4.5rem] sm:text-[6rem] lg:text-[10rem] xl:text-[10rem] text-right">
+          <h2 className="text-graviton-orange tracking-neg-1px text-5rem lg:text-10rem text-right">
             {headingHighlight}
           </h2>
         </div>
 
         {/* SUBTEXT */}
-        <div className="absolute bottom-2 left-8 lg:left-20 max-w-[420px]">
-          <p className="text-[#5b6475] text-lg leading-[1.5]">{subtext}</p>
+        <div className="absolute bottom-2 left-8 lg:left-20 max-w-420px">
+          <p className="text-graviton-muted text-lg">{subtext}</p>
         </div>
       </div>
     </section>

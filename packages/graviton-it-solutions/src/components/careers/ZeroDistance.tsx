@@ -237,13 +237,13 @@ export default function ZeroDistance() {
       {/* BIG BACKGROUND TEXT */}
       <h2
         className="absolute top-10 left-1/2 -translate-x-1/2
-        text-120px sm:text-[180px] md:text-240px
+        text-120px sm:text-180px md:text-240px
         font-semibold text-[#2f3a4a] opacity-20 leading-none whitespace-nowrap pointer-events-none"
       >
         'zero distance'
       </h2>
 
-      <div className="relative max-w-[1400px] mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
+      <div className="relative max-w-1400px mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
         {/* THREE.JS GLOBE */}
         <div className="flex justify-center items-center">
           <div className="relative">
