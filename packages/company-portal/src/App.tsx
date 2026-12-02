@@ -5,6 +5,7 @@ import { HomePage } from "./components/HomePage";
 import { AuthScreen } from "./components/AuthScreen";
 import { OnboardingWizard } from "./components/OnboardingWizard";
 import { CompanyDashboard } from "./components/CompanyDashboard";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 import { OnboardingState } from "./types/onboarding";
 import { Candidate } from "./components/CompanyPipelineBoard";
 import { toast } from "./lib/sweetalert";
@@ -872,33 +873,71 @@ export const App: React.FC = () => {
                 />
               )}
 
+              {/* Protected Wizard Route */}
               {(activeTab === "wizard" || (activeTab === "dashboard" && !state.isCompleted)) &&
                 !state.isCompleted && (
-                  <OnboardingWizard
-                    state={state}
-                    setState={setState}
-                    onComplete={handleWizardCompleted}
-                  />
+                  <ProtectedRoute
+                    isAuthenticated={isAuthenticated}
+                    onUnauthorized={() => {
+                      setAuthMode("signin");
+                      setActiveTab("auth");
+                    }}
+                    redirectTo={buildCompanyUrl("/login")}
+                    fallback={
+                      <AuthScreen
+                        initialIsSignUp={false}
+                        onSuccess={handleAuthSuccess}
+                        onBackToHome={() => {
+                          navigateTo("/", "home");
+                        }}
+                      />
+                    }
+                  >
+                    <OnboardingWizard
+                      state={state}
+                      setState={setState}
+                      onComplete={handleWizardCompleted}
+                    />
+                  </ProtectedRoute>
                 )}
 
+              {/* Protected Company Dashboard Route */}
               {(activeTab === "dashboard" || (activeTab === "wizard" && state.isCompleted)) &&
                 state.isCompleted && (
-                  <CompanyDashboard
-                    state={state}
-                    setState={setState}
-                    candidates={candidates}
-                    onAdvanceCandidate={(id) => {
-                      const cand = candidates.find((c) => c.id === id);
-                      if (cand) toast.success(`Advanced ${cand.name}`);
+                  <ProtectedRoute
+                    isAuthenticated={isAuthenticated}
+                    onUnauthorized={() => {
+                      setAuthMode("signin");
+                      setActiveTab("auth");
                     }}
-                    onFetchConnectorCandidates={() => {
-                      toast.info("Connector synced new candidates");
-                    }}
-                    interactionsLog={interactionsLog}
-                    activeSubTab={dashboardSubTab}
-                    onSelectSubTab={(subTab) => setDashboardSubTab(subTab)}
-                    onLogout={handleLogout}
-                  />
+                    redirectTo={buildCompanyUrl("/login")}
+                    fallback={
+                      <AuthScreen
+                        initialIsSignUp={false}
+                        onSuccess={handleAuthSuccess}
+                        onBackToHome={() => {
+                          navigateTo("/", "home");
+                        }}
+                      />
+                    }
+                  >
+                    <CompanyDashboard
+                      state={state}
+                      setState={setState}
+                      candidates={candidates}
+                      onAdvanceCandidate={(id) => {
+                        const cand = candidates.find((c) => c.id === id);
+                        if (cand) toast.success(`Advanced ${cand.name}`);
+                      }}
+                      onFetchConnectorCandidates={() => {
+                        toast.info("Connector synced new candidates");
+                      }}
+                      interactionsLog={interactionsLog}
+                      activeSubTab={dashboardSubTab}
+                      onSelectSubTab={(subTab) => setDashboardSubTab(subTab)}
+                      onLogout={handleLogout}
+                    />
+                  </ProtectedRoute>
                 )}
             </>
           )}

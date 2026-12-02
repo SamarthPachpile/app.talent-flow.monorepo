@@ -9,6 +9,7 @@ import { CandidateAuthScreen, CandidateAuthSuccessData } from "./components/Cand
 import { CandidateOnboardingWizard } from "./components/CandidateOnboardingWizard";
 import { CandidateCompanySelector } from "./components/CandidateCompanySelector";
 import { CandidateDashboardLayout } from "./components/CandidateDashboardLayout";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 import { toast } from "./lib/sweetalert";
 import { Building2, ArrowLeft, Plus } from "lucide-react";
 import SmoothScrollProvider from "./components/SmoothScrollProvider";
@@ -537,14 +538,8 @@ export function App() {
       );
     }
 
-    // 2. Candidate Auth Screen View (/candidates-portal/<company_name>/login or /signup)
-    if (
-      routeInfo.targetView === "auth" ||
-      ((routeInfo.targetView === "dashboard" ||
-        routeInfo.targetView === "company_root" ||
-        routeInfo.targetView === "wizard") &&
-        !isAuthenticated)
-    ) {
+    // 2. Candidate Auth Screen View (Public Login / Signup)
+    if (routeInfo.targetView === "auth") {
       return (
         <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
           <CandidateAuthScreen
@@ -558,49 +553,83 @@ export function App() {
       );
     }
 
-    // 3. Mandatory One-Time Setup Wizard View (ONLY when account has not completed setup wizard)
+    // 3. Post-Login Protected Routes (Wizard and Dashboard Views)
     const isCandidateSetupDone = candidateProfile.isCompleted !== false;
+    const loginRedirectPath = buildCandidateUrl(
+      activeCompany ? `/${activeCompany.subdomain || activeCompany.id}/login` : "/login",
+    );
 
-    if (isAuthenticated && !isCandidateSetupDone) {
+    const loginFallback = (
+      <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
+        <CandidateAuthScreen
+          company={activeCompany}
+          initialMode="login"
+          onSuccess={handleAuthSuccess}
+          onBackToCompanies={() => navigateTo("/")}
+          onBackToHome={() => navigateTo("/")}
+        />
+      </div>
+    );
+
+    if (routeInfo.targetView === "wizard") {
       return (
-        <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
-          <CandidateOnboardingWizard
-            candidateData={candidateProfile}
-            onComplete={handleWizardCompleted}
-          />
-        </div>
+        <ProtectedRoute
+          isAuthenticated={isAuthenticated}
+          redirectTo={loginRedirectPath}
+          fallback={loginFallback}
+        >
+          <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
+            <CandidateOnboardingWizard
+              candidateData={candidateProfile}
+              onComplete={handleWizardCompleted}
+            />
+          </div>
+        </ProtectedRoute>
       );
     }
 
-    // 4. Candidate Dashboard View (Once setup wizard is completed)
+    // 4. Candidate Dashboard View (Guarded by ProtectedRoute)
     return (
-      <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
-        <CandidateDashboardLayout
-          portalState={portalState}
-          setPortalState={setPortalState}
-          company={activeCompany}
-          activeStageId={activeStageId}
-          setActiveStageId={setActiveStageId}
-          darkMode={darkMode}
-          onToggleDarkMode={() => setDarkMode(!darkMode)}
-          onLogout={handleLogout}
-          onAcceptOffer={handleAcceptOffer}
-          onUpdateHardware={handleUpdateHardware}
-          onUpdateAvatar={handleUpdateCandidateAvatar}
-          onSelectCompanyContext={(newComp) => {
-            setActiveCompany(newComp);
-            if (newComp) {
-              const slug = (newComp.subdomain || newComp.id || newComp.name)
-                .toLowerCase()
-                .replace(/[^a-z0-9]/g, "-")
-                .replace(/-+/g, "-");
-              navigateTo(`/${slug}/dashboard`);
-            } else {
-              navigateTo("/dashboard");
-            }
-          }}
-        />
-      </div>
+      <ProtectedRoute
+        isAuthenticated={isAuthenticated}
+        redirectTo={loginRedirectPath}
+        fallback={loginFallback}
+      >
+        <div className="talentflow-candidate-portal-scope min-h-screen bg-background font-sans text-foreground">
+          {!isCandidateSetupDone ? (
+            <CandidateOnboardingWizard
+              candidateData={candidateProfile}
+              onComplete={handleWizardCompleted}
+            />
+          ) : (
+            <CandidateDashboardLayout
+              portalState={portalState}
+              setPortalState={setPortalState}
+              company={activeCompany}
+              activeStageId={activeStageId}
+              setActiveStageId={setActiveStageId}
+              darkMode={darkMode}
+              onToggleDarkMode={() => setDarkMode(!darkMode)}
+              onLogout={handleLogout}
+              onAcceptOffer={handleAcceptOffer}
+              onUpdateHardware={handleUpdateHardware}
+              onUpdateAvatar={handleUpdateCandidateAvatar}
+              onSelectCompanyContext={(newComp) => {
+                setActiveCompany(newComp);
+                if (newComp) {
+                  const slug = (newComp.subdomain || newComp.id || newComp.name)
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, "-")
+                    .replace(/-+/g, "-");
+                  navigateTo(`/${slug}/dashboard`);
+                } else {
+                  navigateTo("/dashboard");
+                }
+              }}
+            />
+          )}
+        </div>
+      </ProtectedRoute>
     );
   };
 

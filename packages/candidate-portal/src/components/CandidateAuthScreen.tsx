@@ -775,135 +775,158 @@ export function CandidateAuthScreen({
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground grid grid-cols-1 lg:grid-cols-2 font-sans relative">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground grid grid-cols-1 lg:grid-cols-[58%_42%] xl:grid-cols-[60%_40%] font-sans relative">
       {/* Left Section: Cover Background Image & Candidate Roadmap Showcase */}
-      <div className="relative hidden lg:flex flex-col justify-between p-10 xl:p-14 text-white overflow-hidden h-full">
-        {/* Background Image with Overlay */}
+      <div
+        className="relative hidden lg:block h-full z-20"
+        style={{
+          filter: "drop-shadow(10px 0 24px rgba(0, 0, 0, 0.22))",
+        }}
+      >
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+          className="relative flex flex-col justify-between p-10 xl:p-14 pr-16 xl:pr-24 text-white overflow-hidden h-full"
           style={{
-            backgroundImage: `url('/assets/hero-bg.jpg'), url('/assets/Cnadidates Portal UI.jpg')`,
+            clipPath: "polygon(0 0, 100% 0, calc(100% - 60px) 50%, 100% 100%, 0 100%)",
           }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-[2px] pointer-events-none" />
-        <div className="absolute inset-0 bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
+        >
+          {/* Background Image with Overlay */}
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+            style={{
+              backgroundImage: `url('/assets/hero-bg.jpg'), url('/assets/Cnadidates Portal UI.jpg')`,
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-[2px] pointer-events-none" />
+          <div className="absolute inset-0 bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
 
-        {/* Top Branding */}
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {company ? (
-              company.logoUrl ? (
-                <img
-                  src={company.logoUrl}
-                  alt={company.name}
-                  className="h-11 w-auto max-w-[200px] object-contain shrink-0 drop-shadow-md"
-                />
+          {/* Subtle Arrow Edge Accent Highlight Border */}
+          <div
+            className="absolute inset-0 pointer-events-none z-20"
+            style={{
+              clipPath:
+                "polygon(100% 0, calc(100% - 60px) 50%, 100% 100%, calc(100% - 2px) 100%, calc(100% - 62px) 50%, calc(100% - 2px) 0)",
+              background:
+                "linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0%, rgba(249, 115, 22, 0.6) 50%, rgba(255, 255, 255, 0.15) 100%)",
+            }}
+          />
+
+          {/* Top Branding */}
+          <div className="relative z-10 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              {company ? (
+                company.logoUrl ? (
+                  <img
+                    src={company.logoUrl}
+                    alt={company.name}
+                    className="h-11 w-auto max-w-[200px] object-contain shrink-0 drop-shadow-md"
+                  />
+                ) : (
+                  <span
+                    className="grid size-11 place-items-center rounded-xl text-white font-bold text-base shadow-lg shrink-0 border border-white/20 backdrop-blur-md"
+                    style={{ backgroundColor: company.brandColor || "#6366f1" }}
+                  >
+                    {company.name.substring(0, 2).toUpperCase()}
+                  </span>
+                )
               ) : (
-                <span
-                  className="grid size-11 place-items-center rounded-xl text-white font-bold text-base shadow-lg shrink-0 border border-white/20 backdrop-blur-md"
-                  style={{ backgroundColor: company.brandColor || "#6366f1" }}
-                >
-                  {company.name.substring(0, 2).toUpperCase()}
+                <span className="grid size-11 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-lg shadow-ember/30 shrink-0">
+                  TF
                 </span>
-              )
-            ) : (
-              <span className="grid size-11 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-lg shadow-ember/30 shrink-0">
-                TF
-              </span>
-            )}
-            <div className="flex flex-col leading-none">
-              <span className="text-xl font-bold tracking-tight text-white">
-                {company ? company.name : "TalentFlow"}
-                <sup className="text-[10px] top-0 ml-0.5 font-bold text-ember">®</sup>
-              </span>
-              <span className="text-11px text-white/70 mt-0.5 font-medium">
-                {company ? "Candidate Experience Portal" : "Candidate Career Portal"}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
-            <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-11px">Real-Time Sync</span>
-          </div>
-        </div>
-
-        {/* Center Showcase Info */}
-        <div className="relative z-10 my-auto py-8 space-y-6 max-w-xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
-            <Sparkles className="size-4" />
-            <span>Interactive 6-Stage Candidate Roadmap</span>
-          </div>
-
-          <div className="space-y-3">
-            <h1 className="text-3xl xl:text-4xl 2xl:text-5xl font-display font-bold leading-tight tracking-tight text-white">
-              {company
-                ? `Welcome to ${company.name}'s Hiring & Onboarding Portal`
-                : "Accelerate Your Journey From Application to Day One"}
-            </h1>
-            <p className="text-sm xl:text-base text-white/80 leading-relaxed font-light">
-              Access your personalized hiring roadmap, review interview milestones, e-sign offer
-              agreements, and customize your IT equipment with full transparency.
-            </p>
-          </div>
-
-          {/* Interactive Steps Pill Grid */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-              <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
-                1
-              </span>
-              <div>
-                <h4 className="text-xs font-semibold text-white">Screening & Status</h4>
-                <p className="text-10px text-white/70">Live candidate telemetry</p>
+              )}
+              <div className="flex flex-col leading-none">
+                <span className="text-xl font-bold tracking-tight text-white">
+                  {company ? company.name : "TalentFlow"}
+                  <sup className="text-[10px] top-0 ml-0.5 font-bold text-ember">®</sup>
+                </span>
+                <span className="text-11px text-white/70 mt-0.5 font-medium">
+                  {company ? "Candidate Experience Portal" : "Candidate Career Portal"}
+                </span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-              <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
-                2
-              </span>
-              <div>
-                <h4 className="text-xs font-semibold text-white">Interviews Hub</h4>
-                <p className="text-10px text-white/70">Google Meet & calendar sync</p>
-              </div>
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
+              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-semibold text-11px">Real-Time Sync</span>
+            </div>
+          </div>
+
+          {/* Center Showcase Info */}
+          <div className="relative z-10 my-auto py-8 space-y-6 w-full">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
+              <Sparkles className="size-4" />
+              <span>Interactive 6-Stage Candidate Roadmap</span>
             </div>
 
-            <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-              <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
-                3
-              </span>
-              <div>
-                <h4 className="text-xs font-semibold text-white">Offer E-Signing</h4>
-                <p className="text-10px text-white/70">Binding contract signing</p>
-              </div>
+            <div className="space-y-3 w-full">
+              <h1 className="text-3xl xl:text-4xl 2xl:text-5xl font-display font-bold leading-tight tracking-tight text-white">
+                {company
+                  ? `Welcome to ${company.name}'s Hiring & Onboarding Portal`
+                  : "Accelerate Your Journey From Application to Day One"}
+              </h1>
+              <p className="text-sm xl:text-base text-white/80 leading-relaxed font-light">
+                Access your personalized hiring roadmap, review interview milestones, e-sign offer
+                agreements, and customize your IT equipment with full transparency.
+              </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-              <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
-                4
-              </span>
-              <div>
-                <h4 className="text-xs font-semibold text-white">IT Hardware Choice</h4>
-                <p className="text-10px text-white/70">Dispatch & equipment tracking</p>
+            {/* Interactive Steps Pill Grid */}
+            <div className="grid grid-cols-2 gap-3 pt-1 w-full">
+              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
+                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+                  1
+                </span>
+                <div>
+                  <h4 className="text-xs font-semibold text-white">Screening & Status</h4>
+                  <p className="text-10px text-white/70">Live candidate telemetry</p>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
+                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+                  2
+                </span>
+                <div>
+                  <h4 className="text-xs font-semibold text-white">Interviews Hub</h4>
+                  <p className="text-10px text-white/70">Google Meet & calendar sync</p>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
+                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+                  3
+                </span>
+                <div>
+                  <h4 className="text-xs font-semibold text-white">Offer E-Signing</h4>
+                  <p className="text-10px text-white/70">Binding contract signing</p>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
+                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+                  4
+                </span>
+                <div>
+                  <h4 className="text-xs font-semibold text-white">IT Hardware Choice</h4>
+                  <p className="text-10px text-white/70">Dispatch & equipment tracking</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Trust Footer */}
-        <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/15 text-xs text-white/75">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-emerald-400" />
-              <span>100% GDPR Compliant</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Lock className="size-3.5 text-ember" />
-              <span>AES-256 Auth Encryption</span>
-            </span>
+          {/* Bottom Trust Footer */}
+          <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/15 text-xs text-white/75">
+            <div className="flex items-center gap-4">
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="size-3.5 text-emerald-400" />
+                <span>100% GDPR Compliant</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Lock className="size-3.5 text-ember" />
+                <span>AES-256 Auth Encryption</span>
+              </span>
+            </div>
+            <span className="text-11px text-white/50">Verified Candidate Portal</span>
           </div>
-          <span className="text-11px text-white/50">Verified Candidate Portal</span>
         </div>
       </div>
 
@@ -916,8 +939,8 @@ export function CandidateAuthScreen({
           touchAction: "pan-y",
         }}
       >
-        <div className="flex-1 flex flex-col justify-between p-6 sm:p-10 lg:p-12 xl:p-14 min-h-full">
-          <div className="w-full max-w-xl mx-auto py-4 space-y-6">
+        <div className="flex-1 flex flex-col justify-between items-center p-6 sm:p-10 lg:p-8 xl:p-12 2xl:p-14 min-h-full w-full">
+          <div className="w-full max-w-xl mx-auto my-auto py-6 space-y-6">
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
               <div className="flex items-center gap-3">
@@ -1324,7 +1347,7 @@ export function CandidateAuthScreen({
           </div>
 
           {/* Bottom Footer */}
-          <div className="pt-6 mt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3 shrink-0">
+          <div className="pt-6 mt-auto border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3 shrink-0 w-full">
             <span>© {new Date().getFullYear()} TalentFlow Inc. All rights reserved.</span>
             <div className="flex items-center gap-4">
               <a href="/" className="hover:text-foreground transition-colors">

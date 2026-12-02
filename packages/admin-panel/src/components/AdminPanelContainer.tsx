@@ -8,6 +8,7 @@ import { ApprovalsPage } from "./pages/approvals-page";
 import { OffersPage } from "./pages/offers-page";
 import { AdminSettingsPage } from "./pages/settings-index-page";
 import { AdminLoginPage } from "./admin-login-page";
+import { ProtectedRoute } from "./ProtectedRoute";
 import SmoothScrollProvider from "./SmoothScrollProvider";
 
 export function AdminPanelContainer() {
@@ -39,32 +40,35 @@ export function AdminPanelContainer() {
   }, []);
 
   const renderCurrentView = () => {
-    if (!isAuthenticated) {
-      return <AdminLoginPage onSuccess={() => setIsAuthenticated(true)} />;
-    }
-
     const cleanPath = currentPath.split("?")[0].replace(/\/+$/, "");
 
-    if (cleanPath.endsWith("/login")) {
+    // Public login view
+    if (cleanPath.endsWith("/login") || cleanPath === "/login") {
       return <AdminLoginPage onSuccess={() => setIsAuthenticated(true)} />;
     }
-    if (cleanPath.endsWith("/companies")) {
-      return <OnboardedCompaniesPage />;
-    }
-    if (cleanPath.endsWith("/interviews")) {
-      return <InterviewsPage />;
-    }
-    if (cleanPath.endsWith("/approvals")) {
-      return <ApprovalsPage />;
-    }
-    if (cleanPath.endsWith("/offers")) {
-      return <OffersPage />;
-    }
-    if (cleanPath.includes("/settings")) {
-      return <AdminSettingsPage />;
-    }
 
-    return <DashboardPage />;
+    // Protected post-login dashboard routes
+    return (
+      <ProtectedRoute
+        isAuthenticated={isAuthenticated}
+        redirectTo="/login"
+        onAuthSuccess={() => setIsAuthenticated(true)}
+      >
+        {cleanPath.endsWith("/companies") ? (
+          <OnboardedCompaniesPage />
+        ) : cleanPath.endsWith("/interviews") ? (
+          <InterviewsPage />
+        ) : cleanPath.endsWith("/approvals") ? (
+          <ApprovalsPage />
+        ) : cleanPath.endsWith("/offers") ? (
+          <OffersPage />
+        ) : cleanPath.includes("/settings") ? (
+          <AdminSettingsPage />
+        ) : (
+          <DashboardPage />
+        )}
+      </ProtectedRoute>
+    );
   };
 
   return (
