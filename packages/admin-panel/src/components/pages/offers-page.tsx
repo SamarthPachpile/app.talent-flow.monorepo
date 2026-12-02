@@ -69,26 +69,26 @@ export function OffersPage() {
   return (
     <div className="min-h-screen bg-background">
       <AppNav />
-      <header className="border-b border-border bg-surface px-6 py-6">
-        <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
+      <header className="border-b border-border bg-surface px-24px py-24px">
+        <p className="text-xs tracking-0.18em text-muted-foreground uppercase">
           {company.name} · Offer management
         </p>
-        <h1 className="mt-1 text-4xl leading-none">Offers & e-signature</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <h1 className="mt-4px text-4xl leading-none">Offers & e-signature</h1>
+        <p className="mt-8px max-w-2xl text-sm text-muted-foreground">
           Generate an offer, send it for signature, and watch the lifecycle move through Offer
           Generated → Sent → Viewed → Accepted. Every step writes an audit entry.
         </p>
       </header>
 
-      <div className="grid gap-6 px-6 py-6 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
+      <div className="grid gap-24px px-24px py-24px xl:grid-cols-split-16-10">
+        <div className="space-y-24px">
           <SettingsCard
             icon={FileSignature}
             title="Generate an offer"
             description="Creates the offer letter and moves the candidate to Offer Generated."
           >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
+            <div className="grid gap-16px sm:grid-cols-2">
+              <div className="space-y-8px sm:col-span-2">
                 <Label>Candidate</Label>
                 <Select value={candidateId} onValueChange={setCandidateId}>
                   <SelectTrigger>
@@ -103,7 +103,7 @@ export function OffersPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="salary">Base salary</Label>
                 <Input
                   id="salary"
@@ -112,7 +112,7 @@ export function OffersPage() {
                   placeholder="₹18,50,000"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="bonus">Bonus / OTE</Label>
                 <Input
                   id="bonus"
@@ -121,7 +121,7 @@ export function OffersPage() {
                   placeholder="₹2,00,000"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="start">Start date</Label>
                 <Input
                   id="start"
@@ -130,7 +130,7 @@ export function OffersPage() {
                   placeholder="01 Sep 2026"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="exp">Offer expires</Label>
                 <Input
                   id="exp"
@@ -140,9 +140,9 @@ export function OffersPage() {
                 />
               </div>
             </div>
-            <div className="mt-5">
+            <div className="mt-20px">
               <Button onClick={generate}>
-                <FileSignature className="size-4" /> Generate offer
+                <FileSignature className="size-16px" /> Generate offer
               </Button>
             </div>
           </SettingsCard>
@@ -152,9 +152,9 @@ export function OffersPage() {
             title="Offer pipeline"
             description="Advance each offer through the signature flow."
           >
-            <div className="space-y-3">
+            <div className="space-y-12px">
               {offers.length === 0 && (
-                <p className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+                <p className="rounded-md border border-dashed border-border px-16px py-32px text-center text-sm text-muted-foreground">
                   No offers for {company.name} yet.
                 </p>
               )}
@@ -162,15 +162,15 @@ export function OffersPage() {
                 const idx = OFFER_FLOW.findIndex((f) => f.status === o.status);
                 const next = OFFER_FLOW[idx + 1];
                 return (
-                  <article key={o.id} className="rounded-lg border border-border bg-surface p-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
+                  <article key={o.id} className="rounded-lg border border-border bg-surface p-16px">
+                    <div className="flex flex-wrap items-start justify-between gap-12px">
                       <div>
                         <p className="text-sm font-medium text-foreground">{o.candidateName}</p>
                         <p className="text-xs text-muted-foreground">
                           {o.role} · {formatInrCurrency(o.salary)} + {formatInrCurrency(o.bonus)} ·
                           starts {o.startDate}
                         </p>
-                        <p className="mt-1 text-11px text-muted-foreground">
+                        <p className="mt-4px text-11px text-muted-foreground">
                           Signer {o.signerEmail} · expires {o.expiresOn}
                           {o.signatureId ? ` · signature ${o.signatureId}` : ""}
                         </p>
@@ -178,11 +178,11 @@ export function OffersPage() {
                       <Badge className={statusTone[o.status]}>{o.status}</Badge>
                     </div>
 
-                    <ol className="mt-3 flex flex-wrap gap-1.5">
+                    <ol className="mt-12px flex flex-wrap gap-6px">
                       {OFFER_FLOW.map((f, i) => (
                         <li
                           key={f.status}
-                          className={`rounded-full border px-2.5 py-1 text-11px ${
+                          className={`rounded-full border px-10px py-4px text-11px ${
                             i <= idx
                               ? "border-ember/40 bg-ember/10 text-foreground"
                               : "border-border text-muted-foreground"
@@ -193,10 +193,10 @@ export function OffersPage() {
                       ))}
                     </ol>
 
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-12px flex flex-wrap gap-8px">
                       {o.status === "draft" && (
                         <Button size="sm" variant="outline" onClick={() => moveOffer(o.id, "sent")}>
-                          <Send className="size-3.5" /> Send for signature
+                          <Send className="size-14px" /> Send for signature
                         </Button>
                       )}
                       {next && o.status !== "draft" && (
@@ -207,9 +207,9 @@ export function OffersPage() {
                             toast.success(`${o.candidateName}: ${next.label}`);
                           }}
                         >
-                          {next.status === "sent" && <Send className="size-3.5" />}
-                          {next.status === "viewed" && <Eye className="size-3.5" />}
-                          {next.status === "accepted" && <PenLine className="size-3.5" />}
+                          {next.status === "sent" && <Send className="size-14px" />}
+                          {next.status === "viewed" && <Eye className="size-14px" />}
+                          {next.status === "accepted" && <PenLine className="size-14px" />}
                           {next.label}
                         </Button>
                       )}

@@ -118,7 +118,7 @@ export default function SectionNavigator() {
   return (
     <div
       key={location.pathname}
-      className="fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 max-md:hidden flex flex-col items-end gap-3 pointer-events-auto select-none"
+      className="fixed right-16px md:right-24px top-1/2 -translate-y-1/2 z-50 max-md:hidden flex flex-col items-end gap-12px pointer-events-auto select-none"
     >
       {sections.map((s, i) => {
         const isActive = active === i;
@@ -128,24 +128,24 @@ export default function SectionNavigator() {
             key={s.id + i}
             onClick={() => goTo(s.id)}
             aria-label={`Scroll to section: ${s.label}`}
-            className="group relative flex items-center justify-end gap-3 py-1 cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
+            className="group relative flex items-center justify-end gap-12px py-4px cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
           >
             <span
-              className={`text-10px uppercase tracking-[0.22em] font-semibold whitespace-nowrap px-2 py-0.5 rounded transition-all duration-300 ${
+              className={`text-10px uppercase tracking-0.22em font-semibold whitespace-nowrap px-8px py-2px rounded transition-all duration-300 ${
                 isActive
-                  ? "opacity-100 translate-x-0 text-primary bg-background/80 backdrop-blur-sm shadow-sm"
-                  : "opacity-0 translate-x-3 text-muted-foreground group-hover:opacity-100 group-hover:translate-x-0 bg-background/60 backdrop-blur-sm"
+                  ? "opacity-100 translate-x-0px text-primary bg-background/80 backdrop-blur-sm shadow-sm"
+                  : "opacity-0 translate-x-12px text-muted-foreground group-hover:opacity-100 group-hover:translate-x-0px bg-background/60 backdrop-blur-sm"
               }`}
             >
               {s.label}
             </span>
 
-            <div className="relative w-4 h-4 flex items-center justify-center">
+            <div className="relative w-16px h-16px flex items-center justify-center">
               <span
                 className={`absolute rounded-full border transition-all duration-300 ${
                   isActive
-                    ? "w-4 h-4 border-primary/50 scale-100"
-                    : "w-2.5 h-2.5 border-transparent scale-75 group-hover:scale-100 group-hover:border-primary/30"
+                    ? "w-16px h-16px border-primary/50 scale-100"
+                    : "w-10px h-10px border-transparent scale-75 group-hover:scale-100 group-hover:border-primary/30"
                 }`}
               />
 
@@ -154,8 +154,8 @@ export default function SectionNavigator() {
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 className={`rounded-full block transition-all duration-300 ${
                   isActive
-                    ? "w-2.5 h-2.5 bg-primary shadow-[0_0_12px_rgba(255,90,31,0.6)]"
-                    : "w-1.5 h-1.5 bg-foreground/40 group-hover:bg-primary/80 group-hover:w-2 group-hover:h-2"
+                    ? "w-10px h-10px bg-primary shadow-glow-orange"
+                    : "w-6px h-6px bg-foreground/40 group-hover:bg-primary/80 group-hover:w-8px group-hover:h-8px"
                 }`}
               />
             </div>

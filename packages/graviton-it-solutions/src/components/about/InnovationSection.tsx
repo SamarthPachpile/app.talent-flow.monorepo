@@ -26,19 +26,19 @@ export default function InnovationSection() {
       id="innovation"
       data-section="innovation"
       data-label="Story"
-      className="sm:pb-24 bg-background"
+      className="sm:pb-96px bg-background"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
+      <div className="max-w-1600px mx-auto px-16px sm:px-24px">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="sm:text-3xl text-center text-primary tracking-[2.6px] mb-2 sm:mb-5"
+          className="sm:text-3xl text-center text-primary tracking-2.6px mb-8px sm:mb-20px"
         >
           A Decade of HR CRM & Workforce Innovation
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-5 px-10 sm:gap-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-32px py-20px px-40px sm:gap-80px">
           {columns.map((col, i) => (
             <motion.div
               key={col.label}
@@ -46,7 +46,7 @@ export default function InnovationSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.15 * i }}
             >
-              <p className="sm:text-xs text-10px tracking-widest text-muted-foreground mb-3 uppercase">
+              <p className="sm:text-xs text-10px tracking-widest text-muted-foreground mb-12px uppercase">
                 {col.label}
               </p>
               <p className="text-xl text-muted-foreground leading-relaxed text-justify">

@@ -15,15 +15,15 @@ export function GuidelinesSettings() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl font-sans">
+    <div className="space-y-24px max-w-4xl font-sans">
       <SettingsCard
         icon={BookOpen}
         title="Enterprise Hiring & Compliance Guidelines"
         description="Standard operating procedures rendered across recruiter and manager dashboards."
       >
-        <div className="space-y-4 text-xs">
+        <div className="space-y-16px text-xs">
           <div>
-            <label className="block font-semibold text-foreground mb-1.5">
+            <label className="block font-semibold text-foreground mb-6px">
               Global Recruiter Policy Document
             </label>
             <Textarea
@@ -34,12 +34,12 @@ export function GuidelinesSettings() {
             />
           </div>
 
-          <div className="pt-2 flex justify-end">
+          <div className="pt-8px flex justify-end">
             <Button
               onClick={handleSave}
-              className="bg-ember hover:bg-ember/90 text-ember-foreground text-xs gap-1.5"
+              className="bg-ember hover:bg-ember/90 text-ember-foreground text-xs gap-6px"
             >
-              <CheckCircle2 className="size-3.5" /> Save Compliance Guidelines
+              <CheckCircle2 className="size-14px" /> Save Compliance Guidelines
             </Button>
           </div>
         </div>

@@ -74,28 +74,28 @@ export function InterviewsPage() {
   return (
     <div className="min-h-screen bg-background font-sans">
       <AppNav onLogout={() => setIsAuthenticated(false)} />
-      <header className="border-b border-border bg-surface px-6 py-6">
-        <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+      <header className="border-b border-border bg-surface px-24px py-24px">
+        <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
           {company.name} · Scheduling
         </p>
-        <h1 className="mt-1 text-4xl leading-none font-display font-semibold">
+        <h1 className="mt-4px text-4xl leading-none font-display font-semibold">
           Interview scheduling
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <p className="mt-8px max-w-2xl text-sm text-muted-foreground">
           Requesting an interview creates a Google Calendar event with a Google Meet link and fires
           the Calendar Invite Sent notification automatically.
         </p>
       </header>
 
-      <div className="grid gap-6 px-6 py-6 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
+      <div className="grid gap-24px px-24px py-24px xl:grid-cols-split-16-10">
+        <div className="space-y-24px">
           <SettingsCard
             icon={CalendarClock}
             title="Request an interview"
             description="Moves the candidate through Interview Requested → Calendar Invite Sent."
           >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
+            <div className="grid gap-16px sm:grid-cols-2">
+              <div className="space-y-8px sm:col-span-2">
                 <Label>Candidate</Label>
                 <Select value={candidateId} onValueChange={setCandidateId}>
                   <SelectTrigger>
@@ -110,7 +110,7 @@ export function InterviewsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="date">Date</Label>
                 <Input
                   id="date"
@@ -119,15 +119,15 @@ export function InterviewsPage() {
                   placeholder="12 Aug 2026"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="time">Start time ({company.timezone})</Label>
                 <Input id="time" value={time} onChange={(e) => setTime(e.target.value)} />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="dur">Duration (minutes)</Label>
                 <Input id="dur" value={duration} onChange={(e) => setDuration(e.target.value)} />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label htmlFor="panel">Panel (comma separated)</Label>
                 <Input
                   id="panel"
@@ -137,9 +137,9 @@ export function InterviewsPage() {
                 />
               </div>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-20px flex flex-wrap items-center gap-12px">
               <Button onClick={request}>
-                <Video className="size-4" /> Create calendar invite
+                <Video className="size-16px" /> Create calendar invite
               </Button>
               <p className="text-xs text-muted-foreground">
                 Live Google Calendar sync activates once the backend is connected — the flow,
@@ -153,21 +153,21 @@ export function InterviewsPage() {
             title="Scheduled interviews"
             description="Send reminders and record completion to unlock feedback and approvals."
           >
-            <div className="space-y-3">
+            <div className="space-y-12px">
               {interviews.length === 0 && (
-                <p className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+                <p className="rounded-md border border-dashed border-border px-16px py-32px text-center text-sm text-muted-foreground">
                   Nothing scheduled for {company.name}.
                 </p>
               )}
               {interviews.map((i) => (
-                <article key={i.id} className="rounded-lg border border-border bg-surface p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                <article key={i.id} className="rounded-lg border border-border bg-surface p-16px">
+                  <div className="flex flex-wrap items-start justify-between gap-12px">
                     <div>
                       <p className="text-sm font-medium text-foreground">{i.candidateName}</p>
                       <p className="text-xs text-muted-foreground">
                         {i.role} · {i.date} at {i.time} ({i.timezone}) · {i.durationMins} min
                       </p>
-                      <p className="mt-1 text-11px text-muted-foreground">
+                      <p className="mt-4px text-11px text-muted-foreground">
                         Panel: {i.panel.join(", ")}
                         {i.calendarEventId ? ` · event ${i.calendarEventId}` : ""}
                       </p>
@@ -176,7 +176,7 @@ export function InterviewsPage() {
                           href={i.meetLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-1 inline-block text-xs text-ember underline underline-offset-2"
+                          className="mt-4px inline-block text-xs text-ember underline underline-offset-2"
                         >
                           {i.meetLink}
                         </a>
@@ -186,7 +186,7 @@ export function InterviewsPage() {
                       {i.status}
                     </Badge>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-12px flex flex-wrap gap-8px">
                     <Button
                       size="sm"
                       variant="outline"
@@ -196,7 +196,7 @@ export function InterviewsPage() {
                         toast.success("Reminder Sent");
                       }}
                     >
-                      <BellRing className="size-3.5" /> Send reminder
+                      <BellRing className="size-14px" /> Send reminder
                     </Button>
                     <Button
                       size="sm"
@@ -206,7 +206,7 @@ export function InterviewsPage() {
                         toast.success("Interview Completed");
                       }}
                     >
-                      <CheckCircle2 className="size-3.5" /> Mark completed
+                      <CheckCircle2 className="size-14px" /> Mark completed
                     </Button>
                   </div>
                 </article>

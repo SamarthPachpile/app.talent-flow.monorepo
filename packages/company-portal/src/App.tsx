@@ -801,14 +801,14 @@ export const App: React.FC = () => {
         {/* Main View Router */}
         <main className={`flex-1 ${activeTab === "dashboard" ? "h-full overflow-hidden" : ""}`}>
           {companyNotFound ? (
-            <div className="talentflow-company-onboarding-scope min-h-screen bg-background font-sans text-foreground flex flex-col items-center justify-center p-6 text-center animate-fadeIn">
-              <div className="max-w-md w-full bg-card border border-border/80 rounded-2xl p-8 shadow-xl space-y-6">
-                <div className="size-16 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto ring-8 ring-destructive/5">
-                  <Building2 className="size-8" />
+            <div className="talentflow-company-onboarding-scope min-h-screen bg-background font-sans text-foreground flex flex-col items-center justify-center p-24px text-center animate-fadeIn">
+              <div className="max-w-md w-full bg-card border border-border/80 rounded-2xl p-32px shadow-xl space-y-24px">
+                <div className="size-64px rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto ring-8 ring-destructive/5">
+                  <Building2 className="size-32px" />
                 </div>
 
-                <div className="space-y-2">
-                  <span className="inline-block px-3 py-1 bg-muted text-muted-foreground text-xs font-mono font-semibold rounded-full uppercase tracking-wider">
+                <div className="space-y-8px">
+                  <span className="inline-block px-12px py-4px bg-muted text-muted-foreground text-xs font-mono font-semibold rounded-full uppercase tracking-wider">
                     404 — Page Not Found
                   </span>
                   <h1 className="text-3xl font-display font-bold text-foreground">
@@ -816,22 +816,22 @@ export const App: React.FC = () => {
                   </h1>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     No company workspace matching{" "}
-                    <code className="text-ember font-mono bg-ember/10 px-1.5 py-0.5 rounded font-semibold">
+                    <code className="text-ember font-mono bg-ember/10 px-6px py-2px rounded font-semibold">
                       "{companyNotFoundName}"
                     </code>{" "}
                     was found in the database.
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row gap-12px pt-8px">
                   <button
                     onClick={() => {
                       setCompanyNotFound(false);
                       navigateTo("/", "home");
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ember text-ember-foreground hover:bg-ember/90 font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-8px px-16px py-10px rounded-xl bg-ember text-ember-foreground hover:bg-ember/90 font-semibold text-xs shadow-xs transition-colors cursor-pointer"
                   >
-                    <ArrowLeft className="size-4" />
+                    <ArrowLeft className="size-16px" />
                     <span>Companies Home</span>
                   </button>
                   <button
@@ -839,9 +839,9 @@ export const App: React.FC = () => {
                       setCompanyNotFound(false);
                       navigateTo("/register", "auth");
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-border hover:bg-accent text-foreground font-semibold text-xs transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-8px px-16px py-10px rounded-xl bg-surface border border-border hover:bg-accent text-foreground font-semibold text-xs transition-colors cursor-pointer"
                   >
-                    <Plus className="size-4 text-ember" />
+                    <Plus className="size-16px text-ember" />
                     <span>Register Company</span>
                   </button>
                 </div>

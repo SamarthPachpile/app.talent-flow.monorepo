@@ -27,10 +27,10 @@ function LogoRow({ reverse = false }: { reverse?: boolean }) {
   return (
     <div className="relative overflow-hidden">
       {/* Fade edges */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-linear-to-r from-white to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-linear-to-l from-white to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0px left-0px w-80px bg-linear-to-r from-white to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0px right-0px w-80px bg-linear-to-l from-white to-transparent z-10" />
 
-      <div className={`flex gap-6 min-w-max ${reverse ? "marquee-reverse" : "marquee"}`}>
+      <div className={`flex gap-24px min-w-max ${reverse ? "marquee-reverse" : "marquee"}`}>
         {[...logos, ...logos].map((logo, i) => (
           <img
             key={i}
@@ -72,25 +72,25 @@ export default function PurposeHero() {
       id="about-partners"
       data-section="about-partners"
       data-label="Partners"
-      className="min-h-screen flex flex-col justify-center gap-6 bg-background py-10"
+      className="min-h-screen flex flex-col justify-center gap-24px bg-background py-40px"
     >
       {/* 🔼 Top Slider */}
-      <div className="pt-4">
+      <div className="pt-16px">
         <LogoRow />
       </div>
 
       {/* Hero */}
-      <section className="flex items-center justify-center text-center px-4">
+      <section className="flex items-center justify-center text-center px-16px">
         <div className="max-w-5xl">
-          <h1 className="text-34px sm:text-48px md:text-64px lg:text-72px leading-tight font-medium text-[#4a5166] tracking-tight">
+          <h1 className="text-34px sm:text-48px md:text-64px lg:text-72px leading-tight font-medium text-slate-steel tracking-tight">
             Our purpose is to create a positive impact for society and the planet
           </h1>
 
-          <div className="mt-6">
-            <button className="group inline-flex items-center gap-6 bg-orange-500 text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-orange-600 transition">
+          <div className="mt-24px">
+            <button className="group inline-flex items-center gap-24px bg-orange-500 text-white px-32px py-16px rounded-full text-lg font-medium hover:bg-orange-600 transition">
               Play Video
               <span className="bg-white text-black rounded-full w-50px h-50px flex items-center justify-center">
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-20px h-20px" />
               </span>
             </button>
           </div>
@@ -98,7 +98,7 @@ export default function PurposeHero() {
       </section>
 
       {/* 🔽 Bottom Slider */}
-      <div className="pb-4">
+      <div className="pb-16px">
         <LogoRow reverse />
       </div>
     </section>

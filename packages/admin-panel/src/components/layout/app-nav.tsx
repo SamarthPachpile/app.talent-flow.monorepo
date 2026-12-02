@@ -67,29 +67,29 @@ export function AppNav({ onLogout }: AppNavProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3">
-          <div className="flex items-center gap-3">
+      <header className="fixed top-0px left-0px right-0px z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-12px px-24px py-12px">
+          <div className="flex items-center gap-12px">
             <a
               href={`${basePath || "/"}`}
               onClick={(e) => handleNavClick("/dashboard", e)}
               title="Admin Panel Home"
-              className="grid size-8 place-items-center rounded-md bg-ember text-xs font-semibold text-ember-foreground shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
+              className="grid size-32px place-items-center rounded-md bg-ember text-xs font-semibold text-ember-foreground shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
             >
               TF
             </a>
             <div className="leading-tight">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-8px">
                 <p className="text-sm font-semibold text-foreground">{OPERATOR.name}</p>
-                <span className="text-10px font-semibold px-1.5 py-0.2 rounded bg-ember/15 text-ember border border-ember/30 flex items-center gap-1">
-                  <Lock className="size-3" /> ADMIN ATS
+                <span className="text-10px font-semibold px-6px py-0.8px rounded bg-ember/15 text-ember border border-ember/30 flex items-center gap-4px">
+                  <Lock className="size-12px" /> ADMIN ATS
                 </span>
               </div>
               <p className="text-11px text-muted-foreground">{OPERATOR.tagline}</p>
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-1">
+          <nav className="flex flex-wrap items-center gap-4px">
             {NAV_ITEMS.map((l) => {
               const active = isLinkActive(l.path, l.exact);
               const fullHref = `${basePath}${l.path}`;
@@ -98,22 +98,22 @@ export function AppNav({ onLogout }: AppNavProps) {
                   key={l.path}
                   href={fullHref}
                   onClick={(e) => handleNavClick(l.path, e)}
-                  className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer ${
+                  className={`flex items-center gap-6px rounded-md px-12px py-6px text-sm transition-colors cursor-pointer ${
                     active
                       ? "bg-accent font-medium text-foreground"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground"
                   }`}
                 >
-                  <l.icon className="size-4" />
+                  <l.icon className="size-16px" />
                   {l.label}
                 </a>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             <Select value={companyId} onValueChange={setCompanyId}>
-              <SelectTrigger className="w-44 bg-surface text-xs">
+              <SelectTrigger className="w-176px bg-surface text-xs">
                 <SelectValue placeholder="Client company" />
               </SelectTrigger>
               <SelectContent>
@@ -128,17 +128,17 @@ export function AppNav({ onLogout }: AppNavProps) {
             {/* Lock / Sign Out Admin Session */}
             <button
               onClick={handleLogout}
-              className="p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Lock Admin Session"
             >
-              <LogOut className="size-4 text-ember" />
+              <LogOut className="size-16px text-ember" />
             </button>
           </div>
         </div>
       </header>
 
       {/* Fixed Navbar Spacer */}
-      <div className="h-[57px] shrink-0" aria-hidden="true" />
+      <div className="h-57px shrink-0" aria-hidden="true" />
     </>
   );
 }

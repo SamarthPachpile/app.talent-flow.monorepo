@@ -245,56 +245,56 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
   const unreadCount = portalState.notifications.filter((n) => !n.read).length;
 
   return (
-    <div className="flex min-h-screen w-full bg-[#f4f6f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans">
+    <div className="flex min-h-screen w-full bg-pale-slate dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans">
       {/* Mobile Backdrop */}
       {mobileSidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0px z-40 bg-slate-900/60 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileSidebarOpen(false)}
         />
       )}
 
       {/* 1. LEFT SIDEBAR (Fixed at left: 0, dynamic responsive width, never scrolled away) */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 h-screen z-50 flex flex-col bg-[#545C78] text-white transition-all duration-300 ease-in-out shrink-0 select-none ${
-          sidebarOpen ? "w-60 xl:w-64 min-w-[240px]" : "w-16 min-w-[64px]"
-        } ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
+        className={`fixed top-0px bottom-0px left-0px h-screen z-50 flex flex-col bg-portal-slate text-white transition-all duration-300 ease-in-out shrink-0 select-none ${
+          sidebarOpen ? "w-240px xl:w-256px min-w-240px" : "w-64px min-w-64px"
+        } ${mobileSidebarOpen ? "translate-x-0px" : "-translate-x-full lg:translate-x-0px"}`}
       >
         {/* Sidebar Brand Header */}
-        <div className="h-14 min-h-[56px] flex items-center justify-between px-3.5 border-b border-white/10 bg-[#464D67] transition-all duration-300 ease-in-out overflow-hidden">
+        <div className="h-56px min-h-56px flex items-center justify-between px-14px border-b border-white/10 bg-dusk-slate transition-all duration-300 ease-in-out overflow-hidden">
           <div
             onClick={() => {
               if (!sidebarOpen) setSidebarOpen(true);
             }}
-            className={`flex items-center min-w-0 flex-1 ${!sidebarOpen ? "cursor-pointer" : ""}`}
+            className={`flex items-center min-w-0px flex-1 ${!sidebarOpen ? "cursor-pointer" : ""}`}
             title={!sidebarOpen ? "Click to expand sidebar" : undefined}
           >
-            <div className="w-9 h-9 min-w-[36px] min-h-[36px] flex items-center justify-center shrink-0">
+            <div className="w-36px h-36px min-w-36px min-h-36px flex items-center justify-center shrink-0">
               {company?.logoUrl && !companyLogoError ? (
                 <img
                   src={company.logoUrl}
                   alt={brandName}
-                  className="h-8 w-auto max-w-[120px] object-contain shrink-0 block"
+                  className="h-32px w-auto max-w-120px object-contain shrink-0 block"
                   onError={() => setCompanyLogoError(true)}
                 />
               ) : (
-                <div className="w-8.5 h-8.5 min-w-[34px] min-h-[34px] rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center font-bold text-xs uppercase tracking-wider shrink-0 shadow-xs">
+                <div className="w-34px h-34px min-w-34px min-h-34px rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center font-bold text-xs uppercase tracking-wider shrink-0 shadow-xs">
                   {brandName ? brandName.substring(0, 2).toUpperCase() : "TF"}
                 </div>
               )}
             </div>
 
             <div
-              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap min-w-0 flex-1 ${
+              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap min-w-0px flex-1 ${
                 sidebarOpen
-                  ? "opacity-100 max-w-[170px] ml-2.5 translate-x-0"
-                  : "opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none"
+                  ? "opacity-100 max-w-170px ml-10px translate-x-0px"
+                  : "opacity-0 max-w-0px ml-0px -translate-x-12px pointer-events-none"
               }`}
             >
               <span className="font-bold text-sm text-white tracking-tight truncate block leading-tight">
                 {brandName}
               </span>
-              <span className="text-[10px] text-white/70 font-mono truncate block leading-tight">
+              <span className="text-10px text-white/70 font-mono truncate block leading-tight">
                 Candidate Portal
               </span>
             </div>
@@ -302,24 +302,24 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
 
           <div
             className={`transition-all duration-300 ease-in-out overflow-hidden shrink-0 ${
-              sidebarOpen ? "opacity-100 max-w-[30px]" : "opacity-0 max-w-0 pointer-events-none"
+              sidebarOpen ? "opacity-100 max-w-30px" : "opacity-0 max-w-0px pointer-events-none"
             }`}
           >
             <button
               onClick={() => setMobileSidebarOpen(false)}
-              className="lg:hidden text-white/70 hover:text-white p-1 cursor-pointer transition-opacity duration-300"
+              className="lg:hidden text-white/70 hover:text-white p-4px cursor-pointer transition-opacity duration-300"
               aria-label="Close mobile navigation"
             >
-              <X className="w-4 h-4" />
+              <X className="w-16px h-16px" />
             </button>
           </div>
         </div>
 
         {/* Sidebar User Profile Badge & Photo Upload */}
-        <div className="p-3 px-3.5 border-b border-white/10 bg-[#4D5570]/50 flex items-center transition-all duration-300 ease-in-out overflow-hidden">
+        <div className="p-12px px-14px border-b border-white/10 bg-slate-twilight/50 flex items-center transition-all duration-300 ease-in-out overflow-hidden">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="relative group w-9 h-9 min-w-[36px] min-h-[36px] rounded-full overflow-hidden ring-2 ring-orange-400/50 bg-orange-950/30 shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
+            className="relative group w-36px h-36px min-w-36px min-h-36px rounded-full overflow-hidden ring-2 ring-orange-400/50 bg-orange-950/30 shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
             title="Click to upload profile photo"
           >
             {portalState.candidate.avatarUrl ? (
@@ -338,16 +338,16 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                   : "U"}
               </div>
             )}
-            <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
-              <Camera className="w-3.5 h-3.5 text-white" />
+            <div className="absolute inset-0px bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
+              <Camera className="w-14px h-14px text-white" />
             </div>
           </div>
 
           <div
-            className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap min-w-0 flex-1 ${
+            className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap min-w-0px flex-1 ${
               sidebarOpen
-                ? "opacity-100 max-w-[170px] ml-2.5 translate-x-0"
-                : "opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none"
+                ? "opacity-100 max-w-170px ml-10px translate-x-0px"
+                : "opacity-0 max-w-0px ml-0px -translate-x-12px pointer-events-none"
             }`}
           >
             <div className="text-xs font-semibold text-white truncate leading-tight">
@@ -355,9 +355,9 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
             </div>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="text-[10px] text-[#e6ea9c] hover:underline truncate leading-tight mt-0.5 font-medium flex items-center gap-1 cursor-pointer"
+              className="text-10px text-lime-cream hover:underline truncate leading-tight mt-2px font-medium flex items-center gap-4px cursor-pointer"
             >
-              <Camera className="w-2.5 h-2.5" />
+              <Camera className="w-10px h-10px" />
               <span>Upload Photo</span>
             </button>
           </div>
@@ -366,7 +366,7 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
         {/* Sidebar Navigation Items */}
         <nav
           data-lenis-prevent
-          className="flex-1 px-2.5 py-3 space-y-1.5 overflow-y-auto transition-all duration-300 ease-in-out"
+          className="flex-1 px-10px py-12px space-y-6px overflow-y-auto transition-all duration-300 ease-in-out"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -380,16 +380,16 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                   setActiveTab(item.id);
                   setMobileSidebarOpen(false);
                 }}
-                className={`clip-path-button-sm w-full flex items-center px-3 py-2.5 text-xs font-semibold transition-all duration-300 ease-in-out cursor-pointer group overflow-hidden ${
+                className={`clip-path-button-sm w-full flex items-center px-12px py-10px text-xs font-semibold transition-all duration-300 ease-in-out cursor-pointer group overflow-hidden ${
                   isActive
-                    ? "bg-[#ff5f2e] text-white shadow-md font-bold scale-[1.02]"
-                    : "text-white/85 hover:bg-[#5B6381] hover:text-white"
+                    ? "bg-vivid-orange text-white shadow-md font-bold scale-102"
+                    : "text-white/85 hover:bg-portal-slate-light hover:text-white"
                 }`}
                 title={item.label}
               >
-                <div className="w-5 h-5 flex items-center justify-center shrink-0">
+                <div className="w-20px h-20px flex items-center justify-center shrink-0">
                   <Icon
-                    className={`w-4 h-4 shrink-0 transition-colors ${
+                    className={`w-16px h-16px shrink-0 transition-colors ${
                       isActive
                         ? "text-white fill-white/20"
                         : "text-orange-400 group-hover:text-orange-300"
@@ -397,20 +397,20 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                   />
                 </div>
                 <span
-                  className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0 flex-1 ${
+                  className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0px flex-1 ${
                     sidebarOpen
-                      ? "opacity-100 max-w-[140px] ml-2.5 translate-x-0"
-                      : "opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none"
+                      ? "opacity-100 max-w-140px ml-10px translate-x-0px"
+                      : "opacity-0 max-w-0px ml-0px -translate-x-12px pointer-events-none"
                   }`}
                 >
                   {item.label}
                 </span>
                 {item.badge !== undefined && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none shrink-0 transition-all duration-300 ease-in-out overflow-hidden ${
+                    className={`px-6px py-2px rounded-full text-10px font-bold leading-none shrink-0 transition-all duration-300 ease-in-out overflow-hidden ${
                       sidebarOpen
-                        ? "opacity-100 max-w-[40px] ml-auto scale-100"
-                        : "opacity-0 max-w-0 ml-0 scale-50 pointer-events-none"
+                        ? "opacity-100 max-w-40px ml-auto scale-100"
+                        : "opacity-0 max-w-0px ml-0px scale-50 pointer-events-none"
                     } ${
                       isActive
                         ? "bg-white/25 text-white"
@@ -426,25 +426,25 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
         </nav>
 
         {/* Sidebar Footer with Expand/Collapse & Sign Out */}
-        <div className="p-2.5 border-t border-white/10 bg-[#464D67] space-y-1 transition-all duration-300 ease-in-out overflow-hidden">
+        <div className="p-10px border-t border-white/10 bg-dusk-slate space-y-4px transition-all duration-300 ease-in-out overflow-hidden">
           {/* Desktop Expand / Collapse Toggle Button */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex items-center w-full px-2.5 py-1.5 rounded-lg text-[11px] text-white/80 hover:bg-white/10 hover:text-white transition-all duration-300 ease-in-out cursor-pointer overflow-hidden"
+            className="hidden lg:flex items-center w-full px-10px py-6px rounded-lg text-11px text-white/80 hover:bg-white/10 hover:text-white transition-all duration-300 ease-in-out cursor-pointer overflow-hidden"
             title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
           >
-            <div className="w-5 h-5 flex items-center justify-center shrink-0">
+            <div className="w-20px h-20px flex items-center justify-center shrink-0">
               <ChevronLeft
-                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${
+                className={`w-14px h-14px shrink-0 transition-transform duration-300 ${
                   !sidebarOpen ? "rotate-180 text-orange-400" : ""
                 }`}
               />
             </div>
             <span
-              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0 flex-1 ${
+              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0px flex-1 ${
                 sidebarOpen
-                  ? "opacity-100 max-w-[140px] ml-2 translate-x-0"
-                  : "opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none"
+                  ? "opacity-100 max-w-140px ml-8px translate-x-0px"
+                  : "opacity-0 max-w-0px ml-0px -translate-x-12px pointer-events-none"
               }`}
             >
               Collapse Sidebar
@@ -453,17 +453,17 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
 
           <button
             onClick={onLogout}
-            className="flex items-center w-full px-2.5 py-1.5 rounded-lg text-[11px] text-rose-200 hover:bg-rose-500/20 hover:text-rose-100 transition-all duration-300 ease-in-out cursor-pointer overflow-hidden"
+            className="flex items-center w-full px-10px py-6px rounded-lg text-11px text-rose-200 hover:bg-rose-500/20 hover:text-rose-100 transition-all duration-300 ease-in-out cursor-pointer overflow-hidden"
             title="Sign Out"
           >
-            <div className="w-5 h-5 flex items-center justify-center shrink-0">
-              <LogOut className="w-3.5 h-3.5 shrink-0 text-rose-300" />
+            <div className="w-20px h-20px flex items-center justify-center shrink-0">
+              <LogOut className="w-14px h-14px shrink-0 text-rose-300" />
             </div>
             <span
-              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0 flex-1 ${
+              className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap text-left min-w-0px flex-1 ${
                 sidebarOpen
-                  ? "opacity-100 max-w-[140px] ml-2 translate-x-0"
-                  : "opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none"
+                  ? "opacity-100 max-w-140px ml-8px translate-x-0px"
+                  : "opacity-0 max-w-0px ml-0px -translate-x-12px pointer-events-none"
               }`}
             >
               Sign Out
@@ -474,18 +474,18 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
 
       {/* 2. MAIN CONTENT AREA (Dynamic left padding to offset fixed sidebar) */}
       <div
-        className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
-          sidebarOpen ? "pl-0 lg:pl-60 xl:pl-64" : "pl-0 lg:pl-16"
+        className={`flex-1 flex flex-col min-w-0px transition-all duration-300 ${
+          sidebarOpen ? "pl-0px lg:pl-240px xl:pl-256px" : "pl-0px lg:pl-64px"
         }`}
       >
         {/* Top Header Bar (Fixed at top) */}
         <header
-          className={`fixed top-0 right-0 h-12 min-h-[48px] bg-white/95 dark:bg-slate-850/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-4 sm:px-6 shrink-0 z-30 transition-all duration-300 ${
-            sidebarOpen ? "left-0 lg:left-60 xl:left-64" : "left-0 lg:left-16"
+          className={`fixed top-0px right-0px h-48px min-h-48px bg-white/95 dark:bg-slate-850/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-16px sm:px-24px shrink-0 z-30 transition-all duration-300 ${
+            sidebarOpen ? "left-0px lg:left-240px xl:left-256px" : "left-0px lg:left-64px"
           }`}
         >
           {/* Left: Sidebar Toggle Button & Current View Breadcrumbs */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-12px">
             <button
               onClick={() => {
                 if (window.innerWidth < 1024) {
@@ -494,15 +494,15 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                   setSidebarOpen(!sidebarOpen);
                 }
               }}
-              className="p-1.5 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-6px rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
               aria-label="Toggle navigation"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-16px h-16px" />
             </button>
 
             {/* Breadcrumb Title */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-8px">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                 {activeTab === "search_jobs" &&
                   (selectedJobForFullPage ? "Job Details & Overview" : "Explore Vacancies")}
@@ -520,16 +520,16 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                 {activeTab === "gdpr" && "GDPR & Privacy"}
               </span>
               {company && (
-                <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 shadow-2xs">
+                <span className="hidden md:inline-flex items-center gap-6px px-10px py-4px bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 shadow-2xs">
                   {company.logoUrl && !companyLogoError ? (
                     <img
                       src={company.logoUrl}
                       alt={company.name}
-                      className="h-4 w-auto max-w-[60px] object-contain"
+                      className="h-16px w-auto max-w-60px object-contain"
                       onError={() => setCompanyLogoError(true)}
                     />
                   ) : (
-                    <Building2 className="w-3.5 h-3.5 text-ember" />
+                    <Building2 className="w-14px h-14px text-ember" />
                   )}
                   <span>{company.name}</span>
                 </span>
@@ -538,29 +538,29 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
           </div>
 
           {/* Right: Notifications, Dark mode & User Avatar Menu */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             {/* Dark Mode Toggle */}
             <button
               onClick={onToggleDarkMode}
-              className="w-7.5 h-7.5 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-30px h-30px rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
             >
               {darkMode ? (
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <Sun className="w-14px h-14px text-amber-400" />
               ) : (
-                <Moon className="w-3.5 h-3.5" />
+                <Moon className="w-14px h-14px" />
               )}
             </button>
 
             {/* Notification Bell */}
             <button
               onClick={() => setShowNotifications(!showNotifications)}
-              className="relative w-7.5 h-7.5 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="relative w-30px h-30px rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title="Notifications"
             >
-              <Bell className="w-3.5 h-3.5" />
+              <Bell className="w-14px h-14px" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-[#00c0ef] rounded-full ring-2 ring-white dark:ring-slate-850" />
+                <span className="absolute top-4px right-4px w-6px h-6px bg-sky-cyan rounded-full ring-2 ring-white dark:ring-slate-850" />
               )}
             </button>
 
@@ -568,7 +568,7 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
             <div className="relative">
               <button
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                className="w-7.5 h-7.5 min-w-[30px] min-h-[30px] rounded-full ring-2 ring-sky-200 dark:ring-sky-900 overflow-hidden bg-sky-50 dark:bg-sky-950 flex items-center justify-center cursor-pointer hover:ring-sky-400 transition-all"
+                className="w-30px h-30px min-w-30px min-h-30px rounded-full ring-2 ring-sky-200 dark:ring-sky-900 overflow-hidden bg-sky-50 dark:bg-sky-950 flex items-center justify-center cursor-pointer hover:ring-sky-400 transition-all"
                 title="Account Menu"
               >
                 {portalState.candidate.avatarUrl ? (
@@ -578,32 +578,32 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <User className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                  <User className="w-16px h-16px text-sky-600 dark:text-sky-400" />
                 )}
               </button>
 
               {/* Profile Dropdown */}
               {showProfileMenu && (
                 <div
-                  className="absolute right-0 mt-1.5 w-56 bg-white dark:bg-slate-850 rounded-lg shadow-xl border border-slate-200 dark:border-slate-800 py-1.5 z-50 animate-fadeIn"
+                  className="absolute right-0px mt-6px w-224px bg-white dark:bg-slate-850 rounded-lg shadow-xl border border-slate-200 dark:border-slate-800 py-6px z-50 animate-fadeIn"
                   onClick={() => setShowProfileMenu(false)}
                 >
-                  <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
+                  <div className="px-14px py-8px border-b border-slate-100 dark:border-slate-800">
                     <div className="font-bold text-xs text-slate-900 dark:text-slate-100 truncate">
                       {portalState.candidate.name}
                     </div>
-                    <div className="text-[10px] text-slate-500 truncate">
+                    <div className="text-10px text-slate-500 truncate">
                       {portalState.candidate.email}
                     </div>
                   </div>
 
                   {/* Action Links */}
-                  <div className="py-1">
+                  <div className="py-4px">
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full text-left px-3.5 py-1.5 text-xs text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40 flex items-center gap-2 cursor-pointer font-medium"
+                      className="w-full text-left px-14px py-6px text-xs text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40 flex items-center gap-8px cursor-pointer font-medium"
                     >
-                      <Camera className="w-3.5 h-3.5" />
+                      <Camera className="w-14px h-14px" />
                       <span>Upload Profile Photo</span>
                     </button>
                     <button
@@ -611,9 +611,9 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                         setSelectedJobForFullPage(null);
                         setActiveTab("companies");
                       }}
-                      className="w-full text-left px-3.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-14px py-6px text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-8px cursor-pointer"
                     >
-                      <Building2 className="w-3.5 h-3.5 text-ember" />
+                      <Building2 className="w-14px h-14px text-ember" />
                       <span>Explore Companies</span>
                     </button>
                     <button
@@ -621,26 +621,26 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
                         setSelectedJobForFullPage(null);
                         setActiveTab("profile");
                       }}
-                      className="w-full text-left px-3.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-14px py-6px text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-8px cursor-pointer"
                     >
-                      <Settings className="w-3.5 h-3.5 text-slate-400" />
+                      <Settings className="w-14px h-14px text-slate-400" />
                       <span>Profile & Settings</span>
                     </button>
                     <button
                       onClick={() => setShowHelpdesk(true)}
-                      className="w-full text-left px-3.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-14px py-6px text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-8px cursor-pointer"
                     >
-                      <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
+                      <HelpCircle className="w-14px h-14px text-slate-400" />
                       <span>Helpdesk & Support</span>
                     </button>
                   </div>
 
-                  <div className="border-t border-slate-100 dark:border-slate-800 pt-1">
+                  <div className="border-t border-slate-100 dark:border-slate-800 pt-4px">
                     <button
                       onClick={onLogout}
-                      className="w-full text-left px-3.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-14px py-6px text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-8px cursor-pointer"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <LogOut className="w-14px h-14px" />
                       <span>Sign Out</span>
                     </button>
                   </div>
@@ -651,11 +651,11 @@ export const CandidateDashboardLayout: React.FC<CandidateDashboardLayoutProps> =
         </header>
 
         {/* Fixed Header Spacer */}
-        <div className="h-12 min-h-[48px] shrink-0" aria-hidden="true" />
+        <div className="h-48px min-h-48px shrink-0" aria-hidden="true" />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-[1700px] mx-auto min-w-0">
-          <div className="min-w-0">
+        <main className="flex-1 p-16px sm:p-24px lg:p-32px w-full max-w-1700px mx-auto min-w-0px">
+          <div className="min-w-0px">
             {showSettings ? (
               <CandidateSettingsComponent onClose={() => setShowSettings(false)} />
             ) : selectedJobForFullPage ? (

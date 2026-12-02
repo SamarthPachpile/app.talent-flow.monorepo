@@ -92,12 +92,12 @@ export default function CareersFAQ() {
       id="faq"
       data-section="faq"
       data-label="FAQ"
-      className="py-16 sm:py-24 max-w-1000px mx-auto px-4 sm:px-6"
+      className="py-64px sm:py-96px max-w-1000px mx-auto px-16px sm:px-24px"
     >
       {/* Top Section */}
-      <div className="flex flex-col md:flex-row justify-between gap-10 mb-16">
+      <div className="flex flex-col md:flex-row justify-between gap-40px mb-64px">
         <div>
-          <p className="text-sm text-gray-500 mb-4">Frequently asked questions</p>
+          <p className="text-sm text-gray-500 mb-16px">Frequently asked questions</p>
 
           <h2 className="text-4xl sm:text-6xl text-gray-900 leading-tight">
             We answer your questions
@@ -115,19 +115,19 @@ export default function CareersFAQ() {
           <div key={f.q} className="border-b border-gray-300">
             <button
               onClick={() => setOpenFaq(openFaq === i ? null : i)}
-              className="w-full flex justify-between items-center py-6 text-left"
+              className="w-full flex justify-between items-center py-24px text-left"
             >
               <span className="text-2xl sm:text-3xl text-gray-900 font-medium">{f.q}</span>
 
               <ChevronDown
-                className={`w-5 h-5 text-gray-600 transition-transform duration-300 ${
+                className={`w-20px h-20px text-gray-600 transition-transform duration-300 ${
                   openFaq === i ? "rotate-180" : ""
                 }`}
               />
             </button>
 
             {openFaq === i && (
-              <div className="pb-6 pr-10">
+              <div className="pb-24px pr-40px">
                 <p className="text-gray-600 leading-relaxed">{f.a}</p>
               </div>
             )}

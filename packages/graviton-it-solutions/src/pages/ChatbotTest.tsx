@@ -115,20 +115,20 @@ export default function ChatbotTest() {
         id="chatbot-test"
         data-section="chatbot-test"
         data-label="Tests"
-        className="pt-32 pb-16 sm:pt-36 max-w-[1200px] mx-auto px-4 sm:px-6"
+        className="pt-128px pb-64px sm:pt-144px max-w-1200px mx-auto px-16px sm:px-24px"
       >
-        <p className="text-10px sm:text-xs uppercase tracking-[0.3em] text-primary mb-3">
+        <p className="text-10px sm:text-xs uppercase tracking-0.3em text-primary mb-12px">
           Internal · Diagnostic
         </p>
-        <h1 className="text-3xl sm:text-5xl font-bold mb-3">Chatbot Test Suite</h1>
-        <p className="text-muted-foreground max-w-2xl mb-8">
+        <h1 className="text-3xl sm:text-5xl font-bold mb-12px">Chatbot Test Suite</h1>
+        <p className="text-muted-foreground max-w-2xl mb-32px">
           Runs {SUITE.length} sample questions against the local knowledge base and verifies the
           matched entry id and confidence. Use this to grow the dataset.
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 mb-8">
+        <div className="flex flex-wrap items-center gap-12px mb-32px">
           <div
-            className={`px-4 py-2 rounded-full text-sm font-semibold ${
+            className={`px-16px py-8px rounded-full text-sm font-semibold ${
               passed === total
                 ? "bg-green-100 text-green-700"
                 : passed / total > 0.8
@@ -140,9 +140,9 @@ export default function ChatbotTest() {
           </div>
           <button
             onClick={() => setRows(runSuite())}
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium hover:bg-gl-orange-hover transition"
+            className="inline-flex items-center gap-8px bg-primary text-primary-foreground px-16px py-8px rounded-full text-sm font-medium hover:bg-gl-orange-hover transition"
           >
-            <Play className="w-4 h-4" /> Re-run
+            <Play className="w-16px h-16px" /> Re-run
           </button>
         </div>
 
@@ -150,37 +150,37 @@ export default function ChatbotTest() {
           <table className="w-full text-sm">
             <thead className="bg-muted text-left">
               <tr>
-                <th className="px-3 py-2 w-10">#</th>
-                <th className="px-3 py-2 w-16">Pass</th>
-                <th className="px-3 py-2">Query</th>
-                <th className="px-3 py-2">Expected</th>
-                <th className="px-3 py-2">Matched</th>
-                <th className="px-3 py-2 w-20">Conf</th>
-                <th className="px-3 py-2 w-16 text-right">Score</th>
+                <th className="px-12px py-8px w-40px">#</th>
+                <th className="px-12px py-8px w-64px">Pass</th>
+                <th className="px-12px py-8px">Query</th>
+                <th className="px-12px py-8px">Expected</th>
+                <th className="px-12px py-8px">Matched</th>
+                <th className="px-12px py-8px w-80px">Conf</th>
+                <th className="px-12px py-8px w-64px text-right">Score</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r, i) => (
                 <tr key={i} className="border-t border-border">
-                  <td className="px-3 py-2 text-muted-foreground">{i + 1}</td>
-                  <td className="px-3 py-2">
+                  <td className="px-12px py-8px text-muted-foreground">{i + 1}</td>
+                  <td className="px-12px py-8px">
                     {r.pass ? (
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-700">
-                        <Check className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center justify-center w-24px h-24px rounded-full bg-green-100 text-green-700">
+                        <Check className="w-14px h-14px" />
                       </span>
                     ) : (
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-700">
-                        <X className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center justify-center w-24px h-24px rounded-full bg-red-100 text-red-700">
+                        <X className="w-14px h-14px" />
                       </span>
                     )}
                   </td>
-                  <td className="px-3 py-2">{r.test.query}</td>
-                  <td className="px-3 py-2 text-muted-foreground">
+                  <td className="px-12px py-8px">{r.test.query}</td>
+                  <td className="px-12px py-8px text-muted-foreground">
                     {r.test.expectId ?? (r.test.expectMatched === false ? "(no match)" : "—")}
                   </td>
-                  <td className="px-3 py-2 font-mono text-xs">{r.result.topId ?? "—"}</td>
-                  <td className="px-3 py-2 text-xs">{r.result.confidence}</td>
-                  <td className="px-3 py-2 text-right text-xs text-muted-foreground">
+                  <td className="px-12px py-8px font-mono text-xs">{r.result.topId ?? "—"}</td>
+                  <td className="px-12px py-8px text-xs">{r.result.confidence}</td>
+                  <td className="px-12px py-8px text-right text-xs text-muted-foreground">
                     {r.result.score?.toFixed(1) ?? "0"}
                   </td>
                 </tr>
@@ -194,28 +194,28 @@ export default function ChatbotTest() {
         id="unmatched-log"
         data-section="unmatched-log"
         data-label="Unmatched Log"
-        className="pb-24 max-w-[1200px] mx-auto px-4 sm:px-6"
+        className="pb-96px max-w-1200px mx-auto px-16px sm:px-24px"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div className="flex flex-wrap items-end justify-between gap-12px mb-16px">
           <div>
             <h2 className="text-2xl font-bold">Unmatched query log</h2>
             <p className="text-muted-foreground text-sm">
               Captured locally on this device — {log.length} entr{log.length === 1 ? "y" : "ies"}.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-8px">
             <button
               onClick={() => setLog(getUnmatchedLog())}
-              className="text-sm px-3 py-2 rounded-full border border-border hover:bg-muted"
+              className="text-sm px-12px py-8px rounded-full border border-border hover:bg-muted"
             >
               Refresh
             </button>
             <button
               disabled={log.length === 0}
               onClick={downloadLog}
-              className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-full bg-foreground text-background disabled:opacity-40"
+              className="inline-flex items-center gap-8px text-sm px-12px py-8px rounded-full bg-foreground text-background disabled:opacity-40"
             >
-              <Download className="w-4 h-4" /> CSV
+              <Download className="w-16px h-16px" /> CSV
             </button>
             <button
               disabled={log.length === 0}
@@ -223,9 +223,9 @@ export default function ChatbotTest() {
                 clearUnmatchedLog();
                 setLog(getUnmatchedLog());
               }}
-              className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-full border border-border hover:bg-muted disabled:opacity-40"
+              className="inline-flex items-center gap-8px text-sm px-12px py-8px rounded-full border border-border hover:bg-muted disabled:opacity-40"
             >
-              <Trash2 className="w-4 h-4" /> Clear
+              <Trash2 className="w-16px h-16px" /> Clear
             </button>
           </div>
         </div>
@@ -237,21 +237,21 @@ export default function ChatbotTest() {
             <table className="w-full text-sm">
               <thead className="bg-muted text-left">
                 <tr>
-                  <th className="px-3 py-2">Time</th>
-                  <th className="px-3 py-2">Confidence</th>
-                  <th className="px-3 py-2 text-right">Top score</th>
-                  <th className="px-3 py-2">Query</th>
+                  <th className="px-12px py-8px">Time</th>
+                  <th className="px-12px py-8px">Confidence</th>
+                  <th className="px-12px py-8px text-right">Top score</th>
+                  <th className="px-12px py-8px">Query</th>
                 </tr>
               </thead>
               <tbody>
                 {[...log].reverse().map((e, i) => (
                   <tr key={i} className="border-t border-border">
-                    <td className="px-3 py-2 text-xs text-muted-foreground whitespace-nowrap">
+                    <td className="px-12px py-8px text-xs text-muted-foreground whitespace-nowrap">
                       {new Date(e.ts).toLocaleString()}
                     </td>
-                    <td className="px-3 py-2 text-xs">{e.confidence}</td>
-                    <td className="px-3 py-2 text-right text-xs">{e.topScore}</td>
-                    <td className="px-3 py-2">{e.query}</td>
+                    <td className="px-12px py-8px text-xs">{e.confidence}</td>
+                    <td className="px-12px py-8px text-right text-xs">{e.topScore}</td>
+                    <td className="px-12px py-8px">{e.query}</td>
                   </tr>
                 ))}
               </tbody>

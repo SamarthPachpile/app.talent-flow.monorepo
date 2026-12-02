@@ -185,12 +185,12 @@ export default function CustomCursor() {
     <>
       <div
         ref={ringRef}
-        className="pointer-events-none fixed left-0 top-0 h-8 w-8 rounded-full border-2 border-amber-500/80 bg-amber-500/10 shadow-[0_0_12px_rgba(245,158,11,0.5)] transition-colors"
+        className="pointer-events-none fixed left-0px top-0px h-32px w-32px rounded-full border-2 border-amber-500/80 bg-amber-500/10 shadow-glow-amber-soft transition-colors"
         style={{ zIndex: 99999999, pointerEvents: "none" }}
       />
       <div
         ref={dotRef}
-        className="pointer-events-none fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.9)]"
+        className="pointer-events-none fixed left-0px top-0px h-10px w-10px rounded-full bg-amber-500 shadow-glow-amber-strong"
         style={{ zIndex: 99999999, pointerEvents: "none" }}
       />
     </>,

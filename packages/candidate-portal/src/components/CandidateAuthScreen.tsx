@@ -775,7 +775,7 @@ export function CandidateAuthScreen({
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground grid grid-cols-1 lg:grid-cols-[58%_42%] xl:grid-cols-[60%_40%] font-sans relative">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground grid grid-cols-1 lg:grid-cols-split-58-42 xl:grid-cols-split-60-40 font-sans relative">
       {/* Left Section: Cover Background Image & Candidate Roadmap Showcase */}
       <div
         className="relative hidden lg:block h-full z-20"
@@ -784,24 +784,24 @@ export function CandidateAuthScreen({
         }}
       >
         <div
-          className="relative flex flex-col justify-between p-10 xl:p-14 pr-16 xl:pr-24 text-white overflow-hidden h-full"
+          className="relative flex flex-col justify-between p-40px xl:p-56px pr-64px xl:pr-96px text-white overflow-hidden h-full"
           style={{
             clipPath: "polygon(0 0, 100% 0, calc(100% - 60px) 50%, 100% 100%, 0 100%)",
           }}
         >
           {/* Background Image with Overlay */}
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+            className="absolute inset-0px bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
             style={{
               backgroundImage: `url('/assets/hero-bg.jpg'), url('/assets/Cnadidates Portal UI.jpg')`,
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-[2px] pointer-events-none" />
-          <div className="absolute inset-0 bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
+          <div className="absolute inset-0px bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-2px pointer-events-none" />
+          <div className="absolute inset-0px bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
 
           {/* Subtle Arrow Edge Accent Highlight Border */}
           <div
-            className="absolute inset-0 pointer-events-none z-20"
+            className="absolute inset-0px pointer-events-none z-20"
             style={{
               clipPath:
                 "polygon(100% 0, calc(100% - 60px) 50%, 100% 100%, calc(100% - 2px) 100%, calc(100% - 62px) 50%, calc(100% - 2px) 0)",
@@ -812,52 +812,52 @@ export function CandidateAuthScreen({
 
           {/* Top Branding */}
           <div className="relative z-10 flex items-center justify-between">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-12px">
               {company ? (
                 company.logoUrl ? (
                   <img
                     src={company.logoUrl}
                     alt={company.name}
-                    className="h-11 w-auto max-w-[200px] object-contain shrink-0 drop-shadow-md"
+                    className="h-44px w-auto max-w-200px object-contain shrink-0 drop-shadow-md"
                   />
                 ) : (
                   <span
-                    className="grid size-11 place-items-center rounded-xl text-white font-bold text-base shadow-lg shrink-0 border border-white/20 backdrop-blur-md"
+                    className="grid size-44px place-items-center rounded-xl text-white font-bold text-base shadow-lg shrink-0 border border-white/20 backdrop-blur-md"
                     style={{ backgroundColor: company.brandColor || "#6366f1" }}
                   >
                     {company.name.substring(0, 2).toUpperCase()}
                   </span>
                 )
               ) : (
-                <span className="grid size-11 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-lg shadow-ember/30 shrink-0">
+                <span className="grid size-44px place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-lg shadow-ember/30 shrink-0">
                   TF
                 </span>
               )}
               <div className="flex flex-col leading-none">
                 <span className="text-xl font-bold tracking-tight text-white">
                   {company ? company.name : "TalentFlow"}
-                  <sup className="text-[10px] top-0 ml-0.5 font-bold text-ember">®</sup>
+                  <sup className="text-10px top-0px ml-2px font-bold text-ember">®</sup>
                 </span>
-                <span className="text-11px text-white/70 mt-0.5 font-medium">
+                <span className="text-11px text-white/70 mt-2px font-medium">
                   {company ? "Candidate Experience Portal" : "Candidate Career Portal"}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-8px px-14px py-6px rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
+              <span className="size-8px rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-semibold text-11px">Real-Time Sync</span>
             </div>
           </div>
 
           {/* Center Showcase Info */}
-          <div className="relative z-10 my-auto py-8 space-y-6 w-full">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
-              <Sparkles className="size-4" />
+          <div className="relative z-10 my-auto py-32px space-y-24px w-full">
+            <div className="inline-flex items-center gap-8px px-14px py-6px rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
+              <Sparkles className="size-16px" />
               <span>Interactive 6-Stage Candidate Roadmap</span>
             </div>
 
-            <div className="space-y-3 w-full">
+            <div className="space-y-12px w-full">
               <h1 className="text-3xl xl:text-4xl 2xl:text-5xl font-display font-bold leading-tight tracking-tight text-white">
                 {company
                   ? `Welcome to ${company.name}'s Hiring & Onboarding Portal`
@@ -870,9 +870,9 @@ export function CandidateAuthScreen({
             </div>
 
             {/* Interactive Steps Pill Grid */}
-            <div className="grid grid-cols-2 gap-3 pt-1 w-full">
-              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+            <div className="grid grid-cols-2 gap-12px pt-4px w-full">
+              <div className="p-12px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-10px">
+                <span className="size-24px rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
                   1
                 </span>
                 <div>
@@ -881,8 +881,8 @@ export function CandidateAuthScreen({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+              <div className="p-12px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-10px">
+                <span className="size-24px rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
                   2
                 </span>
                 <div>
@@ -891,8 +891,8 @@ export function CandidateAuthScreen({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+              <div className="p-12px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-10px">
+                <span className="size-24px rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
                   3
                 </span>
                 <div>
@@ -901,8 +901,8 @@ export function CandidateAuthScreen({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-2.5">
-                <span className="size-6 rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
+              <div className="p-12px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-10px">
+                <span className="size-24px rounded-lg bg-ember/30 border border-ember/40 text-ember text-xs font-bold grid place-items-center shrink-0">
                   4
                 </span>
                 <div>
@@ -914,14 +914,14 @@ export function CandidateAuthScreen({
           </div>
 
           {/* Bottom Trust Footer */}
-          <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/15 text-xs text-white/75">
-            <div className="flex items-center gap-4">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="size-3.5 text-emerald-400" />
+          <div className="relative z-10 flex items-center justify-between pt-24px border-t border-white/15 text-xs text-white/75">
+            <div className="flex items-center gap-16px">
+              <span className="flex items-center gap-6px">
+                <ShieldCheck className="size-14px text-emerald-400" />
                 <span>100% GDPR Compliant</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <Lock className="size-3.5 text-ember" />
+              <span className="flex items-center gap-6px">
+                <Lock className="size-14px text-ember" />
                 <span>AES-256 Auth Encryption</span>
               </span>
             </div>
@@ -933,39 +933,39 @@ export function CandidateAuthScreen({
       {/* Right Section: Form Container */}
       <div
         data-lenis-prevent
-        className="h-full min-h-screen lg:min-h-0 lg:max-h-screen overflow-y-auto relative z-10 flex flex-col overscroll-contain"
+        className="h-full min-h-screen lg:min-h-0px lg:max-h-screen overflow-y-auto relative z-10 flex flex-col overscroll-contain"
         style={{
           WebkitOverflowScrolling: "touch",
           touchAction: "pan-y",
         }}
       >
-        <div className="flex-1 flex flex-col justify-between items-center p-6 sm:p-10 lg:p-8 xl:p-12 2xl:p-14 min-h-full w-full">
-          <div className="w-full max-w-xl mx-auto my-auto py-6 space-y-6">
+        <div className="flex-1 flex flex-col justify-between items-center p-24px sm:p-40px lg:p-32px xl:p-48px 2xl:p-56px min-h-full w-full">
+          <div className="w-full max-w-xl mx-auto my-auto py-24px space-y-24px">
             {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-12px border-b border-border pb-16px">
+              <div className="flex items-center gap-12px">
                 {company ? (
                   company.logoUrl ? (
                     <img
                       src={company.logoUrl}
                       alt={company.name}
-                      className="h-11 w-auto max-w-[200px] object-contain shrink-0"
+                      className="h-44px w-auto max-w-200px object-contain shrink-0"
                     />
                   ) : (
                     <span
-                      className="grid size-11 place-items-center rounded-xl text-white font-bold text-base shadow-xs shrink-0"
+                      className="grid size-44px place-items-center rounded-xl text-white font-bold text-base shadow-xs shrink-0"
                       style={{ backgroundColor: company.brandColor || "#6366f1" }}
                     >
                       {company.name.substring(0, 2).toUpperCase()}
                     </span>
                   )
                 ) : (
-                  <span className="grid size-10 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-xs shrink-0">
+                  <span className="grid size-40px place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm shadow-xs shrink-0">
                     TF
                   </span>
                 )}
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-8px">
                     <AnimatePresence mode="wait">
                       <motion.h2
                         key={mode}
@@ -992,7 +992,7 @@ export function CandidateAuthScreen({
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="text-xs text-muted-foreground mt-0.5"
+                      className="text-xs text-muted-foreground mt-2px"
                     >
                       {company
                         ? mode === "signup"
@@ -1006,15 +1006,15 @@ export function CandidateAuthScreen({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-8px">
                 {(onBackToCompanies || onBackToHome) && (
                   <button
                     type="button"
                     onClick={onBackToCompanies || onBackToHome}
-                    className="px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                    className="px-12px py-6px rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer flex items-center gap-4px shrink-0"
                     title="Switch Company Portal"
                   >
-                    <ArrowLeft className="size-3.5 text-ember" />
+                    <ArrowLeft className="size-14px text-ember" />
                     <span>Switch Company</span>
                   </button>
                 )}
@@ -1024,16 +1024,16 @@ export function CandidateAuthScreen({
                   whileTap={{ scale: 0.97 }}
                   type="button"
                   onClick={() => setMode(mode === "login" ? "signup" : "login")}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ember hover:text-ember-foreground hover:bg-ember transition-all cursor-pointer bg-ember/10 px-3.5 py-1.5 rounded-xl border border-ember/30 shadow-2xs shrink-0"
+                  className="inline-flex items-center gap-6px text-xs font-semibold text-ember hover:text-ember-foreground hover:bg-ember transition-all cursor-pointer bg-ember/10 px-14px py-6px rounded-xl border border-ember/30 shadow-2xs shrink-0"
                 >
                   {mode === "login" ? (
                     <>
-                      <UserPlus className="size-3.5" />
+                      <UserPlus className="size-14px" />
                       <span>Create Candidate Account</span>
                     </>
                   ) : (
                     <>
-                      <LogIn className="size-3.5" />
+                      <LogIn className="size-14px" />
                       <span>Sign In to Account</span>
                     </>
                   )}
@@ -1042,14 +1042,14 @@ export function CandidateAuthScreen({
             </div>
 
             {/* Google Authentication Button */}
-            <div className="space-y-3">
+            <div className="space-y-12px">
               <button
                 type="button"
                 onClick={handleGoogleAuth}
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl border border-border bg-surface hover:bg-accent text-foreground text-xs font-semibold shadow-xs transition-all flex items-center justify-center gap-3 cursor-pointer hover:border-ember/40 disabled:opacity-50"
+                className="w-full py-10px px-16px rounded-xl border border-border bg-surface hover:bg-accent text-foreground text-xs font-semibold shadow-xs transition-all flex items-center justify-center gap-12px cursor-pointer hover:border-ember/40 disabled:opacity-50"
               >
-                <svg className="size-4 shrink-0" viewBox="0 0 24 24">
+                <svg className="size-16px shrink-0" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -1070,16 +1070,16 @@ export function CandidateAuthScreen({
                 <span>{mode === "signup" ? "Sign up with Google" : "Sign in with Google"}</span>
               </button>
 
-              <div className="relative flex items-center justify-center my-2">
+              <div className="relative flex items-center justify-center my-8px">
                 <div className="border-t border-border w-full" />
-                <span className="bg-card px-3 text-10px text-muted-foreground uppercase tracking-wider font-semibold absolute">
+                <span className="bg-card px-12px text-10px text-muted-foreground uppercase tracking-wider font-semibold absolute">
                   or continue with email
                 </span>
               </div>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-16px">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={mode}
@@ -1089,73 +1089,73 @@ export function CandidateAuthScreen({
                   transition={{ duration: 0.22, ease: "easeInOut" }}
                 >
                   {mode === "signup" ? (
-                    <div className="space-y-4">
+                    <div className="space-y-16px">
                       {/* Row 1: Full Name & Mobile Number */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Legal Full Name <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <User className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="text"
                               required
                               value={fullName}
                               onChange={(e) => setFullName(e.target.value)}
                               placeholder="e.g. Alex Rivera"
-                              className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                              className="w-full pl-36px pr-12px py-8px rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Mobile Number <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Phone className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="tel"
                               required
                               value={mobileNumber}
                               onChange={(e) => setMobileNumber(e.target.value)}
                               placeholder="+1 (555) 234-5678"
-                              className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                              className="w-full pl-36px pr-12px py-8px rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
                       </div>
 
                       {/* Row 2: Email & Country */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Email Address <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Mail className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="email"
                               required
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="candidate@example.com"
-                              className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                              className="w-full pl-36px pr-12px py-8px rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Country <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Globe className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <select
                               value={country}
                               onChange={(e) => setCountry(e.target.value)}
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                             >
                               {Object.keys(COUNTRY_OPTIONS).map((cName) => (
                                 <option key={cName} value={cName}>
@@ -1168,40 +1168,40 @@ export function CandidateAuthScreen({
                       </div>
 
                       {/* Row 3: Password & Confirm Password */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Password <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="password"
                               required
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder="••••••••••••"
-                              className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                              className="w-full pl-36px pr-12px py-8px rounded-lg bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center justify-between mb-4px">
                             <label className="block text-xs font-semibold text-foreground">
                               Confirm Password <span className="text-ember">*</span>
                             </label>
                             <span className="text-10px text-muted-foreground">Must match</span>
                           </div>
                           <div className="relative">
-                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="password"
                               required
                               value={confirmPassword}
                               onChange={(e) => setConfirmPassword(e.target.value)}
                               placeholder="••••••••••••"
-                              className={`w-full pl-9 pr-3 py-2 rounded-lg bg-surface border text-foreground text-xs focus:outline-none font-mono ${
+                              className={`w-full pl-36px pr-12px py-8px rounded-lg bg-surface border text-foreground text-xs focus:outline-none font-mono ${
                                 confirmPassword && confirmPassword !== password
                                   ? "border-destructive focus:ring-1 focus:ring-destructive"
                                   : "border-input focus:border-ember"
@@ -1212,22 +1212,22 @@ export function CandidateAuthScreen({
                       </div>
 
                       {/* Row 4: Third-Party Free CAPTCHA Widget */}
-                      <div className="p-3 bg-surface rounded-xl border border-border flex items-center justify-between shadow-xs">
-                        <div className="flex items-center gap-3">
+                      <div className="p-12px bg-surface rounded-xl border border-border flex items-center justify-between shadow-xs">
+                        <div className="flex items-center gap-12px">
                           <button
                             type="button"
                             onClick={() => setIsCaptchaVerified(!isCaptchaVerified)}
-                            className={`size-6 rounded border flex items-center justify-center transition-all cursor-pointer ${
+                            className={`size-24px rounded border flex items-center justify-center transition-all cursor-pointer ${
                               isCaptchaVerified
                                 ? "bg-success text-success-foreground border-success"
                                 : "bg-card border-input hover:border-ember"
                             }`}
                           >
-                            {isCaptchaVerified && <CheckCircle2 className="size-4" />}
+                            {isCaptchaVerified && <CheckCircle2 className="size-16px" />}
                           </button>
                           <div className="text-left">
-                            <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                              <ShieldCheck className="size-3.5 text-ember" />
+                            <p className="text-xs font-semibold text-foreground flex items-center gap-6px">
+                              <ShieldCheck className="size-14px text-ember" />
                               <span>Security CAPTCHA Check</span>
                             </p>
                             <p className="text-10px text-muted-foreground">
@@ -1235,18 +1235,18 @@ export function CandidateAuthScreen({
                             </p>
                           </div>
                         </div>
-                        <span className="text-10px font-semibold text-success bg-success/15 px-2 py-0.5 rounded border border-success/30">
+                        <span className="text-10px font-semibold text-success bg-success/15 px-8px py-2px rounded border border-success/30">
                           VERIFIED
                         </span>
                       </div>
 
                       {/* Row 5: Terms Checkbox */}
-                      <label className="flex items-start gap-2 text-xs text-foreground cursor-pointer pt-1">
+                      <label className="flex items-start gap-8px text-xs text-foreground cursor-pointer pt-4px">
                         <input
                           type="checkbox"
                           checked={acceptTerms}
                           onChange={(e) => setAcceptTerms(e.target.checked)}
-                          className="rounded text-ember focus:ring-ember cursor-pointer mt-0.5"
+                          className="rounded text-ember focus:ring-ember cursor-pointer mt-2px"
                         />
                         <span className="text-11px leading-tight text-muted-foreground">
                           I accept the{" "}
@@ -1261,39 +1261,39 @@ export function CandidateAuthScreen({
                       </label>
                     </div>
                   ) : (
-                    <div className="space-y-4">
+                    <div className="space-y-16px">
                       {/* Email Address */}
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label className="block text-xs font-semibold text-foreground mb-4px">
                           Email Address <span className="text-ember">*</span>
                         </label>
                         <div className="relative">
-                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Mail className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                           <input
                             type="email"
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="candidate@example.com"
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                            className="w-full pl-36px pr-12px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                           />
                         </div>
                       </div>
 
                       {/* Password */}
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label className="block text-xs font-semibold text-foreground mb-4px">
                           Password <span className="text-ember">*</span>
                         </label>
                         <div className="relative">
-                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                           <input
                             type="password"
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••••••"
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                            className="w-full pl-36px pr-12px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                           />
                         </div>
                       </div>
@@ -1309,7 +1309,7 @@ export function CandidateAuthScreen({
                 disabled={
                   isSubmitting || (mode === "signup" && (!isCaptchaVerified || !acceptTerms))
                 }
-                className="w-full py-3 rounded-xl bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-12px rounded-xl bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 transition-all flex items-center justify-center gap-8px cursor-pointer mt-16px disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <span>Authenticating...</span>
@@ -1318,28 +1318,28 @@ export function CandidateAuthScreen({
                     <span>
                       {mode === "signup" ? "Register Candidate Account" : "Sign In to Portal"}
                     </span>
-                    <ArrowRight className="size-4" />
+                    <ArrowRight className="size-16px" />
                   </>
                 )}
               </motion.button>
 
               {/* Single Mode Toggle Action Under Form */}
-              <div className="pt-2 text-center">
+              <div className="pt-8px text-center">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={() => setMode(mode === "login" ? "signup" : "login")}
-                  className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors cursor-pointer py-1"
+                  className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-6px transition-colors cursor-pointer py-4px"
                 >
                   <span>
                     {mode === "login"
                       ? "Don't have a candidate account yet?"
                       : "Already registered for this portal?"}
                   </span>
-                  <span className="text-ember font-bold hover:underline inline-flex items-center gap-1">
+                  <span className="text-ember font-bold hover:underline inline-flex items-center gap-4px">
                     {mode === "login" ? "Create an account" : "Sign in now"}
-                    <ArrowRight className="size-3" />
+                    <ArrowRight className="size-12px" />
                   </span>
                 </motion.button>
               </div>
@@ -1347,9 +1347,9 @@ export function CandidateAuthScreen({
           </div>
 
           {/* Bottom Footer */}
-          <div className="pt-6 mt-auto border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3 shrink-0 w-full">
+          <div className="pt-24px mt-auto border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-12px shrink-0 w-full">
             <span>© {new Date().getFullYear()} TalentFlow Inc. All rights reserved.</span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-16px">
               <a href="/" className="hover:text-foreground transition-colors">
                 Candidate Home
               </a>
@@ -1366,12 +1366,12 @@ export function CandidateAuthScreen({
 
       {/* Account Verification Link & 6-Digit OTP Modal */}
       {showEmailVerificationModal && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-6 shadow-lifted space-y-4 animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div className="flex items-center gap-3">
-                <div className="grid size-10 place-items-center rounded-xl bg-ember/15 text-ember font-bold shrink-0">
-                  <KeyRound className="size-5" />
+        <div className="fixed inset-0px z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-16px">
+          <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-24px shadow-lifted space-y-16px animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center justify-between border-b border-border pb-12px">
+              <div className="flex items-center gap-12px">
+                <div className="grid size-40px place-items-center rounded-xl bg-ember/15 text-ember font-bold shrink-0">
+                  <KeyRound className="size-20px" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground">
@@ -1385,20 +1385,20 @@ export function CandidateAuthScreen({
               <button
                 type="button"
                 onClick={handleGoBackToEditForm}
-                className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer bg-surface px-2.5 py-1 rounded-lg border border-border transition-colors"
+                className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-4px cursor-pointer bg-surface px-10px py-4px rounded-lg border border-border transition-colors"
                 title="Go back to edit form"
               >
-                <ArrowLeft className="size-3.5" />
+                <ArrowLeft className="size-14px" />
                 <span>Edit Form</span>
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-16px">
               {/* Notice Banner */}
-              <div className="bg-surface p-3.5 rounded-xl border border-border space-y-2 text-xs">
+              <div className="bg-surface p-14px rounded-xl border border-border space-y-8px text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-foreground font-medium flex items-center gap-1.5">
-                    <Mail className="size-3.5 text-ember" />
+                  <span className="text-foreground font-medium flex items-center gap-6px">
+                    <Mail className="size-14px text-ember" />
                     <span>Verification Code Sent To:</span>
                   </span>
                   {!isEditingEmailInModal && (
@@ -1408,48 +1408,48 @@ export function CandidateAuthScreen({
                         setEditEmailInput(createdUserEmail || email);
                         setIsEditingEmailInModal(true);
                       }}
-                      className="text-xs text-ember hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-ember hover:underline font-semibold flex items-center gap-4px cursor-pointer"
                     >
-                      <Edit3 className="size-3.5" />
+                      <Edit3 className="size-14px" />
                       <span>Edit Email</span>
                     </button>
                   )}
                 </div>
 
                 {!isEditingEmailInModal ? (
-                  <div className="flex items-center justify-between bg-card p-2.5 rounded-lg border border-border gap-2">
+                  <div className="flex items-center justify-between bg-card p-10px rounded-lg border border-border gap-8px">
                     <p className="font-mono text-ember font-semibold text-sm break-all">
                       {createdUserEmail || email}
                     </p>
-                    <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30 shrink-0">
+                    <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-8px py-2px rounded border border-amber-500/30 shrink-0">
                       PENDING VERIFICATION
                     </span>
                   </div>
                 ) : (
-                  <div className="space-y-2 bg-card p-3 rounded-lg border border-ember/50">
+                  <div className="space-y-8px bg-card p-12px rounded-lg border border-ember/50">
                     <label className="block text-11px font-semibold text-foreground">
                       Correction: Enter correct candidate email address
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex gap-8px">
                       <input
                         type="email"
                         value={editEmailInput}
                         onChange={(e) => setEditEmailInput(e.target.value)}
                         placeholder="correct.email@domain.com"
-                        className="flex-1 bg-surface border border-input rounded-lg px-3 py-1.5 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                        className="flex-1 bg-surface border border-input rounded-lg px-12px py-6px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                       />
                       <button
                         type="button"
                         onClick={handleSaveInlineEmailEdit}
-                        className="px-3 py-1.5 rounded-lg bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                        className="px-12px py-6px rounded-lg bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 transition-colors flex items-center gap-4px cursor-pointer shrink-0"
                       >
-                        <Check className="size-3.5" />
+                        <Check className="size-14px" />
                         <span>Update & Resend</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsEditingEmailInModal(false)}
-                        className="px-2.5 py-1.5 rounded-lg bg-surface border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer shrink-0"
+                        className="px-10px py-6px rounded-lg bg-surface border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer shrink-0"
                       >
                         Cancel
                       </button>
@@ -1459,12 +1459,12 @@ export function CandidateAuthScreen({
               </div>
 
               {/* 6-Digit OTP Passcode Inputs */}
-              <div className="space-y-2.5">
+              <div className="space-y-10px">
                 <label className="block text-xs font-semibold text-foreground">
                   Enter 6-Digit Verification Code
                 </label>
 
-                <div className="flex justify-between gap-2">
+                <div className="flex justify-between gap-8px">
                   {otpDigits.map((digit, index) => (
                     <input
                       key={index}
@@ -1476,7 +1476,7 @@ export function CandidateAuthScreen({
                       onChange={(e) => handleOtpDigitChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={handleOtpPaste}
-                      className="size-12 text-center text-xl font-bold font-mono bg-surface border-2 border-border focus:border-ember focus:ring-2 focus:ring-ember/20 rounded-xl text-foreground outline-none transition-all"
+                      className="size-48px text-center text-xl font-bold font-mono bg-surface border-2 border-border focus:border-ember focus:ring-2 focus:ring-ember/20 rounded-xl text-foreground outline-none transition-all"
                       placeholder="•"
                     />
                   ))}
@@ -1484,21 +1484,21 @@ export function CandidateAuthScreen({
               </div>
 
               {/* Main Submit Button */}
-              <div className="pt-1">
+              <div className="pt-4px">
                 <button
                   type="button"
                   disabled={isVerifyingOtp}
                   onClick={() => handleVerifyOtpCode()}
-                  className="w-full py-3 rounded-xl bg-ember text-white text-sm font-semibold hover:bg-ember/90 cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-ember/20 transition-all disabled:opacity-60"
+                  className="w-full py-12px rounded-xl bg-ember text-white text-sm font-semibold hover:bg-ember/90 cursor-pointer flex items-center justify-center gap-8px shadow-md shadow-ember/20 transition-all disabled:opacity-60"
                 >
                   {isVerifyingOtp ? (
                     <>
-                      <Loader2 className="size-4 animate-spin" />
+                      <Loader2 className="size-16px animate-spin" />
                       <span>Verifying Passcode...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="size-4" />
+                      <CheckCircle2 className="size-16px" />
                       <span>Verify Email & Complete Profile</span>
                     </>
                   )}
@@ -1506,27 +1506,27 @@ export function CandidateAuthScreen({
               </div>
 
               {/* Real-Time Auto Verification Status Indicator */}
-              <div className="p-2.5 bg-card border border-border rounded-xl flex items-center justify-between shadow-xs">
-                <div className="flex items-center gap-2">
-                  <Loader2 className="size-3.5 animate-spin text-ember shrink-0" />
+              <div className="p-10px bg-card border border-border rounded-xl flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-8px">
+                  <Loader2 className="size-14px animate-spin text-ember shrink-0" />
                   <p className="text-11px text-muted-foreground">
                     Link clicked in inbox or code entered will auto-activate your profile.
                   </p>
                 </div>
-                <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30 shrink-0">
+                <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-8px py-2px rounded border border-amber-500/30 shrink-0">
                   LISTENING
                 </span>
               </div>
 
               {/* Action Buttons Row */}
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="grid grid-cols-2 gap-8px pt-4px">
                 <button
                   type="button"
                   disabled={isResendingEmail || resendCooldown > 0}
                   onClick={handleResendEmailVerification}
-                  className="w-full py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 transition-colors"
+                  className="w-full py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-6px disabled:opacity-50 transition-colors"
                 >
-                  <RefreshCw className={`size-3.5 ${isResendingEmail ? "animate-spin" : ""}`} />
+                  <RefreshCw className={`size-14px ${isResendingEmail ? "animate-spin" : ""}`} />
                   <span>
                     {isResendingEmail
                       ? "Sending..."
@@ -1539,9 +1539,9 @@ export function CandidateAuthScreen({
                 <button
                   type="button"
                   onClick={handleGoBackToEditForm}
-                  className="w-full py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-6px transition-colors"
                 >
-                  <ArrowLeft className="size-3.5 text-ember" />
+                  <ArrowLeft className="size-14px text-ember" />
                   <span>Change Email</span>
                 </button>
               </div>

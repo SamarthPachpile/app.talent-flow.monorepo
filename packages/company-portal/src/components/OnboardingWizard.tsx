@@ -518,15 +518,15 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-start p-3 sm:p-6 md:p-8 font-sans relative overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-start p-12px sm:p-24px md:p-32px font-sans relative overflow-x-hidden">
       {/* Background Ambient Glow & Subtle Grids */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#f9731612,transparent_70%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0px bg-[radial-gradient(ellipse_at_top,#f9731612,transparent_70%)] pointer-events-none" />
+      <div className="absolute inset-0px bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
       {/* Main Top Header Display */}
-      <div className="w-full max-w-5xl mx-auto mb-6 text-center space-y-2 relative z-10 pt-2">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ember/10 text-ember border border-ember/20 text-xs font-semibold backdrop-blur-md shadow-sm mb-1">
-          <Sparkles className="size-3.5 animate-pulse" />
+      <div className="w-full max-w-5xl mx-auto mb-24px text-center space-y-8px relative z-10 pt-8px">
+        <div className="inline-flex items-center gap-8px px-16px py-6px rounded-full bg-ember/10 text-ember border border-ember/20 text-xs font-semibold backdrop-blur-md shadow-sm mb-4px">
+          <Sparkles className="size-14px animate-pulse" />
           <span>Step 2 — First Login (Company Setup Wizard)</span>
         </div>
 
@@ -538,18 +538,18 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
           Let's set up your workspace.
         </p>
 
-        <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-          <Clock className="size-3.5" />
+        <div className="inline-flex items-center gap-8px text-xs font-semibold text-amber-500 bg-amber-500/10 px-12px py-4px rounded-full border border-amber-500/20">
+          <Clock className="size-14px" />
           <span>Estimated time: 8–10 minutes</span>
         </div>
       </div>
 
       {/* Step Stepper Navigation Header */}
-      <div className="w-full max-w-5xl mx-auto mb-6 relative z-10">
-        <div className="bg-card/90 border border-border/80 rounded-2xl p-4 shadow-lg backdrop-blur-xl">
-          <div className="flex items-center justify-between mb-3 px-1">
-            <div className="flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-xs">
+      <div className="w-full max-w-5xl mx-auto mb-24px relative z-10">
+        <div className="bg-card/90 border border-border/80 rounded-2xl p-16px shadow-lg backdrop-blur-xl">
+          <div className="flex items-center justify-between mb-12px px-4px">
+            <div className="flex items-center gap-8px">
+              <span className="grid size-28px place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-xs">
                 {state.currentStep}
               </span>
               <span className="font-display font-bold text-sm text-foreground">
@@ -562,7 +562,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
           </div>
 
           {/* Progress Bar */}
-          <div className="w-full bg-surface h-2 rounded-full overflow-hidden border border-border/40 mb-3">
+          <div className="w-full bg-surface h-8px rounded-full overflow-hidden border border-border/40 mb-12px">
             <motion.div
               className="bg-gradient-to-r from-ember via-amber-500 to-emerald-500 h-full rounded-full"
               initial={{ width: 0 }}
@@ -572,7 +572,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
           </div>
 
           {/* Step Pill Selector Bar (Scrollable) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+          <div className="flex items-center gap-6px overflow-x-auto pb-4px scrollbar-thin">
             {steps.map((s) => {
               const isCurrent = state.currentStep === s.num;
               const isDone = state.currentStep > s.num;
@@ -581,7 +581,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 <button
                   key={s.num}
                   onClick={() => setState((prev) => ({ ...prev, currentStep: s.num }))}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium shrink-0 transition-all cursor-pointer ${
+                  className={`flex items-center gap-6px px-12px py-6px rounded-xl text-xs font-medium shrink-0 transition-all cursor-pointer ${
                     isCurrent
                       ? "bg-ember text-ember-foreground font-bold shadow-md ring-2 ring-ember/30"
                       : isDone
@@ -589,7 +589,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         : "bg-surface text-muted-foreground border border-border/60 hover:bg-surface/80"
                   }`}
                 >
-                  {isDone ? <Check className="size-3" /> : <Icon className="size-3" />}
+                  {isDone ? <Check className="size-12px" /> : <Icon className="size-12px" />}
                   <span>
                     {s.num}. {s.title}
                   </span>
@@ -601,7 +601,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
       </div>
 
       {/* Main Wizard Content Card */}
-      <div className="w-full max-w-5xl bg-card/90 border border-border/90 rounded-3xl shadow-2xl backdrop-blur-xl p-5 sm:p-8 md:p-10 relative z-10 mb-10 overflow-hidden">
+      <div className="w-full max-w-5xl bg-card/90 border border-border/90 rounded-3xl shadow-2xl backdrop-blur-xl p-20px sm:p-32px md:p-40px relative z-10 mb-40px overflow-hidden">
         <AnimatePresence mode="wait">
           {/* STEP 1: COMPANY PROFILE */}
           {state.currentStep === 1 && (
@@ -610,14 +610,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 1 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Building2 className="text-ember size-7" /> Company Profile Setup
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Building2 className="text-ember size-28px" /> Company Profile Setup
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Provide primary branding, registration details, tax identifiers, and official
@@ -626,21 +626,21 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Pre-filled Registration Banner */}
-              <div className="p-4 rounded-2xl bg-surface border border-border flex items-center justify-between shadow-xs">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm">
+              <div className="p-16px rounded-2xl bg-surface border border-border flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-12px">
+                  <span className="grid size-40px place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-sm">
                     {state.profile.name.slice(0, 2).toUpperCase() || "TF"}
                   </span>
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-8px">
                       <h3 className="font-display font-bold text-sm text-foreground">
                         {state.profile.name}
                       </h3>
-                      <span className="text-10px bg-ember/15 text-ember font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <CheckCircle2 className="size-3" /> Pre-filled from Signup
+                      <span className="text-10px bg-ember/15 text-ember font-bold px-8px py-2px rounded-full flex items-center gap-4px">
+                        <CheckCircle2 className="size-12px" /> Pre-filled from Signup
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-2px">
                       Account Admin:{" "}
                       <span className="text-foreground font-medium">{state.admin.fullName}</span> (
                       {state.admin.workEmail})
@@ -658,28 +658,28 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Logo & Cover Image File Selection from Device Internal Storage */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-2xl bg-surface/60 border border-border/70">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-20px p-16px rounded-2xl bg-surface/60 border border-border/70">
                 {/* Logo File Selector */}
-                <div className="space-y-2">
+                <div className="space-y-8px">
                   <label className="block text-xs font-bold text-foreground uppercase tracking-wider flex items-center justify-between">
                     <span>Company Logo (From Device Storage)</span>
                     <span className="text-10px text-ember font-semibold">Device Storage Only</span>
                   </label>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-12px">
                     {state.profile.logoUrl ? (
                       <img
                         src={state.profile.logoUrl}
                         alt="Logo Preview"
-                        className="h-14 w-auto max-w-[200px] object-contain shrink-0"
+                        className="h-56px w-auto max-w-200px object-contain shrink-0"
                       />
                     ) : (
-                      <div className="size-14 rounded-xl border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-muted-foreground shrink-0">
-                        <Building2 className="size-5" />
+                      <div className="size-56px rounded-xl border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-muted-foreground shrink-0">
+                        <Building2 className="size-20px" />
                       </div>
                     )}
-                    <div className="flex-1 space-y-1.5">
-                      <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-ember text-ember-foreground hover:bg-ember/90 text-xs font-semibold shadow-xs transition-colors cursor-pointer">
-                        <Upload className="size-3.5" />
+                    <div className="flex-1 space-y-6px">
+                      <label className="inline-flex items-center gap-8px px-12px py-8px rounded-xl bg-ember text-ember-foreground hover:bg-ember/90 text-xs font-semibold shadow-xs transition-colors cursor-pointer">
+                        <Upload className="size-14px" />
                         <span>Choose Logo File</span>
                         <input
                           type="file"
@@ -692,9 +692,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         <button
                           type="button"
                           onClick={() => updateProfile("logoUrl", "")}
-                          className="ml-2 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                          className="ml-8px inline-flex items-center gap-4px px-10px py-6px rounded-xl border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                         >
-                          <Trash2 className="size-3 text-destructive" />
+                          <Trash2 className="size-12px text-destructive" />
                           <span>Remove</span>
                         </button>
                       )}
@@ -706,26 +706,26 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Cover Image File Selector */}
-                <div className="space-y-2">
+                <div className="space-y-8px">
                   <label className="block text-xs font-bold text-foreground uppercase tracking-wider flex items-center justify-between">
                     <span>Company Cover Image (From Device Storage)</span>
                     <span className="text-10px text-ember font-semibold">Device Storage Only</span>
                   </label>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-12px">
                     {state.profile.coverImageUrl ? (
                       <img
                         src={state.profile.coverImageUrl}
                         alt="Cover Preview"
-                        className="w-24 h-14 rounded-xl border border-border object-cover bg-background shrink-0 shadow-xs"
+                        className="w-96px h-56px rounded-xl border border-border object-cover bg-background shrink-0 shadow-xs"
                       />
                     ) : (
-                      <div className="w-24 h-14 rounded-xl border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-muted-foreground shrink-0">
-                        <Upload className="size-5" />
+                      <div className="w-96px h-56px rounded-xl border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-muted-foreground shrink-0">
+                        <Upload className="size-20px" />
                       </div>
                     )}
-                    <div className="flex-1 space-y-1.5">
-                      <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-semibold shadow-xs transition-colors cursor-pointer">
-                        <Upload className="size-3.5 text-ember" />
+                    <div className="flex-1 space-y-6px">
+                      <label className="inline-flex items-center gap-8px px-12px py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-semibold shadow-xs transition-colors cursor-pointer">
+                        <Upload className="size-14px text-ember" />
                         <span>Choose Cover File</span>
                         <input
                           type="file"
@@ -738,9 +738,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         <button
                           type="button"
                           onClick={() => updateProfile("coverImageUrl", "")}
-                          className="ml-2 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                          className="ml-8px inline-flex items-center gap-4px px-10px py-6px rounded-xl border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                         >
-                          <Trash2 className="size-3 text-destructive" />
+                          <Trash2 className="size-12px text-destructive" />
                           <span>Remove</span>
                         </button>
                       )}
@@ -753,8 +753,8 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Form Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="space-y-1.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-16px">
+                <div className="space-y-6px">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                       Company Brand Name *
@@ -774,11 +774,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       }
                     }}
                     placeholder="Company Name"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember font-semibold"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember font-semibold"
                   />
                 </div>
 
-                <div className="space-y-1.5 md:col-span-2">
+                <div className="space-y-6px md:col-span-2">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Legal Registered Company Name *
                   </label>
@@ -787,11 +787,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.legalName || `${state.profile.name} Private Limited`}
                     onChange={(e) => updateProfile("legalName", e.target.value)}
                     placeholder="e.g. Acme Enterprise Solutions Pvt Ltd"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     GST Number
                   </label>
@@ -800,11 +800,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.gstNumber}
                     onChange={(e) => updateProfile("gstNumber", e.target.value)}
                     placeholder="27AABCU9603R1ZN"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     PAN Number
                   </label>
@@ -813,11 +813,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.panNumber}
                     onChange={(e) => updateProfile("panNumber", e.target.value)}
                     placeholder="AABCU9603R"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     CIN / Reg Number
                   </label>
@@ -826,11 +826,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.cinNumber}
                     onChange={(e) => updateProfile("cinNumber", e.target.value)}
                     placeholder="U72200MH2023PTC398124"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember font-mono uppercase"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Website URL
                   </label>
@@ -839,11 +839,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.website}
                     onChange={(e) => updateProfile("website", e.target.value)}
                     placeholder="https://acmecorp.com"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     LinkedIn Company Page
                   </label>
@@ -852,11 +852,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.linkedin}
                     onChange={(e) => updateProfile("linkedin", e.target.value)}
                     placeholder="https://linkedin.com/company/acme"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Year Founded
                   </label>
@@ -865,11 +865,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.yearFounded}
                     onChange={(e) => updateProfile("yearFounded", e.target.value)}
                     placeholder="2021"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5 md:col-span-2">
+                <div className="space-y-6px md:col-span-2">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     About Company Mission & Overview
                   </label>
@@ -878,18 +878,18 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     value={state.profile.about}
                     onChange={(e) => updateProfile("about", e.target.value)}
                     placeholder="Brief description of company mission, vision, and focus..."
-                    className="w-full bg-surface border border-input rounded-xl p-3 text-sm text-foreground focus:outline-none focus:border-ember resize-none"
+                    className="w-full bg-surface border border-input rounded-xl p-12px text-sm text-foreground focus:outline-none focus:border-ember resize-none"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Company Size
                   </label>
                   <select
                     value={state.profile.employeeCount}
                     onChange={(e) => updateProfile("employeeCount", e.target.value)}
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember cursor-pointer"
                   >
                     <option value="1-20">1 - 20 Employees</option>
                     <option value="21-50">21 - 50 Employees</option>
@@ -900,9 +900,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Single Location Notice Banner to avoid duplicate address fields in Step 1 */}
-                <div className="md:col-span-3 p-4 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs">
-                  <div className="flex items-center gap-3">
-                    <MapPin className="size-5 text-ember shrink-0" />
+                <div className="md:col-span-3 p-16px rounded-2xl bg-surface border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-12px text-xs shadow-xs">
+                  <div className="flex items-center gap-12px">
+                    <MapPin className="size-20px text-ember shrink-0" />
                     <div>
                       <span className="font-bold text-foreground block">
                         Head Office Address & Branch Locations
@@ -913,7 +913,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       </span>
                     </div>
                   </div>
-                  <span className="text-11px bg-ember/15 text-ember font-bold px-3 py-1 rounded-lg shrink-0 border border-ember/20">
+                  <span className="text-11px bg-ember/15 text-ember font-bold px-12px py-4px rounded-lg shrink-0 border border-ember/20">
                     Configured in Step 2 →
                   </span>
                 </div>
@@ -928,14 +928,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6 font-sans"
+              className="space-y-24px font-sans"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 2 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <MapPin className="text-ember size-7" /> Office Locations & Work Schedule
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <MapPin className="text-ember size-28px" /> Office Locations & Work Schedule
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Configure corporate head office details, add regional branch offices, specify
@@ -944,11 +944,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Head Office (HQ) Configuration Card */}
-              <div className="p-5 rounded-2xl bg-surface border border-border space-y-4 shadow-lifted">
-                <div className="flex items-center justify-between border-b border-border pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-ember/15 text-ember font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <Building2 className="size-3.5" /> Head Office (HQ)
+              <div className="p-20px rounded-2xl bg-surface border border-border space-y-16px shadow-lifted">
+                <div className="flex items-center justify-between border-b border-border pb-12px">
+                  <div className="flex items-center gap-8px">
+                    <span className="px-10px py-4px rounded-md bg-ember/15 text-ember font-bold text-xs uppercase tracking-wider flex items-center gap-6px">
+                      <Building2 className="size-14px" /> Head Office (HQ)
                     </span>
                     <span className="text-sm font-bold text-foreground">
                       {state.profile.name || "Main Company"} Headquarters
@@ -959,9 +959,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16px">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       Building / Street Address <span className="text-ember">*</span>
                     </label>
                     <input
@@ -973,12 +973,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         ""
                       }
                       onChange={(e) => updateHeadOffice("address", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       City <span className="text-ember">*</span>
                     </label>
                     <input
@@ -986,12 +986,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       placeholder="e.g. Mumbai / San Francisco"
                       value={state.officeLocations?.headOffice?.city ?? state.profile.city ?? ""}
                       onChange={(e) => updateHeadOffice("city", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       State / Province / Region <span className="text-ember">*</span>
                     </label>
                     <input
@@ -999,12 +999,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       placeholder="e.g. Maharashtra / California"
                       value={state.officeLocations?.headOffice?.state ?? state.profile.state ?? ""}
                       onChange={(e) => updateHeadOffice("state", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       Country <span className="text-ember">*</span>
                     </label>
                     <input
@@ -1014,12 +1014,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         state.officeLocations?.headOffice?.country ?? state.profile.country ?? ""
                       }
                       onChange={(e) => updateHeadOffice("country", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       Postal Code / Pincode
                     </label>
                     <input
@@ -1029,12 +1029,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         state.officeLocations?.headOffice?.pincode ?? state.profile.pincode ?? ""
                       }
                       onChange={(e) => updateHeadOffice("pincode", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1">
+                    <label className="block text-xs font-semibold text-foreground mb-4px">
                       Office Timezone
                     </label>
                     <input
@@ -1042,19 +1042,19 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       placeholder="e.g. Asia/Kolkata (GMT+5:30)"
                       value={state.profile.timezone || "Asia/Kolkata"}
                       onChange={(e) => updateProfile("timezone", e.target.value)}
-                      className="w-full bg-card border border-input rounded-xl px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                      className="w-full bg-card border border-input rounded-xl px-14px py-10px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Branch Offices Section */}
-              <div className="space-y-4">
+              <div className="space-y-16px">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
-                      <Building2 className="size-4 text-ember" /> Regional & Global Branch Offices (
-                      {state.officeLocations.branchOffices.length})
+                    <h3 className="font-display font-bold text-base text-foreground flex items-center gap-8px">
+                      <Building2 className="size-16px text-ember" /> Regional & Global Branch
+                      Offices ({state.officeLocations.branchOffices.length})
                     </h3>
                     <p className="text-xs text-muted-foreground">
                       Add additional office locations to route hiring pipelines and location-based
@@ -1064,20 +1064,20 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {state.officeLocations.branchOffices.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-14px">
                     {state.officeLocations.branchOffices.map((b) => (
                       <div
                         key={b.id}
-                        className={`p-4 rounded-xl bg-surface border transition-all flex items-start justify-between ${
+                        className={`p-16px rounded-xl bg-surface border transition-all flex items-start justify-between ${
                           editingBranchId === b.id
                             ? "border-ember ring-2 ring-ember bg-card"
                             : "border-border hover:border-ember/60"
                         }`}
                       >
-                        <div className="space-y-1.5 pr-2">
-                          <div className="flex items-center gap-2">
+                        <div className="space-y-6px pr-8px">
+                          <div className="flex items-center gap-8px">
                             <span className="font-bold text-sm text-foreground">{b.name}</span>
-                            <span className="text-10px px-2 py-0.5 rounded-full bg-ember/10 text-ember font-bold">
+                            <span className="text-10px px-8px py-2px rounded-full bg-ember/10 text-ember font-bold">
                               {b.capacity ? `${b.capacity} Desks` : "Flexible"}
                             </span>
                           </div>
@@ -1092,22 +1092,22 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             {b.pincode ? ` - ${b.pincode}` : ""}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0">
+                        <div className="flex items-center gap-4px shrink-0">
                           <button
                             type="button"
                             onClick={() => startEditBranch(b)}
-                            className="p-1.5 rounded-lg bg-card border border-border text-muted-foreground hover:text-foreground hover:border-ember transition-colors cursor-pointer"
+                            className="p-6px rounded-lg bg-card border border-border text-muted-foreground hover:text-foreground hover:border-ember transition-colors cursor-pointer"
                             title="Edit Branch Office"
                           >
-                            <Edit3 className="size-3.5 text-ember" />
+                            <Edit3 className="size-14px text-ember" />
                           </button>
                           <button
                             type="button"
                             onClick={() => removeBranchOffice(b.id)}
-                            className="p-1.5 rounded-lg bg-card border border-border text-muted-foreground hover:text-destructive hover:border-destructive transition-colors cursor-pointer"
+                            className="p-6px rounded-lg bg-card border border-border text-muted-foreground hover:text-destructive hover:border-destructive transition-colors cursor-pointer"
                             title="Delete Branch Office"
                           >
-                            <Trash2 className="size-3.5" />
+                            <Trash2 className="size-14px" />
                           </button>
                         </div>
                       </div>
@@ -1116,10 +1116,10 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 )}
 
                 {/* Add / Edit Branch Form Card */}
-                <div className="p-5 rounded-2xl bg-surface/80 border border-dashed border-border space-y-4">
+                <div className="p-20px rounded-2xl bg-surface/80 border border-dashed border-border space-y-16px">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
-                      <Plus className="size-4 text-ember" />
+                    <span className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-6px">
+                      <Plus className="size-16px text-ember" />
                       {editingBranchId ? `Edit Branch Office` : "Add New Branch Office"}
                     </span>
                     {editingBranchId && (
@@ -1133,9 +1133,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14px text-xs">
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Branch Office Name <span className="text-ember">*</span>
                       </label>
                       <input
@@ -1143,12 +1143,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. Bengaluru Tech Park Hub"
                         value={newBranch.name}
                         onChange={(e) => setNewBranch({ ...newBranch, name: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Street / Building Address
                       </label>
                       <input
@@ -1156,12 +1156,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. 7th Floor, Cyber Towers, Outer Ring Road"
                         value={newBranch.address}
                         onChange={(e) => setNewBranch({ ...newBranch, address: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         City <span className="text-ember">*</span>
                       </label>
                       <input
@@ -1169,12 +1169,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. Bengaluru / London"
                         value={newBranch.city}
                         onChange={(e) => setNewBranch({ ...newBranch, city: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         State / Region
                       </label>
                       <input
@@ -1182,12 +1182,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. Karnataka"
                         value={newBranch.state}
                         onChange={(e) => setNewBranch({ ...newBranch, state: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Country
                       </label>
                       <input
@@ -1195,12 +1195,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. India / United Kingdom"
                         value={newBranch.country}
                         onChange={(e) => setNewBranch({ ...newBranch, country: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Postal Code / Pincode
                       </label>
                       <input
@@ -1208,12 +1208,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         placeholder="e.g. 560103"
                         value={newBranch.pincode}
                         onChange={(e) => setNewBranch({ ...newBranch, pincode: e.target.value })}
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember font-mono"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Desk Capacity
                       </label>
                       <input
@@ -1226,24 +1226,24 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             capacity: parseInt(e.target.value, 10) || 0,
                           })
                         }
-                        className="w-full bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember font-mono"
+                        className="w-full bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember font-mono"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="flex items-center gap-8px pt-4px">
                     <button
                       type="button"
                       onClick={saveBranchOffice}
-                      className="px-4 py-2.5 rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
+                      className="px-16px py-10px rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-6px shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       {editingBranchId ? (
                         <>
-                          <Check className="size-4" /> Update Branch Office
+                          <Check className="size-16px" /> Update Branch Office
                         </>
                       ) : (
                         <>
-                          <Plus className="size-4" /> Add Branch Office
+                          <Plus className="size-16px" /> Add Branch Office
                         </>
                       )}
                     </button>
@@ -1251,7 +1251,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       <button
                         type="button"
                         onClick={cancelEditBranch}
-                        className="px-4 py-2.5 rounded-xl bg-card border border-border text-foreground font-semibold text-xs hover:bg-accent transition-colors cursor-pointer"
+                        className="px-16px py-10px rounded-xl bg-card border border-border text-foreground font-semibold text-xs hover:bg-accent transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -1261,12 +1261,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Remote Work & Work Schedule Section */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-20px pt-8px">
                 {/* Remote Work Policy */}
-                <div className="p-5 rounded-2xl bg-surface border border-border space-y-4 shadow-xs">
-                  <div className="flex items-center justify-between border-b border-border pb-3">
-                    <div className="flex items-center gap-2">
-                      <Globe className="size-4 text-ember" />
+                <div className="p-20px rounded-2xl bg-surface border border-border space-y-16px shadow-xs">
+                  <div className="flex items-center justify-between border-b border-border pb-12px">
+                    <div className="flex items-center gap-8px">
+                      <Globe className="size-16px text-ember" />
                       <label className="text-xs font-bold text-foreground uppercase tracking-wider">
                         Remote Work Policy
                       </label>
@@ -1286,20 +1286,20 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           },
                         }))
                       }
-                      className="size-4 accent-ember cursor-pointer"
+                      className="size-16px accent-ember cursor-pointer"
                     />
                   </div>
 
                   {state.officeLocations.remoteLocations.enabled ? (
-                    <div className="space-y-3">
+                    <div className="space-y-12px">
                       <span className="text-xs text-muted-foreground block">
                         Allowed Remote Hiring Countries & Regions:
                       </span>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-6px">
                         {state.officeLocations.remoteLocations.allowedCountries.map((c) => (
                           <span
                             key={c}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-card text-foreground text-xs font-semibold border border-border"
+                            className="inline-flex items-center gap-6px px-12px py-4px rounded-lg bg-card text-foreground text-xs font-semibold border border-border"
                           >
                             {c}
                             <button
@@ -1313,30 +1313,30 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 pt-1">
+                      <div className="flex items-center gap-8px pt-4px">
                         <input
                           type="text"
                           placeholder="Add country (e.g. Germany)"
                           value={newRemoteCountryInput}
                           onChange={(e) => setNewRemoteCountryInput(e.target.value)}
                           onKeyDown={(e) => e.key === "Enter" && addRemoteCountry()}
-                          className="flex-1 bg-card border border-input rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember"
+                          className="flex-1 bg-card border border-input rounded-xl px-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember"
                         />
                         <button
                           type="button"
                           onClick={addRemoteCountry}
-                          className="px-3.5 py-2 rounded-xl bg-card border border-border text-foreground hover:border-ember text-xs font-bold transition-colors cursor-pointer"
+                          className="px-14px py-8px rounded-xl bg-card border border-border text-foreground hover:border-ember text-xs font-bold transition-colors cursor-pointer"
                         >
                           Add
                         </button>
                       </div>
 
                       {/* Quick Country Presets */}
-                      <div className="pt-2">
-                        <span className="text-10px text-muted-foreground font-semibold block mb-1.5 uppercase tracking-wider">
+                      <div className="pt-8px">
+                        <span className="text-10px text-muted-foreground font-semibold block mb-6px uppercase tracking-wider">
                           Quick Add Top Regions:
                         </span>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-4px">
                           {[
                             "United States",
                             "India",
@@ -1374,7 +1374,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                                     }));
                                   }
                                 }}
-                                className={`text-10px px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                                className={`text-10px px-8px py-2px rounded-md border transition-colors cursor-pointer ${
                                   isAdded
                                     ? "bg-accent/40 text-muted-foreground border-border opacity-50 cursor-default"
                                     : "bg-card text-foreground border-border hover:border-ember"
@@ -1396,17 +1396,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Working Hours & Holidays */}
-                <div className="p-5 rounded-2xl bg-surface border border-border space-y-4 shadow-xs">
-                  <div className="flex items-center gap-2 border-b border-border pb-3">
-                    <Clock className="size-4 text-ember" />
+                <div className="p-20px rounded-2xl bg-surface border border-border space-y-16px shadow-xs">
+                  <div className="flex items-center gap-8px border-b border-border pb-12px">
+                    <Clock className="size-16px text-ember" />
                     <label className="text-xs font-bold text-foreground uppercase tracking-wider">
                       Shift Timings & Holiday Schedules
                     </label>
                   </div>
 
-                  <div className="space-y-3 text-xs">
+                  <div className="space-y-12px text-xs">
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Standard Shift Timings
                       </label>
                       <input
@@ -1422,9 +1422,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           }))
                         }
                         placeholder="e.g. 09:00 AM - 06:00 PM IST"
-                        className="w-full bg-card border border-input rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
-                      <div className="flex flex-wrap gap-1 mt-1.5">
+                      <div className="flex flex-wrap gap-4px mt-6px">
                         {[
                           "09:00 AM - 06:00 PM IST",
                           "08:00 AM - 05:00 PM EST",
@@ -1443,7 +1443,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                                 },
                               }))
                             }
-                            className="text-10px px-2 py-0.5 rounded bg-card text-muted-foreground border border-border hover:text-foreground hover:border-ember transition-colors cursor-pointer"
+                            className="text-10px px-8px py-2px rounded bg-card text-muted-foreground border border-border hover:text-foreground hover:border-ember transition-colors cursor-pointer"
                           >
                             {preset}
                           </button>
@@ -1452,7 +1452,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label className="block text-xs font-semibold text-foreground mb-4px">
                         Public Holiday Calendar
                       </label>
                       <input
@@ -1468,7 +1468,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           }))
                         }
                         placeholder="e.g. Standard Corporate Calendar (14 Paid Days)"
-                        className="w-full bg-card border border-input rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                        className="w-full bg-card border border-input rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
                   </div>
@@ -1484,14 +1484,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 3 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Users className="text-ember size-7" /> HR Team & Admin Setup
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Users className="text-ember size-28px" /> HR Team & Admin Setup
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Invite initial recruiters, hiring managers, finance leads, and IT admins with
@@ -1500,9 +1500,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Cron Job Notification Banner */}
-              <div className="p-4 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs">
-                <div className="flex items-center gap-3">
-                  <Mail className="size-5 text-ember shrink-0" />
+              <div className="p-16px rounded-2xl bg-surface border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-12px text-xs shadow-xs">
+                <div className="flex items-center gap-12px">
+                  <Mail className="size-20px text-ember shrink-0" />
                   <div>
                     <span className="font-bold text-foreground block">
                       Automated Access Email Dispatch Cron Job
@@ -1514,30 +1514,30 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     </span>
                   </div>
                 </div>
-                <span className="text-10px bg-ember/15 text-ember font-bold px-2.5 py-1 rounded-md shrink-0 border border-ember/20 flex items-center gap-1">
-                  <Clock className="size-3" /> Cron Dispatched on Completion
+                <span className="text-10px bg-ember/15 text-ember font-bold px-10px py-4px rounded-md shrink-0 border border-ember/20 flex items-center gap-4px">
+                  <Clock className="size-12px" /> Cron Dispatched on Completion
                 </span>
               </div>
 
               {/* Add Team Member Inline Form */}
-              <div className="p-4 rounded-2xl bg-surface/60 border border-border space-y-3">
+              <div className="p-16px rounded-2xl bg-surface/60 border border-border space-y-12px">
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Invite New Team Member
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10px text-xs">
                   <input
                     type="text"
                     placeholder="Full Name *"
                     value={newTeamMember.name}
                     onChange={(e) => setNewTeamMember({ ...newTeamMember, name: e.target.value })}
-                    className="bg-card border border-input rounded-xl px-3 py-2.5 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-card border border-input rounded-xl px-12px py-10px text-foreground focus:outline-none focus:border-ember"
                   />
                   <input
                     type="email"
                     placeholder="Work Email *"
                     value={newTeamMember.email}
                     onChange={(e) => setNewTeamMember({ ...newTeamMember, email: e.target.value })}
-                    className="bg-card border border-input rounded-xl px-3 py-2.5 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-card border border-input rounded-xl px-12px py-10px text-foreground focus:outline-none focus:border-ember"
                   />
                   <input
                     type="text"
@@ -1546,12 +1546,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     onChange={(e) =>
                       setNewTeamMember({ ...newTeamMember, designation: e.target.value })
                     }
-                    className="bg-card border border-input rounded-xl px-3 py-2.5 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-card border border-input rounded-xl px-12px py-10px text-foreground focus:outline-none focus:border-ember"
                   />
                   <select
                     value={newTeamMember.role}
                     onChange={(e) => setNewTeamMember({ ...newTeamMember, role: e.target.value })}
-                    className="bg-card border border-input rounded-xl px-3 py-2.5 text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                    className="bg-card border border-input rounded-xl px-12px py-10px text-foreground focus:outline-none focus:border-ember cursor-pointer"
                   >
                     <option value="HR Admin">HR Admin</option>
                     <option value="Recruiter">Recruiter</option>
@@ -1563,14 +1563,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
                 <button
                   onClick={addHRTeamMember}
-                  className="px-4 py-2 rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
+                  className="px-16px py-8px rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-6px shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
                 >
-                  <UserPlus className="size-3.5" /> Add Team Member
+                  <UserPlus className="size-14px" /> Add Team Member
                 </button>
               </div>
 
               {/* Team Members List */}
-              <div className="space-y-3">
+              <div className="space-y-12px">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display font-bold text-sm text-foreground">
                     Configured HR Team ({state.hrTeam.length})
@@ -1580,22 +1580,22 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12px">
                   {state.hrTeam.map((m) => {
                     const isPrimaryAdmin = m.id === "team-1" || m.email === state.admin.workEmail;
                     return (
                       <div
                         key={m.id}
-                        className="p-4 rounded-2xl bg-surface border border-border flex items-start justify-between shadow-sm"
+                        className="p-16px rounded-2xl bg-surface border border-border flex items-start justify-between shadow-sm"
                       >
-                        <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 flex-wrap">
+                        <div className="space-y-6px">
+                          <div className="flex items-center gap-8px flex-wrap">
                             <span className="font-bold text-sm text-foreground">{m.name}</span>
-                            <span className="text-10px font-bold px-2 py-0.5 rounded-md bg-ember/15 text-ember border border-ember/20">
+                            <span className="text-10px font-bold px-8px py-2px rounded-md bg-ember/15 text-ember border border-ember/20">
                               {m.role}
                             </span>
                             {isPrimaryAdmin && (
-                              <span className="text-10px bg-ember text-ember-foreground font-bold px-2 py-0.5 rounded-full">
+                              <span className="text-10px bg-ember text-ember-foreground font-bold px-8px py-2px rounded-full">
                                 Primary Admin
                               </span>
                             )}
@@ -1606,11 +1606,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           <span className="text-11px text-muted-foreground block">
                             {m.designation} · {m.department}
                           </span>
-                          <div className="flex flex-wrap gap-1 pt-1">
+                          <div className="flex flex-wrap gap-4px pt-4px">
                             {m.permissions.map((p, idx) => (
                               <span
                                 key={idx}
-                                className="text-9px px-1.5 py-0.5 rounded bg-card text-muted-foreground border border-border/60"
+                                className="text-9px px-6px py-2px rounded bg-card text-muted-foreground border border-border/60"
                               >
                                 {p}
                               </span>
@@ -1620,10 +1620,10 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         {!isPrimaryAdmin && (
                           <button
                             onClick={() => removeHRTeamMember(m.id)}
-                            className="text-muted-foreground hover:text-destructive p-1 rounded-lg hover:bg-destructive/10 transition-colors cursor-pointer"
+                            className="text-muted-foreground hover:text-destructive p-4px rounded-lg hover:bg-destructive/10 transition-colors cursor-pointer"
                             title="Remove member"
                           >
-                            <Trash2 className="size-4" />
+                            <Trash2 className="size-16px" />
                           </button>
                         )}
                       </div>
@@ -1641,14 +1641,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 4 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Network className="text-ember size-7" /> Organization Departments
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Network className="text-ember size-28px" /> Organization Departments
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Select default departments or add custom functional business units.
@@ -1656,17 +1656,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Department Badges Grid */}
-              <div className="space-y-3">
+              <div className="space-y-12px">
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Active Departments ({state.departments.length})
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-8px">
                   {state.departments.map((dept) => (
                     <span
                       key={dept}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-border text-sm font-semibold text-foreground shadow-sm hover:border-ember transition-colors"
+                      className="inline-flex items-center gap-8px px-14px py-8px rounded-xl bg-surface border border-border text-sm font-semibold text-foreground shadow-sm hover:border-ember transition-colors"
                     >
-                      <span className="size-2 rounded-full bg-ember" />
+                      <span className="size-8px rounded-full bg-ember" />
                       {dept}
                       <button
                         onClick={() => removeDepartment(dept)}
@@ -1680,20 +1680,20 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Add Custom Department Input */}
-              <div className="p-4 rounded-2xl bg-surface/50 border border-dashed border-border/80 flex items-center gap-3">
+              <div className="p-16px rounded-2xl bg-surface/50 border border-dashed border-border/80 flex items-center gap-12px">
                 <input
                   type="text"
                   placeholder="Enter custom department name (e.g. Data & AI, Cyber Security)..."
                   value={newDepartmentInput}
                   onChange={(e) => setNewDepartmentInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && addDepartment()}
-                  className="w-full bg-card border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                 />
                 <button
                   onClick={addDepartment}
-                  className="px-5 py-2.5 rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-md hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                  className="px-20px py-10px rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-md hover:opacity-90 transition-opacity flex items-center gap-6px"
                 >
-                  <Plus className="size-4" /> Add Department
+                  <Plus className="size-16px" /> Add Department
                 </button>
               </div>
             </motion.div>
@@ -1706,14 +1706,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 5 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Briefcase className="text-ember size-7" /> Standard Job Titles
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Briefcase className="text-ember size-28px" /> Standard Job Titles
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Define official job titles for requisitions, candidate offers, and team
@@ -1722,17 +1722,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Job Titles Badges Grid */}
-              <div className="space-y-3">
+              <div className="space-y-12px">
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Active Job Titles ({state.jobTitles.length})
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-8px">
                   {state.jobTitles.map((title) => (
                     <span
                       key={title}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-border text-sm font-semibold text-foreground shadow-sm hover:border-ember transition-colors"
+                      className="inline-flex items-center gap-8px px-14px py-8px rounded-xl bg-surface border border-border text-sm font-semibold text-foreground shadow-sm hover:border-ember transition-colors"
                     >
-                      <Briefcase className="size-3.5 text-ember" />
+                      <Briefcase className="size-14px text-ember" />
                       {title}
                       <button
                         onClick={() => removeJobTitle(title)}
@@ -1746,20 +1746,20 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Add Custom Title Input */}
-              <div className="p-4 rounded-2xl bg-surface/50 border border-dashed border-border/80 flex items-center gap-3">
+              <div className="p-16px rounded-2xl bg-surface/50 border border-dashed border-border/80 flex items-center gap-12px">
                 <input
                   type="text"
                   placeholder="Enter custom job title (e.g. AI Prompt Engineer, Product Designer)..."
                   value={newJobTitleInput}
                   onChange={(e) => setNewJobTitleInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && addJobTitle()}
-                  className="w-full bg-card border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                 />
                 <button
                   onClick={addJobTitle}
-                  className="px-5 py-2.5 rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-md hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                  className="px-20px py-10px rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-md hover:opacity-90 transition-opacity flex items-center gap-6px"
                 >
-                  <Plus className="size-4" /> Add Title
+                  <Plus className="size-16px" /> Add Title
                 </button>
               </div>
             </motion.div>
@@ -1772,14 +1772,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 6 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <GitMerge className="text-ember size-7" /> Recruitment Pipeline Workflow
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <GitMerge className="text-ember size-28px" /> Recruitment Pipeline Workflow
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Customize candidate pipeline stages from application receipt to preboarding &
@@ -1788,22 +1788,22 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Pipeline Flowchart Visual */}
-              <div className="p-4 rounded-2xl bg-surface/60 border border-border space-y-3">
+              <div className="p-16px rounded-2xl bg-surface/60 border border-border space-y-12px">
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Default Pipeline Sequence
                 </span>
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-thin">
+                <div className="flex items-center gap-6px overflow-x-auto pb-8px scrollbar-thin">
                   {state.recruitmentWorkflow.map((stage, idx) => (
                     <React.Fragment key={stage.id}>
-                      <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-border shrink-0 shadow-sm">
+                      <div className="flex items-center gap-8px px-12px py-8px rounded-xl bg-card border border-border shrink-0 shadow-sm">
                         <span
-                          className="size-3 rounded-full"
+                          className="size-12px rounded-full"
                           style={{ backgroundColor: stage.color }}
                         />
                         <span className="text-xs font-bold text-foreground">{stage.name}</span>
                       </div>
                       {idx < state.recruitmentWorkflow.length - 1 && (
-                        <ChevronRight className="size-4 text-muted-foreground shrink-0" />
+                        <ChevronRight className="size-16px text-muted-foreground shrink-0" />
                       )}
                     </React.Fragment>
                   ))}
@@ -1811,18 +1811,18 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Manage Stages List */}
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <h3 className="font-display font-bold text-sm text-foreground">
                   Pipeline Stage Customization
                 </h3>
-                <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <div className="space-y-8px max-h-320px overflow-y-auto pr-4px">
                   {state.recruitmentWorkflow.map((stage, index) => (
                     <div
                       key={stage.id}
-                      className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between text-xs"
+                      className="p-12px rounded-xl bg-surface border border-border flex items-center justify-between text-xs"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-muted-foreground w-4">{index + 1}.</span>
+                      <div className="flex items-center gap-12px">
+                        <span className="font-mono text-muted-foreground w-16px">{index + 1}.</span>
                         <input
                           type="color"
                           value={stage.color}
@@ -1831,7 +1831,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             newWorkflow[index].color = e.target.value;
                             setState((prev) => ({ ...prev, recruitmentWorkflow: newWorkflow }));
                           }}
-                          className="size-6 rounded cursor-pointer border-none bg-transparent"
+                          className="size-24px rounded cursor-pointer border-none bg-transparent"
                         />
                         <input
                           type="text"
@@ -1841,33 +1841,33 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             newWorkflow[index].name = e.target.value;
                             setState((prev) => ({ ...prev, recruitmentWorkflow: newWorkflow }));
                           }}
-                          className="bg-card border border-input rounded-lg px-2.5 py-1 text-xs text-foreground font-semibold focus:outline-none focus:border-ember"
+                          className="bg-card border border-input rounded-lg px-10px py-4px text-xs text-foreground font-semibold focus:outline-none focus:border-ember"
                         />
                         <span className="text-10px text-muted-foreground">
                           SLA: {stage.slaHours || 24}h
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-4px">
                         <button
                           onClick={() => moveStage(index, "up")}
                           disabled={index === 0}
-                          className="p-1 rounded bg-card text-muted-foreground hover:text-foreground disabled:opacity-30"
+                          className="p-4px rounded bg-card text-muted-foreground hover:text-foreground disabled:opacity-30"
                         >
-                          <ChevronUp className="size-3.5" />
+                          <ChevronUp className="size-14px" />
                         </button>
                         <button
                           onClick={() => moveStage(index, "down")}
                           disabled={index === state.recruitmentWorkflow.length - 1}
-                          className="p-1 rounded bg-card text-muted-foreground hover:text-foreground disabled:opacity-30"
+                          className="p-4px rounded bg-card text-muted-foreground hover:text-foreground disabled:opacity-30"
                         >
-                          <ChevronDown className="size-3.5" />
+                          <ChevronDown className="size-14px" />
                         </button>
                         <button
                           onClick={() => removeStage(stage.id)}
-                          className="p-1 rounded bg-card text-muted-foreground hover:text-destructive"
+                          className="p-4px rounded bg-card text-muted-foreground hover:text-destructive"
                         >
-                          <Trash2 className="size-3.5" />
+                          <Trash2 className="size-14px" />
                         </button>
                       </div>
                     </div>
@@ -1876,17 +1876,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Add New Stage Form */}
-              <div className="p-3.5 rounded-2xl bg-surface/50 border border-dashed border-border flex items-center gap-2 text-xs">
+              <div className="p-14px rounded-2xl bg-surface/50 border border-dashed border-border flex items-center gap-8px text-xs">
                 <input
                   type="text"
                   placeholder="New Stage Name (e.g. Executive Interview)"
                   value={newStageInput.name}
                   onChange={(e) => setNewStageInput({ ...newStageInput, name: e.target.value })}
-                  className="bg-card border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember w-full"
+                  className="bg-card border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember w-full"
                 />
                 <button
                   onClick={addPipelineStage}
-                  className="px-4 py-2 rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-sm"
+                  className="px-16px py-8px rounded-xl bg-ember text-ember-foreground font-bold text-xs shrink-0 shadow-sm"
                 >
                   Add Stage
                 </button>
@@ -1901,14 +1901,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 7 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <FileCheck className="text-ember size-7" /> Candidate Verification Documents
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <FileCheck className="text-ember size-28px" /> Candidate Verification Documents
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Toggle required candidate documents for background checks and preboarding
@@ -1917,15 +1917,15 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Document Toggles Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 {Object.entries(state.candidateDocuments).map(([docKey, docVal]) => (
                   <div
                     key={docKey}
-                    className="p-4 rounded-2xl bg-surface border border-border space-y-3 shadow-sm"
+                    className="p-16px rounded-2xl bg-surface border border-border space-y-12px shadow-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-foreground flex items-center gap-2">
-                        <FileText className="size-4 text-ember" />
+                      <span className="font-bold text-sm text-foreground flex items-center gap-8px">
+                        <FileText className="size-16px text-ember" />
                         {docKey}
                       </span>
                       <input
@@ -1940,12 +1940,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             },
                           }))
                         }
-                        className="size-4 accent-ember cursor-pointer"
+                        className="size-16px accent-ember cursor-pointer"
                       />
                     </div>
 
                     {docVal.enabled && (
-                      <div className="flex items-center justify-between text-xs pt-1 border-t border-border/60">
+                      <div className="flex items-center justify-between text-xs pt-4px border-t border-border/60">
                         <span className="text-muted-foreground">Mandatory / Required</span>
                         <input
                           type="checkbox"
@@ -1959,7 +1959,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                               },
                             }))
                           }
-                          className="size-3.5 accent-ember cursor-pointer"
+                          className="size-14px accent-ember cursor-pointer"
                         />
                       </div>
                     )}
@@ -1976,14 +1976,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 8 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Calendar className="text-ember size-7" /> Interview Settings & Scorecards
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Calendar className="text-ember size-28px" /> Interview Settings & Scorecards
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Select interview formats, automated meeting integrations, durations, and scorecard
@@ -1991,15 +1991,15 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-20px">
                 {/* Interview Formats */}
-                <div className="p-4 rounded-2xl bg-surface border border-border space-y-3">
+                <div className="p-16px rounded-2xl bg-surface border border-border space-y-12px">
                   <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                     Supported Interview Types
                   </label>
-                  <div className="flex items-center gap-4 text-xs font-semibold">
+                  <div className="flex items-center gap-16px text-xs font-semibold">
                     {["Online", "Offline", "Hybrid"].map((type) => (
-                      <label key={type} className="flex items-center gap-2 cursor-pointer">
+                      <label key={type} className="flex items-center gap-8px cursor-pointer">
                         <input
                           type="checkbox"
                           checked={state.interviewSettings.types.includes(
@@ -2015,7 +2015,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                               interviewSettings: { ...prev.interviewSettings, types: next },
                             }));
                           }}
-                          className="size-4 accent-ember"
+                          className="size-16px accent-ember"
                         />
                         <span>{type}</span>
                       </label>
@@ -2024,7 +2024,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Meeting Platform */}
-                <div className="p-4 rounded-2xl bg-surface border border-border space-y-3">
+                <div className="p-16px rounded-2xl bg-surface border border-border space-y-12px">
                   <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                     Meeting Platform Integration
                   </label>
@@ -2039,7 +2039,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         },
                       }))
                     }
-                    className="w-full bg-card border border-input rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                    className="w-full bg-card border border-input rounded-xl px-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                   >
                     <option value="Google Meet">Google Meet</option>
                     <option value="Zoom">Zoom Meetings</option>
@@ -2049,7 +2049,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Duration */}
-                <div className="p-4 rounded-2xl bg-surface border border-border space-y-3">
+                <div className="p-16px rounded-2xl bg-surface border border-border space-y-12px">
                   <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                     Default Interview Duration
                   </label>
@@ -2064,7 +2064,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         },
                       }))
                     }
-                    className="w-full bg-card border border-input rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                    className="w-full bg-card border border-input rounded-xl px-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                   >
                     <option value="15">15 Minutes</option>
                     <option value="30">30 Minutes</option>
@@ -2075,7 +2075,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* Feedback Form Toggle */}
-                <div className="p-4 rounded-2xl bg-surface border border-border flex items-center justify-between">
+                <div className="p-16px rounded-2xl bg-surface border border-border flex items-center justify-between">
                   <div>
                     <span className="font-bold text-xs text-foreground uppercase tracking-wider block">
                       Structured Feedback Form
@@ -2096,7 +2096,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         },
                       }))
                     }
-                    className="size-4 accent-ember cursor-pointer"
+                    className="size-16px accent-ember cursor-pointer"
                   />
                 </div>
               </div>
@@ -2110,14 +2110,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 9 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Mail className="text-ember size-7" /> Email Configuration & SMTP
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Mail className="text-ember size-28px" /> Email Configuration & SMTP
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Configure corporate recruitment emails, routing addresses, and automated email
@@ -2125,8 +2125,8 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="space-y-1.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-16px">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Recruitment Sender Email
                   </label>
@@ -2140,11 +2140,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       }))
                     }
                     placeholder="careers@company.com"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Reply-To Address
                   </label>
@@ -2158,11 +2158,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       }))
                     }
                     placeholder="no-reply@company.com"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Career Portal Email
                   </label>
@@ -2176,17 +2176,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       }))
                     }
                     placeholder="jobs@company.com"
-                    className="w-full bg-surface border border-input rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-ember"
+                    className="w-full bg-surface border border-input rounded-xl px-16px py-10px text-sm text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
               </div>
 
               {/* Email Provider Selector */}
-              <div className="p-4 rounded-2xl bg-surface border border-border space-y-3">
+              <div className="p-16px rounded-2xl bg-surface border border-border space-y-12px">
                 <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                   Email Dispatch Provider
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-12px">
                   {["SMTP", "Google Workspace", "Microsoft 365"].map((provider) => (
                     <button
                       key={provider}
@@ -2199,13 +2199,13 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           },
                         }))
                       }
-                      className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                      className={`p-12px rounded-xl border text-xs font-bold flex items-center justify-center gap-8px cursor-pointer transition-all ${
                         state.emailConfig.provider === provider
                           ? "bg-ember/15 border-ember text-ember shadow-sm"
                           : "bg-card border-border text-muted-foreground hover:bg-card/80"
                       }`}
                     >
-                      <Mail className="size-4" />
+                      <Mail className="size-16px" />
                       <span>{provider}</span>
                     </button>
                   ))}
@@ -2221,14 +2221,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 10 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Globe className="text-ember size-7" /> Public Career Portal & Branding
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Globe className="text-ember size-28px" /> Public Career Portal & Branding
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Publish candidate-facing career site URL, employer branding narrative, and
@@ -2247,7 +2247,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     ? state.careerPortal.url
                     : `${getCandidateDomainUrl()}/${slug}`;
                 return (
-                  <div className="p-4 rounded-2xl bg-surface/70 border border-border flex items-center justify-between">
+                  <div className="p-16px rounded-2xl bg-surface/70 border border-border flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                         Hosted Career Page URL
@@ -2257,16 +2257,16 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     <button
                       type="button"
                       onClick={() => copyToClipboard(careerUrl, "Career URL")}
-                      className="px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-semibold flex items-center gap-1 hover:bg-card/80 cursor-pointer"
+                      className="px-12px py-6px rounded-xl bg-card border border-border text-xs font-semibold flex items-center gap-4px hover:bg-card/80 cursor-pointer"
                     >
-                      <Copy className="size-3.5" /> Copy Link
+                      <Copy className="size-14px" /> Copy Link
                     </button>
                   </div>
                 );
               })()}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5 md:col-span-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-16px">
+                <div className="space-y-6px md:col-span-2">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     About Company (Employer Brand Story)
                   </label>
@@ -2279,15 +2279,15 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                         careerPortal: { ...prev.careerPortal, aboutCompany: e.target.value },
                       }))
                     }
-                    className="w-full bg-surface border border-input rounded-xl p-3 text-sm text-foreground focus:outline-none focus:border-ember resize-none"
+                    className="w-full bg-surface border border-input rounded-xl p-12px text-sm text-foreground focus:outline-none focus:border-ember resize-none"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Primary Brand Color
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-8px">
                     <input
                       type="color"
                       value={state.careerPortal.primaryColor}
@@ -2297,7 +2297,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           careerPortal: { ...prev.careerPortal, primaryColor: e.target.value },
                         }))
                       }
-                      className="size-8 rounded-lg cursor-pointer border-none bg-transparent"
+                      className="size-32px rounded-lg cursor-pointer border-none bg-transparent"
                     />
                     <input
                       type="text"
@@ -2308,16 +2308,16 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           careerPortal: { ...prev.careerPortal, primaryColor: e.target.value },
                         }))
                       }
-                      className="bg-surface border border-input rounded-xl px-3 py-2 text-xs text-foreground font-mono focus:outline-none focus:border-ember"
+                      className="bg-surface border border-input rounded-xl px-12px py-8px text-xs text-foreground font-mono focus:outline-none focus:border-ember"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-6px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Secondary Brand Color
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-8px">
                     <input
                       type="color"
                       value={state.careerPortal.secondaryColor}
@@ -2327,7 +2327,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           careerPortal: { ...prev.careerPortal, secondaryColor: e.target.value },
                         }))
                       }
-                      className="size-8 rounded-lg cursor-pointer border-none bg-transparent"
+                      className="size-32px rounded-lg cursor-pointer border-none bg-transparent"
                     />
                     <input
                       type="text"
@@ -2338,7 +2338,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           careerPortal: { ...prev.careerPortal, secondaryColor: e.target.value },
                         }))
                       }
-                      className="bg-surface border border-input rounded-xl px-3 py-2 text-xs text-foreground font-mono focus:outline-none focus:border-ember"
+                      className="bg-surface border border-input rounded-xl px-12px py-8px text-xs text-foreground font-mono focus:outline-none focus:border-ember"
                     />
                   </div>
                 </div>
@@ -2353,14 +2353,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 11 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Sparkles className="text-ember size-7" /> Candidate Experience Portals
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Sparkles className="text-ember size-28px" /> Candidate Experience Portals
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Enable self-service transparency tools for candidates during recruitment &
@@ -2368,7 +2368,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 {[
                   {
                     key: "progressTracker",
@@ -2404,7 +2404,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 ].map((item) => (
                   <div
                     key={item.key}
-                    className="p-4 rounded-2xl bg-surface border border-border space-y-2 shadow-sm"
+                    className="p-16px rounded-2xl bg-surface border border-border space-y-8px shadow-sm"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-foreground">{item.title}</span>
@@ -2420,7 +2420,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             },
                           }))
                         }
-                        className="size-4 accent-ember cursor-pointer"
+                        className="size-16px accent-ember cursor-pointer"
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">{item.desc}</p>
@@ -2437,14 +2437,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 12 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Laptop className="text-ember size-7" /> IT Setup & Asset Provisioning
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Laptop className="text-ember size-28px" /> IT Setup & Asset Provisioning
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Automate laptop workflows, corporate email creation, access cards, and dev tools
@@ -2452,7 +2452,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 {[
                   {
                     key: "laptopWorkflow",
@@ -2478,7 +2478,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 ].map((item) => (
                   <div
                     key={item.key}
-                    className="p-4 rounded-2xl bg-surface border border-border space-y-2 shadow-sm"
+                    className="p-16px rounded-2xl bg-surface border border-border space-y-8px shadow-sm"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-foreground">{item.title}</span>
@@ -2491,7 +2491,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             itSetup: { ...prev.itSetup, [item.key]: e.target.checked },
                           }))
                         }
-                        className="size-4 accent-ember cursor-pointer"
+                        className="size-16px accent-ember cursor-pointer"
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">{item.desc}</p>
@@ -2508,14 +2508,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 13 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Bell className="text-ember size-7" /> Notification Channels & Events
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Bell className="text-ember size-28px" /> Notification Channels & Events
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Select notification dispatch channels (Email, SMS, WhatsApp, Push) and event
@@ -2524,15 +2524,15 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Delivery Channels */}
-              <div className="p-4 rounded-2xl bg-surface border border-border space-y-3">
+              <div className="p-16px rounded-2xl bg-surface border border-border space-y-12px">
                 <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                   Active Delivery Channels
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-12px text-xs font-semibold">
                   {Object.entries(state.notificationPreferences.channels).map(([chKey, chVal]) => (
                     <label
                       key={chKey}
-                      className="flex items-center gap-2 cursor-pointer p-2.5 rounded-xl bg-card border border-border"
+                      className="flex items-center gap-8px cursor-pointer p-10px rounded-xl bg-card border border-border"
                     >
                       <input
                         type="checkbox"
@@ -2549,7 +2549,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             },
                           }))
                         }
-                        className="size-4 accent-ember"
+                        className="size-16px accent-ember"
                       />
                       <span className="uppercase">{chKey}</span>
                     </label>
@@ -2558,11 +2558,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Events Checklist */}
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <label className="block text-xs font-bold text-foreground uppercase tracking-wider">
                   Choose Trigger Events
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                   {[
                     { key: "applicationSubmitted", label: "Application Submitted" },
                     { key: "interviewScheduled", label: "Interview Scheduled" },
@@ -2574,7 +2574,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                   ].map((item) => (
                     <div
                       key={item.key}
-                      className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between text-xs font-medium"
+                      className="p-12px rounded-xl bg-surface border border-border flex items-center justify-between text-xs font-medium"
                     >
                       <span>{item.label}</span>
                       <input
@@ -2596,7 +2596,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                             },
                           }))
                         }
-                        className="size-4 accent-ember cursor-pointer"
+                        className="size-16px accent-ember cursor-pointer"
                       />
                     </div>
                   ))}
@@ -2612,14 +2612,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 14 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <ShieldCheck className="text-ember size-7" /> Enterprise Approval Matrix
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <ShieldCheck className="text-ember size-28px" /> Enterprise Approval Matrix
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Establish required approver roles and thresholds for requisitions, offers,
@@ -2627,7 +2627,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 {[
                   { key: "jobApproval", label: "Job Approval" },
                   { key: "interviewApproval", label: "Interview Approval" },
@@ -2642,10 +2642,10 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                   return (
                     <div
                       key={item.key}
-                      className="p-4 rounded-2xl bg-surface border border-border space-y-2.5 shadow-sm"
+                      className="p-16px rounded-2xl bg-surface border border-border space-y-10px shadow-sm"
                     >
                       <span className="font-bold text-sm text-foreground block">{item.label}</span>
-                      <div className="space-y-1.5 text-xs">
+                      <div className="space-y-6px text-xs">
                         <label className="text-10px text-muted-foreground uppercase block font-semibold">
                           Approver Role
                         </label>
@@ -2660,7 +2660,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                               },
                             }))
                           }
-                          className="w-full bg-card border border-input rounded-xl px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                          className="w-full bg-card border border-input rounded-xl px-10px py-6px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                         >
                           <option value="HR Admin">HR Admin</option>
                           <option value="Hiring Manager">Hiring Manager</option>
@@ -2683,21 +2683,21 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 15 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <Puzzle className="text-ember size-7" /> Connected Tools & Integrations
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <Puzzle className="text-ember size-28px" /> Connected Tools & Integrations
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Connect calendar, chat, video conferencing, developer tools, and payroll software.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 {[
                   { key: "googleCalendar", name: "Google Calendar", category: "Calendar" },
                   { key: "outlook", name: "Outlook Calendar", category: "Calendar" },
@@ -2711,11 +2711,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 ].map((tool) => (
                   <div
                     key={tool.key}
-                    className="p-4 rounded-2xl bg-surface border border-border flex items-center justify-between shadow-sm"
+                    className="p-16px rounded-2xl bg-surface border border-border flex items-center justify-between shadow-sm"
                   >
                     <div>
                       <span className="font-bold text-sm text-foreground block">{tool.name}</span>
-                      <span className="text-10px px-2 py-0.5 rounded bg-card text-muted-foreground border border-border/60">
+                      <span className="text-10px px-8px py-2px rounded bg-card text-muted-foreground border border-border/60">
                         {tool.category}
                       </span>
                     </div>
@@ -2728,7 +2728,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           integrations: { ...prev.integrations, [tool.key]: e.target.checked },
                         }))
                       }
-                      className="size-4 accent-ember cursor-pointer"
+                      className="size-16px accent-ember cursor-pointer"
                     />
                   </div>
                 ))}
@@ -2743,14 +2743,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="border-b border-border/80 pb-4">
+              <div className="border-b border-border/80 pb-16px">
                 <span className="text-xs font-bold text-ember uppercase tracking-wider">
                   Wizard Step 16 of 17
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-2 mt-1">
-                  <UserPlus className="text-ember size-7" /> Invite Remaining Workspace Users
+                <h2 className="text-2xl sm:text-3xl font-display text-foreground font-bold flex items-center gap-8px mt-4px">
+                  <UserPlus className="text-ember size-28px" /> Invite Remaining Workspace Users
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Dispatch email invitations via bulk text, CSV upload, or manual entry.
@@ -2758,10 +2758,10 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Tabs */}
-              <div className="flex items-center gap-2 border-b border-border/80 pb-2">
+              <div className="flex items-center gap-8px border-b border-border/80 pb-8px">
                 <button
                   onClick={() => setInviteTab("bulk")}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+                  className={`px-16px py-8px rounded-xl text-xs font-bold cursor-pointer transition-all ${
                     inviteTab === "bulk"
                       ? "bg-ember text-ember-foreground shadow-sm"
                       : "bg-surface text-muted-foreground"
@@ -2771,7 +2771,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </button>
                 <button
                   onClick={() => setInviteTab("csv")}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+                  className={`px-16px py-8px rounded-xl text-xs font-bold cursor-pointer transition-all ${
                     inviteTab === "csv"
                       ? "bg-ember text-ember-foreground shadow-sm"
                       : "bg-surface text-muted-foreground"
@@ -2781,7 +2781,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </button>
                 <button
                   onClick={() => setInviteTab("manual")}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+                  className={`px-16px py-8px rounded-xl text-xs font-bold cursor-pointer transition-all ${
                     inviteTab === "manual"
                       ? "bg-ember text-ember-foreground shadow-sm"
                       : "bg-surface text-muted-foreground"
@@ -2793,7 +2793,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
 
               {/* Tab Content */}
               {inviteTab === "bulk" && (
-                <div className="space-y-3">
+                <div className="space-y-12px">
                   <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
                     Paste Emails (One per line or comma separated)
                   </label>
@@ -2807,14 +2807,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       }))
                     }
                     placeholder="john@company.com, sarah@company.com"
-                    className="w-full bg-surface border border-input rounded-xl p-3 text-xs font-mono text-foreground focus:outline-none focus:border-ember resize-none"
+                    className="w-full bg-surface border border-input rounded-xl p-12px text-xs font-mono text-foreground focus:outline-none focus:border-ember resize-none"
                   />
                 </div>
               )}
 
               {inviteTab === "csv" && (
-                <div className="p-8 rounded-2xl bg-surface/50 border border-dashed border-border/90 text-center space-y-2">
-                  <Upload className="size-8 text-ember mx-auto" />
+                <div className="p-32px rounded-2xl bg-surface/50 border border-dashed border-border/90 text-center space-y-8px">
+                  <Upload className="size-32px text-ember mx-auto" />
                   <span className="text-xs font-bold text-foreground block">
                     Drop CSV File Here or Click to Upload
                   </span>
@@ -2825,25 +2825,25 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               )}
 
               {inviteTab === "manual" && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10px text-xs">
                   <input
                     type="text"
                     placeholder="Name"
                     value={manualInvite.name}
                     onChange={(e) => setManualInvite({ ...manualInvite, name: e.target.value })}
-                    className="bg-surface border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-surface border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                   />
                   <input
                     type="email"
                     placeholder="Email"
                     value={manualInvite.email}
                     onChange={(e) => setManualInvite({ ...manualInvite, email: e.target.value })}
-                    className="bg-surface border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-surface border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                   />
                   <select
                     value={manualInvite.role}
                     onChange={(e) => setManualInvite({ ...manualInvite, role: e.target.value })}
-                    className="bg-surface border border-input rounded-xl px-3 py-2 text-foreground cursor-pointer focus:outline-none focus:border-ember"
+                    className="bg-surface border border-input rounded-xl px-12px py-8px text-foreground cursor-pointer focus:outline-none focus:border-ember"
                   >
                     <option value="Recruiter">Recruiter</option>
                     <option value="Hiring Manager">Hiring Manager</option>
@@ -2856,17 +2856,17 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     onChange={(e) =>
                       setManualInvite({ ...manualInvite, department: e.target.value })
                     }
-                    className="bg-surface border border-input rounded-xl px-3 py-2 text-foreground focus:outline-none focus:border-ember"
+                    className="bg-surface border border-input rounded-xl px-12px py-8px text-foreground focus:outline-none focus:border-ember"
                   />
                 </div>
               )}
 
-              <div className="pt-2">
+              <div className="pt-8px">
                 <button
                   onClick={sendInvitations}
-                  className="px-6 py-3 rounded-2xl bg-ember text-ember-foreground font-bold text-sm flex items-center gap-2 shadow-lg hover:opacity-90 transition-opacity"
+                  className="px-24px py-12px rounded-2xl bg-ember text-ember-foreground font-bold text-sm flex items-center gap-8px shadow-lg hover:opacity-90 transition-opacity"
                 >
-                  <Mail className="size-4" /> Send Invitation Emails
+                  <Mail className="size-16px" /> Send Invitation Emails
                 </button>
               </div>
             </motion.div>
@@ -2879,11 +2879,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="space-y-6"
+              className="space-y-24px"
             >
-              <div className="text-center space-y-2 border-b border-border/80 pb-6">
-                <div className="size-16 rounded-3xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 grid place-items-center mx-auto mb-2">
-                  <CheckCircle2 className="size-8 animate-bounce" />
+              <div className="text-center space-y-8px border-b border-border/80 pb-24px">
+                <div className="size-64px rounded-3xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 grid place-items-center mx-auto mb-8px">
+                  <CheckCircle2 className="size-32px animate-bounce" />
                 </div>
                 <h2 className="text-3xl font-display font-semibold text-foreground">
                   Workspace Ready for Launch!
@@ -2895,35 +2895,35 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               </div>
 
               {/* Workspace Summary Box */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-surface border border-border space-y-3 shadow-sm">
-                  <h3 className="font-display font-bold text-sm text-foreground flex items-center gap-2">
-                    <Building2 className="size-4 text-ember" /> Workspace Overview
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-16px">
+                <div className="p-20px rounded-2xl bg-surface border border-border space-y-12px shadow-sm">
+                  <h3 className="font-display font-bold text-sm text-foreground flex items-center gap-8px">
+                    <Building2 className="size-16px text-ember" /> Workspace Overview
                   </h3>
-                  <div className="space-y-2 text-xs">
-                    <div className="flex justify-between border-b border-border/50 pb-1.5">
+                  <div className="space-y-8px text-xs">
+                    <div className="flex justify-between border-b border-border/50 pb-6px">
                       <span className="text-muted-foreground">Company Name:</span>
                       <span className="font-bold text-foreground">{state.profile.name}</span>
                     </div>
-                    <div className="flex justify-between border-b border-border/50 pb-1.5">
+                    <div className="flex justify-between border-b border-border/50 pb-6px">
                       <span className="text-muted-foreground">Users Configured:</span>
                       <span className="font-bold text-foreground">
                         {state.hrTeam.length} HR Admins/Recruiters
                       </span>
                     </div>
-                    <div className="flex justify-between border-b border-border/50 pb-1.5">
+                    <div className="flex justify-between border-b border-border/50 pb-6px">
                       <span className="text-muted-foreground">Departments:</span>
                       <span className="font-bold text-foreground">
                         {state.departments.length} Functional Units
                       </span>
                     </div>
-                    <div className="flex justify-between border-b border-border/50 pb-1.5">
+                    <div className="flex justify-between border-b border-border/50 pb-6px">
                       <span className="text-muted-foreground">Recruitment Pipeline:</span>
                       <span className="font-bold text-foreground">
                         {state.recruitmentWorkflow.length} Custom Stages
                       </span>
                     </div>
-                    <div className="flex justify-between border-b border-border/50 pb-1.5">
+                    <div className="flex justify-between border-b border-border/50 pb-6px">
                       <span className="text-muted-foreground">Career Portal:</span>
                       <span className="font-bold text-ember font-mono">
                         {state.careerPortal?.url &&
@@ -2936,11 +2936,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 </div>
 
                 {/* System Metadata Captured Box */}
-                <div className="p-5 rounded-2xl bg-surface border border-border space-y-3 shadow-sm">
-                  <h3 className="font-display font-bold text-sm text-foreground flex items-center gap-2">
-                    <Shield className="size-4 text-amber-500" /> Automatically Stored Metadata
+                <div className="p-20px rounded-2xl bg-surface border border-border space-y-12px shadow-sm">
+                  <h3 className="font-display font-bold text-sm text-foreground flex items-center gap-8px">
+                    <Shield className="size-16px text-amber-500" /> Automatically Stored Metadata
                   </h3>
-                  <div className="space-y-1.5 text-xs font-mono">
+                  <div className="space-y-6px text-xs font-mono">
                     <div className="flex justify-between text-11px">
                       <span className="text-muted-foreground">Company ID:</span>
                       <span className="text-foreground">
@@ -2959,7 +2959,7 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                     </div>
                     <div className="flex justify-between text-11px">
                       <span className="text-muted-foreground">Account Status:</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-bold">
+                      <span className="px-8px py-2px rounded bg-emerald-500/10 text-emerald-500 font-bold">
                         {state.systemMetadata?.accountStatus}
                       </span>
                     </div>
@@ -3000,16 +3000,16 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                 const liveCandidatePortalUrl = `${candidatePortalOrigin.replace(/\/+$/, "")}/${companySlug}`;
 
                 return (
-                  <div className="p-6 rounded-3xl bg-gradient-to-br from-ember/10 via-background to-amber-500/10 border-2 border-ember/30 space-y-4 shadow-md">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/80 pb-3">
-                      <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-2xl bg-ember/20 text-ember border border-ember/30">
-                          <Globe className="size-6" />
+                  <div className="p-24px rounded-3xl bg-gradient-to-br from-ember/10 via-background to-amber-500/10 border-2 border-ember/30 space-y-16px shadow-md">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-12px border-b border-border/80 pb-12px">
+                      <div className="flex items-center gap-12px">
+                        <div className="p-10px rounded-2xl bg-ember/20 text-ember border border-ember/30">
+                          <Globe className="size-24px" />
                         </div>
                         <div>
-                          <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                          <h3 className="font-display font-bold text-base text-foreground flex items-center gap-8px">
                             <span>Live Candidate Career Portal</span>
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/30">
+                            <span className="text-10px px-8px py-2px rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/30">
                               ACTIVE & READY
                             </span>
                           </h3>
@@ -3021,14 +3021,14 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                       </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-center gap-3 bg-surface p-3.5 rounded-2xl border border-border">
+                    <div className="flex flex-col sm:flex-row items-center gap-12px bg-surface p-14px rounded-2xl border border-border">
                       <input
                         type="text"
                         readOnly
                         value={liveCandidatePortalUrl}
                         className="w-full bg-transparent text-xs font-mono text-foreground focus:outline-none select-all"
                       />
-                      <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                      <div className="flex items-center gap-8px w-full sm:w-auto shrink-0">
                         <button
                           type="button"
                           onClick={() => {
@@ -3037,9 +3037,9 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                               toast.success("Candidate Portal URL copied to clipboard!");
                             }
                           }}
-                          className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                          className="flex-1 sm:flex-initial px-14px py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-semibold flex items-center justify-center gap-6px cursor-pointer transition-colors"
                         >
-                          <Copy className="size-3.5" />
+                          <Copy className="size-14px" />
                           <span>Copy Link</span>
                         </button>
 
@@ -3047,11 +3047,11 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
                           href={liveCandidatePortalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-ember text-ember-foreground text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity"
+                          className="flex-1 sm:flex-initial px-16px py-8px rounded-xl bg-ember text-ember-foreground text-xs font-bold flex items-center justify-center gap-6px shadow-sm hover:opacity-90 transition-opacity"
                         >
-                          <Globe className="size-3.5" />
+                          <Globe className="size-14px" />
                           <span>Open Portal</span>
-                          <ArrowRight className="size-3.5" />
+                          <ArrowRight className="size-14px" />
                         </a>
                       </div>
                     </div>
@@ -3060,12 +3060,12 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
               })()}
 
               {/* Action Button */}
-              <div className="pt-4 text-center">
+              <div className="pt-16px text-center">
                 <button
                   onClick={handleNext}
-                  className="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-ember via-amber-500 to-orange-500 text-ember-foreground font-display font-semibold text-lg shadow-xl shadow-ember/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 mx-auto"
+                  className="w-full sm:w-auto px-40px py-16px rounded-2xl bg-gradient-to-r from-ember via-amber-500 to-orange-500 text-ember-foreground font-display font-semibold text-lg shadow-xl shadow-ember/25 hover:scale-102 active:scale-98 transition-all flex items-center justify-center gap-12px mx-auto"
                 >
-                  <Rocket className="size-6 animate-pulse" />
+                  <Rocket className="size-24px animate-pulse" />
                   <span>Go to Dashboard</span>
                 </button>
               </div>
@@ -3074,33 +3074,33 @@ export const OnboardingWizard: React.FC<WizardProps> = ({ state, setState, onCom
         </AnimatePresence>
 
         {/* Footer Wizard Controls */}
-        <div className="border-t border-border/80 pt-6 mt-8 flex items-center justify-between">
+        <div className="border-t border-border/80 pt-24px mt-32px flex items-center justify-between">
           <button
             onClick={handlePrev}
             disabled={state.currentStep === 1}
-            className="px-5 py-2.5 rounded-xl bg-surface border border-border text-foreground font-semibold text-xs flex items-center gap-2 hover:bg-surface/80 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+            className="px-20px py-10px rounded-xl bg-surface border border-border text-foreground font-semibold text-xs flex items-center gap-8px hover:bg-surface/80 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
           >
-            <ArrowLeft className="size-4" /> Previous Step
+            <ArrowLeft className="size-16px" /> Previous Step
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             <span className="text-xs font-semibold text-muted-foreground hidden sm:inline">
               Step {state.currentStep} of 17
             </span>
 
             <button
               onClick={handleNext}
-              className="px-6 py-2.5 rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-2 shadow-md hover:opacity-90 transition-opacity cursor-pointer"
+              className="px-24px py-10px rounded-xl bg-ember text-ember-foreground font-bold text-xs flex items-center gap-8px shadow-md hover:opacity-90 transition-opacity cursor-pointer"
             >
               {state.currentStep === 17 ? (
                 <>
                   <span>Go to Dashboard</span>
-                  <Rocket className="size-4" />
+                  <Rocket className="size-16px" />
                 </>
               ) : (
                 <>
                   <span>Continue to Step {state.currentStep + 1}</span>
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-16px" />
                 </>
               )}
             </button>

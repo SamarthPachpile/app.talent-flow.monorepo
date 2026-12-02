@@ -8,20 +8,20 @@ export default function SmartBoldHuman() {
       id="our-story"
       data-section="our-story"
       data-label="Story"
-      className="relative h-[100vh] min-h-700px overflow-hidden"
+      className="relative h-screen min-h-700px overflow-hidden"
     >
       {/* BACKGROUND */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0px">
         <img src={makeImpactBg} alt="" className="w-full h-full object-cover scale-110" />
       </div>
 
       {/* HUGE BACKGROUND TEXT */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0px overflow-hidden pointer-events-none">
         <motion.h1
           initial={{ x: -200, opacity: 0 }}
           whileInView={{ x: 0, opacity: 0.15 }}
           transition={{ duration: 1 }}
-          className="absolute top-[-80px] left-[-40px] text-[22vw] font-semibold text-white leading-none tracking-[-0.05em]"
+          className="absolute -top-80px -left-40px text-22vw font-semibold text-white leading-none tracking-neg-0.05em"
         >
           Make
         </motion.h1>
@@ -30,20 +30,20 @@ export default function SmartBoldHuman() {
           initial={{ x: 200, opacity: 0 }}
           whileInView={{ x: 0, opacity: 0.15 }}
           transition={{ duration: 1 }}
-          className="absolute bottom-[-120px] right-[-40px] text-[22vw] font-semibold text-white leading-none tracking-[-0.05em]"
+          className="absolute -bottom-120px -right-40px text-22vw font-semibold text-white leading-none tracking-neg-0.05em"
         >
           Impact
         </motion.h1>
       </div>
 
       {/* CONTENT */}
-      <div className="relative z-10 max-w-1400px mx-auto px-6 h-full flex flex-col justify-center">
+      <div className="relative z-10 max-w-1400px mx-auto px-24px h-full flex flex-col justify-center">
         <motion.div
           initial={{ y: 60, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-10px sm:text-xs uppercase tracking-1px text-[#fcfcfc]">
+          <p className="text-10px sm:text-xs uppercase tracking-1px text-snow-white">
             The Tapasys Group Company
           </p>
 
@@ -57,13 +57,13 @@ export default function SmartBoldHuman() {
           initial={{ y: 40, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="absolute bottom-[140px] left-6"
+          className="absolute bottom-140px left-24px"
         >
-          <button className="flex items-center gap-4 bg-white rounded-full px-6 py-3 shadow-lg hover:scale-105 transition">
-            <span className="text-[#111625] text-2xl">Join our team</span>
+          <button className="flex items-center gap-16px bg-white rounded-full px-24px py-12px shadow-lg hover:scale-105 transition">
+            <span className="text-graviton-dark text-2xl">Join our team</span>
 
-            <span className="w-10 h-10 rounded-full bg-[#ff5a1f] flex items-center justify-center">
-              <ArrowRight className="text-white w-5 h-5" />
+            <span className="w-40px h-40px rounded-full bg-graviton-orange flex items-center justify-center">
+              <ArrowRight className="text-white w-20px h-20px" />
             </span>
           </button>
         </motion.div>

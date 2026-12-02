@@ -754,47 +754,47 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       className="min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground grid grid-cols-1 lg:grid-cols-2 font-sans relative"
     >
       {/* Left Section: Cover Background Image & Employer Platform Showcase */}
-      <div className="relative hidden lg:flex flex-col justify-between p-10 xl:p-14 text-white overflow-hidden h-full">
+      <div className="relative hidden lg:flex flex-col justify-between p-40px xl:p-56px text-white overflow-hidden h-full">
         {/* Background Image with Overlay */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+          className="absolute inset-0px bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
           style={{
             backgroundImage: `url('/assets/hero-bg.jpg'), url('/assets/Companies Portal UI.jpg')`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-[2px] pointer-events-none" />
-        <div className="absolute inset-0 bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
+        <div className="absolute inset-0px bg-gradient-to-t from-black/95 via-black/75 to-black/45 backdrop-blur-2px pointer-events-none" />
+        <div className="absolute inset-0px bg-radial-at-t from-ember/25 via-transparent to-transparent opacity-80 pointer-events-none" />
 
         {/* Top Branding */}
         <div className="relative z-10 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-ember text-ember-foreground font-bold shadow-lg shadow-ember/30 text-sm shrink-0">
+          <div className="flex items-center gap-12px">
+            <span className="grid size-40px place-items-center rounded-xl bg-ember text-ember-foreground font-bold shadow-lg shadow-ember/30 text-sm shrink-0">
               TF
             </span>
             <div className="flex flex-col leading-none">
               <span className="text-xl font-bold tracking-tight text-white">
-                TalentFlow<sup className="text-[10px] top-0 ml-0.5 font-bold text-ember">®</sup>
+                TalentFlow<sup className="text-10px top-0px ml-2px font-bold text-ember">®</sup>
               </span>
-              <span className="text-11px text-white/70 mt-0.5 font-medium">
+              <span className="text-11px text-white/70 mt-2px font-medium">
                 Enterprise Company Workspace
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
-            <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-8px px-14px py-6px rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white/90">
+            <span className="size-8px rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-semibold text-11px">ATS Connected</span>
           </div>
         </div>
 
         {/* Center Showcase Info */}
-        <div className="relative z-10 my-auto py-8 space-y-6 max-w-xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
-            <Sparkles className="size-4" />
+        <div className="relative z-10 my-auto py-32px space-y-24px max-w-xl">
+          <div className="inline-flex items-center gap-8px px-14px py-6px rounded-full bg-ember/20 border border-ember/40 text-ember text-xs font-semibold backdrop-blur-md shadow-xs">
+            <Sparkles className="size-16px" />
             <span>Smart Autonomous Recruitment Platform</span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-12px">
             <h1 className="text-3xl xl:text-4xl 2xl:text-5xl font-display font-bold leading-tight tracking-tight text-white">
               Scale Your Hiring Pipeline with Intelligent Automation
             </h1>
@@ -806,18 +806,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           </div>
 
           {/* Feature Badges Grid */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-1">
-              <div className="flex items-center gap-2 text-ember">
-                <Building2 className="size-4" />
+          <div className="grid grid-cols-2 gap-12px pt-4px">
+            <div className="p-14px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-4px">
+              <div className="flex items-center gap-8px text-ember">
+                <Building2 className="size-16px" />
                 <span className="text-xs font-semibold text-white">Custom Portal</span>
               </div>
               <p className="text-11px text-white/70">Personalized domain & candidate branding</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-1">
-              <div className="flex items-center gap-2 text-ember">
-                <Users className="size-4" />
+            <div className="p-14px rounded-xl bg-white/10 backdrop-blur-md border border-white/15 space-y-4px">
+              <div className="flex items-center gap-8px text-ember">
+                <Users className="size-16px" />
                 <span className="text-xs font-semibold text-white">Hiring Team Hub</span>
               </div>
               <p className="text-11px text-white/70">
@@ -828,14 +828,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         </div>
 
         {/* Bottom Trust Footer */}
-        <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/15 text-xs text-white/75">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-emerald-400" />
+        <div className="relative z-10 flex items-center justify-between pt-24px border-t border-white/15 text-xs text-white/75">
+          <div className="flex items-center gap-16px">
+            <span className="flex items-center gap-6px">
+              <ShieldCheck className="size-14px text-emerald-400" />
               <span>SOC2 Type II & GDPR Ready</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <Lock className="size-3.5 text-ember" />
+            <span className="flex items-center gap-6px">
+              <Lock className="size-14px text-ember" />
               <span>MongoDB Atlas & Node REST API</span>
             </span>
           </div>
@@ -846,18 +846,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       {/* Right Section: Form Container */}
       <div
         data-lenis-prevent
-        className="h-full min-h-screen lg:min-h-0 lg:max-h-screen overflow-y-auto relative z-10 flex flex-col overscroll-contain"
+        className="h-full min-h-screen lg:min-h-0px lg:max-h-screen overflow-y-auto relative z-10 flex flex-col overscroll-contain"
         style={{
           WebkitOverflowScrolling: "touch",
           touchAction: "pan-y",
         }}
       >
-        <div className="flex-1 flex flex-col justify-between p-6 sm:p-10 lg:p-12 xl:p-14 min-h-full">
-          <div className="w-full max-w-xl mx-auto py-4 space-y-5">
-            <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="flex-1 flex flex-col justify-between p-24px sm:p-40px lg:p-48px xl:p-56px min-h-full">
+          <div className="w-full max-w-xl mx-auto py-16px space-y-20px">
+            <div className="flex items-center justify-between gap-12px border-b border-border pb-16px">
               <button
                 onClick={onBackToHome}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-4px cursor-pointer"
               >
                 ← Back to Company Portal
               </button>
@@ -868,24 +868,24 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={() => setIsSignUp(!isSignUp)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ember hover:text-ember-foreground hover:bg-ember transition-all cursor-pointer bg-ember/10 px-3.5 py-1.5 rounded-xl border border-ember/30 shadow-2xs shrink-0"
+                className="inline-flex items-center gap-6px text-xs font-semibold text-ember hover:text-ember-foreground hover:bg-ember transition-all cursor-pointer bg-ember/10 px-14px py-6px rounded-xl border border-ember/30 shadow-2xs shrink-0"
               >
                 {isSignUp ? (
                   <>
-                    <LogIn className="size-3.5" />
+                    <LogIn className="size-14px" />
                     <span>Sign In to Workspace</span>
                   </>
                 ) : (
                   <>
-                    <UserPlus className="size-3.5" />
+                    <UserPlus className="size-14px" />
                     <span>Create Company Workspace</span>
                   </>
                 )}
               </motion.button>
             </div>
 
-            <div className="flex items-center gap-3 mb-5">
-              <span className="grid size-10 place-items-center rounded-xl bg-ember text-ember-foreground font-bold shadow-xs shrink-0">
+            <div className="flex items-center gap-12px mb-20px">
+              <span className="grid size-40px place-items-center rounded-xl bg-ember text-ember-foreground font-bold shadow-xs shrink-0">
                 TF
               </span>
               <div>
@@ -919,13 +919,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             </div>
 
             {/* Google OAuth Single Sign-On Button */}
-            <div className="space-y-3">
+            <div className="space-y-12px">
               <button
                 type="button"
                 onClick={handleGoogleAuth}
-                className="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-white dark:bg-card border border-border rounded-xl text-foreground text-xs font-semibold hover:bg-accent/80 hover:border-ember/40 transition-all shadow-xs cursor-pointer group"
+                className="w-full flex items-center justify-center gap-12px py-10px px-16px bg-white dark:bg-card border border-border rounded-xl text-foreground text-xs font-semibold hover:bg-accent/80 hover:border-ember/40 transition-all shadow-xs cursor-pointer group"
               >
-                <svg className="size-4 shrink-0" viewBox="0 0 24 24">
+                <svg className="size-16px shrink-0" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -948,16 +948,16 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 </span>
               </button>
 
-              <div className="relative flex items-center justify-center my-3">
+              <div className="relative flex items-center justify-center my-12px">
                 <div className="border-t border-border w-full" />
-                <span className="bg-card px-3 text-10px font-medium uppercase tracking-wider text-muted-foreground absolute">
+                <span className="bg-card px-12px text-10px font-medium uppercase tracking-wider text-muted-foreground absolute">
                   Or continue with email
                 </span>
               </div>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-16px">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={isSignUp ? "signup-fields" : "signin-fields"}
@@ -967,52 +967,52 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   transition={{ duration: 0.22, ease: "easeInOut" }}
                 >
                   {isSignUp ? (
-                    <div className="space-y-4">
+                    <div className="space-y-16px">
                       {/* Company & Admin Info Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Company Name <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Building2 className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="text"
                               required
                               value={companyName}
                               onChange={(e) => setCompanyName(e.target.value)}
                               placeholder="e.g. Acme Corporation"
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Admin Full Name <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <User className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="text"
                               required
                               value={adminName}
                               onChange={(e) => setAdminName(e.target.value)}
                               placeholder="e.g. Sarah Jenkins"
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember"
                             />
                           </div>
                         </div>
                       </div>
 
                       {/* Work Email & Mobile Number Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Work Email <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Mail className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               id="workEmailInput"
                               type="email"
@@ -1020,13 +1020,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="name@company.com"
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center justify-between mb-4px">
                             <label className="block text-xs font-semibold text-foreground">
                               Mobile Number <span className="text-ember">*</span>
                             </label>
@@ -1035,40 +1035,40 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                             </span>
                           </div>
                           <div className="relative">
-                            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Phone className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="tel"
                               required
                               value={mobileNumber}
                               onChange={(e) => setMobileNumber(e.target.value)}
                               placeholder="+1 (555) 000-0000"
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
                       </div>
 
                       {/* Password & Confirm Password Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Password <span className="text-ember">*</span>
                           </label>
                           <div className="relative">
-                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="password"
                               required
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder="••••••••••••"
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center justify-between mb-4px">
                             <label className="block text-xs font-semibold text-foreground">
                               Confirm Password <span className="text-ember">*</span>
                             </label>
@@ -1077,14 +1077,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                             </span>
                           </div>
                           <div className="relative">
-                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <input
                               type="password"
                               required
                               value={confirmPassword}
                               onChange={(e) => setConfirmPassword(e.target.value)}
                               placeholder="••••••••••••"
-                              className={`w-full bg-surface border rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none font-mono ${
+                              className={`w-full bg-surface border rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none font-mono ${
                                 confirmPassword && confirmPassword !== password
                                   ? "border-destructive focus:ring-1 focus:ring-destructive"
                                   : "border-input focus:border-ember"
@@ -1092,7 +1092,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                             />
                           </div>
                           {confirmPassword && confirmPassword !== password && (
-                            <p className="text-10px text-destructive mt-1">
+                            <p className="text-10px text-destructive mt-4px">
                               Passwords do not match
                             </p>
                           )}
@@ -1101,15 +1101,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                       {/* Country Selection */}
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label className="block text-xs font-semibold text-foreground mb-4px">
                           Country <span className="text-ember">*</span>
                         </label>
                         <div className="relative">
-                          <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Globe className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                           <select
                             value={country}
                             onChange={(e) => setCountry(e.target.value)}
-                            className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                            className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                           >
                             {Object.keys(COUNTRY_OPTIONS).map((cName) => (
                               <option key={cName} value={cName}>
@@ -1121,17 +1121,17 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       </div>
 
                       {/* Company Size & Industry Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-14px">
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Company Size
                           </label>
                           <div className="relative">
-                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Users className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <select
                               value={companySize}
                               onChange={(e) => setCompanySize(e.target.value)}
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                             >
                               {COMPANY_SIZE_OPTIONS.map((size) => (
                                 <option key={size} value={size}>
@@ -1143,15 +1143,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-4px">
                             Industry Sector
                           </label>
                           <div className="relative">
-                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Briefcase className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                             <select
                               value={industry}
                               onChange={(e) => setIndustry(e.target.value)}
-                              className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                              className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                             >
                               {INDUSTRY_OPTIONS.map((ind) => (
                                 <option key={ind} value={ind}>
@@ -1165,13 +1165,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                       {/* Referral Source */}
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label className="block text-xs font-semibold text-foreground mb-4px">
                           How did you hear about TalentFlow?
                         </label>
                         <select
                           value={referralSource}
                           onChange={(e) => setReferralSource(e.target.value)}
-                          className="w-full bg-surface border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                          className="w-full bg-surface border border-input rounded-lg px-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember cursor-pointer"
                         >
                           {REFERRAL_SOURCE_OPTIONS.map((src) => (
                             <option key={src} value={src}>
@@ -1182,22 +1182,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       </div>
 
                       {/* Third-Party Free CAPTCHA Checkbox */}
-                      <div className="p-3 bg-surface rounded-xl border border-border flex items-center justify-between shadow-xs">
-                        <div className="flex items-center gap-3">
+                      <div className="p-12px bg-surface rounded-xl border border-border flex items-center justify-between shadow-xs">
+                        <div className="flex items-center gap-12px">
                           <button
                             type="button"
                             onClick={() => setIsCaptchaVerified(!isCaptchaVerified)}
-                            className={`size-6 rounded border flex items-center justify-center transition-all cursor-pointer ${
+                            className={`size-24px rounded border flex items-center justify-center transition-all cursor-pointer ${
                               isCaptchaVerified
                                 ? "bg-success text-success-foreground border-success"
                                 : "bg-card border-input hover:border-ember"
                             }`}
                           >
-                            {isCaptchaVerified && <CheckCircle2 className="size-4" />}
+                            {isCaptchaVerified && <CheckCircle2 className="size-16px" />}
                           </button>
                           <div className="text-left">
-                            <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                              <ShieldCheck className="size-3.5 text-ember" />
+                            <p className="text-xs font-semibold text-foreground flex items-center gap-6px">
+                              <ShieldCheck className="size-14px text-ember" />
                               <span>Security Verification</span>
                             </p>
                             <p className="text-10px text-muted-foreground">
@@ -1205,20 +1205,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                             </p>
                           </div>
                         </div>
-                        <span className="text-10px font-semibold text-success bg-success/15 px-2 py-0.5 rounded border border-success/30">
+                        <span className="text-10px font-semibold text-success bg-success/15 px-8px py-2px rounded border border-success/30">
                           VERIFIED
                         </span>
                       </div>
 
                       {/* Mandatory Terms Checkbox */}
-                      <div className="flex items-start gap-2 pt-1">
+                      <div className="flex items-start gap-8px pt-4px">
                         <input
                           type="checkbox"
                           id="acceptTermsCheckbox"
                           required
                           checked={acceptTerms}
                           onChange={(e) => setAcceptTerms(e.target.checked)}
-                          className="mt-0.5 rounded border-input text-ember focus:ring-ember cursor-pointer"
+                          className="mt-2px rounded border-input text-ember focus:ring-ember cursor-pointer"
                         />
                         <label
                           htmlFor="acceptTermsCheckbox"
@@ -1235,37 +1235,37 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-4">
+                    <div className="space-y-16px">
                       <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
+                        <label className="block text-xs font-medium text-foreground mb-4px">
                           Company Work Email
                         </label>
                         <div className="relative">
-                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Mail className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                           <input
                             type="email"
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="name@company.com"
-                            className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                            className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
+                        <label className="block text-xs font-medium text-foreground mb-4px">
                           Company Admin Password
                         </label>
                         <div className="relative">
-                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <KeyRound className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                           <input
                             type="password"
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••••••"
-                            className="w-full bg-surface border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                            className="w-full bg-surface border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                           />
                         </div>
                       </div>
@@ -1279,7 +1279,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={isSubmitting || (isSignUp && (!isCaptchaVerified || !acceptTerms))}
-                className="w-full py-3 rounded-xl bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 transition-all flex items-center justify-center gap-2 cursor-pointer mt-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-12px rounded-xl bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 transition-all flex items-center justify-center gap-8px cursor-pointer mt-12px disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <span>Authenticating...</span>
@@ -1288,49 +1288,49 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     <span>
                       {isSignUp ? "Create Workspace & Start Setup" : "Sign In to Workspace"}
                     </span>
-                    <ArrowRight className="size-4" />
+                    <ArrowRight className="size-16px" />
                   </>
                 )}
               </motion.button>
 
               {/* Single Mode Toggle Action Under Form */}
-              <div className="pt-2 text-center">
+              <div className="pt-8px text-center">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={() => setIsSignUp(!isSignUp)}
-                  className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors cursor-pointer py-1"
+                  className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-6px transition-colors cursor-pointer py-4px"
                 >
                   <span>
                     {isSignUp
                       ? "Already have a company workspace?"
                       : "New organization to TalentFlow?"}
                   </span>
-                  <span className="text-ember font-bold hover:underline inline-flex items-center gap-1">
+                  <span className="text-ember font-bold hover:underline inline-flex items-center gap-4px">
                     {isSignUp ? "Sign in to workspace" : "Create workspace"}
-                    <ArrowRight className="size-3" />
+                    <ArrowRight className="size-12px" />
                   </span>
                 </motion.button>
               </div>
             </form>
 
-            <div className="mt-5 pt-3 border-t border-border flex items-center justify-between text-11px text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Lock className="size-3 text-muted-foreground" />
+            <div className="mt-20px pt-12px border-t border-border flex items-center justify-between text-11px text-muted-foreground">
+              <span className="flex items-center gap-4px">
+                <Lock className="size-12px text-muted-foreground" />
                 <span>MongoDB Atlas & Node REST API Active</span>
               </span>
-              <span className="flex items-center gap-1 text-success font-medium">
-                <ShieldCheck className="size-3.5" />
+              <span className="flex items-center gap-4px text-success font-medium">
+                <ShieldCheck className="size-14px" />
                 <span>Enterprise Security</span>
               </span>
             </div>
           </div>
 
           {/* Bottom Footer */}
-          <div className="pt-6 mt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3 shrink-0">
+          <div className="pt-24px mt-32px border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-12px shrink-0">
             <span>© {new Date().getFullYear()} TalentFlow Inc. All rights reserved.</span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-16px">
               <a href="/login" className="hover:text-foreground transition-colors">
                 Company Portal
               </a>
@@ -1347,12 +1347,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
       {/* Account Verification Link & 6-Digit OTP Modal */}
       {showEmailVerificationModal && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-6 shadow-lifted space-y-4 animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div className="flex items-center gap-3">
-                <div className="grid size-10 place-items-center rounded-xl bg-ember/15 text-ember font-bold shrink-0">
-                  <KeyRound className="size-5" />
+        <div className="fixed inset-0px z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-16px">
+          <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-24px shadow-lifted space-y-16px animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center justify-between border-b border-border pb-12px">
+              <div className="flex items-center gap-12px">
+                <div className="grid size-40px place-items-center rounded-xl bg-ember/15 text-ember font-bold shrink-0">
+                  <KeyRound className="size-20px" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground">
@@ -1366,20 +1366,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               <button
                 type="button"
                 onClick={handleGoBackToEditForm}
-                className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer bg-surface px-2.5 py-1 rounded-lg border border-border transition-colors"
+                className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-4px cursor-pointer bg-surface px-10px py-4px rounded-lg border border-border transition-colors"
                 title="Go back to edit form"
               >
-                <ArrowLeft className="size-3.5" />
+                <ArrowLeft className="size-14px" />
                 <span>Edit Form</span>
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-16px">
               {/* Notice Banner */}
-              <div className="bg-surface p-3.5 rounded-xl border border-border space-y-2 text-xs">
+              <div className="bg-surface p-14px rounded-xl border border-border space-y-8px text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-foreground font-medium flex items-center gap-1.5">
-                    <Mail className="size-3.5 text-ember" />
+                  <span className="text-foreground font-medium flex items-center gap-6px">
+                    <Mail className="size-14px text-ember" />
                     <span>Verification Code Sent To:</span>
                   </span>
                   {!isEditingEmailInModal && (
@@ -1389,48 +1389,48 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         setEditEmailInput(createdUserEmail || email);
                         setIsEditingEmailInModal(true);
                       }}
-                      className="text-xs text-ember hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-ember hover:underline font-semibold flex items-center gap-4px cursor-pointer"
                     >
-                      <Edit3 className="size-3.5" />
+                      <Edit3 className="size-14px" />
                       <span>Edit Email</span>
                     </button>
                   )}
                 </div>
 
                 {!isEditingEmailInModal ? (
-                  <div className="flex items-center justify-between bg-card p-2.5 rounded-lg border border-border gap-2">
+                  <div className="flex items-center justify-between bg-card p-10px rounded-lg border border-border gap-8px">
                     <p className="font-mono text-ember font-semibold text-sm break-all">
                       {createdUserEmail || email}
                     </p>
-                    <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30 shrink-0">
+                    <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-8px py-2px rounded border border-amber-500/30 shrink-0">
                       PENDING VERIFICATION
                     </span>
                   </div>
                 ) : (
-                  <div className="space-y-2 bg-card p-3 rounded-lg border border-ember/50">
+                  <div className="space-y-8px bg-card p-12px rounded-lg border border-ember/50">
                     <label className="block text-11px font-semibold text-foreground">
                       Correction: Enter correct work email address
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex gap-8px">
                       <input
                         type="email"
                         value={editEmailInput}
                         onChange={(e) => setEditEmailInput(e.target.value)}
                         placeholder="correct.name@company.com"
-                        className="flex-1 bg-surface border border-input rounded-lg px-3 py-1.5 text-xs text-foreground focus:outline-none focus:border-ember font-mono"
+                        className="flex-1 bg-surface border border-input rounded-lg px-12px py-6px text-xs text-foreground focus:outline-none focus:border-ember font-mono"
                       />
                       <button
                         type="button"
                         onClick={handleSaveInlineEmailEdit}
-                        className="px-3 py-1.5 rounded-lg bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                        className="px-12px py-6px rounded-lg bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 transition-colors flex items-center gap-4px cursor-pointer shrink-0"
                       >
-                        <Check className="size-3.5" />
+                        <Check className="size-14px" />
                         <span>Update & Resend</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsEditingEmailInModal(false)}
-                        className="px-2.5 py-1.5 rounded-lg bg-surface border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer shrink-0"
+                        className="px-10px py-6px rounded-lg bg-surface border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer shrink-0"
                       >
                         Cancel
                       </button>
@@ -1440,7 +1440,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </div>
 
               {/* 6-Digit OTP Passcode Inputs */}
-              <div className="space-y-2.5">
+              <div className="space-y-10px">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-semibold text-foreground">
                     Enter 6-Digit Verification Code Received:
@@ -1448,7 +1448,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   <span className="text-11px text-muted-foreground">Check inbox / SMS</span>
                 </div>
 
-                <div className="flex justify-between gap-2">
+                <div className="flex justify-between gap-8px">
                   {otpDigits.map((digit, index) => (
                     <input
                       key={index}
@@ -1460,7 +1460,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       onChange={(e) => handleOtpDigitChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={handleOtpPaste}
-                      className="size-12 text-center text-xl font-bold font-mono bg-surface border-2 border-border focus:border-ember focus:ring-2 focus:ring-ember/20 rounded-xl text-foreground outline-none transition-all"
+                      className="size-48px text-center text-xl font-bold font-mono bg-surface border-2 border-border focus:border-ember focus:ring-2 focus:ring-ember/20 rounded-xl text-foreground outline-none transition-all"
                       placeholder="•"
                     />
                   ))}
@@ -1468,21 +1468,21 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </div>
 
               {/* Main Submit Button */}
-              <div className="pt-1">
+              <div className="pt-4px">
                 <button
                   type="button"
                   disabled={isVerifyingOtp}
                   onClick={() => handleVerifyOtpCode()}
-                  className="w-full py-3 rounded-xl bg-ember text-white text-sm font-semibold hover:bg-ember/90 cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-ember/20 transition-all disabled:opacity-60"
+                  className="w-full py-12px rounded-xl bg-ember text-white text-sm font-semibold hover:bg-ember/90 cursor-pointer flex items-center justify-center gap-8px shadow-md shadow-ember/20 transition-all disabled:opacity-60"
                 >
                   {isVerifyingOtp ? (
                     <>
-                      <Loader2 className="size-4 animate-spin" />
+                      <Loader2 className="size-16px animate-spin" />
                       <span>Verifying Passcode...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="size-4" />
+                      <CheckCircle2 className="size-16px" />
                       <span>Verify Email & Launch Workspace</span>
                     </>
                   )}
@@ -1490,27 +1490,27 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </div>
 
               {/* Real-Time Auto Verification Status Indicator */}
-              <div className="p-2.5 bg-card border border-border rounded-xl flex items-center justify-between shadow-xs">
-                <div className="flex items-center gap-2">
-                  <Loader2 className="size-3.5 animate-spin text-ember shrink-0" />
+              <div className="p-10px bg-card border border-border rounded-xl flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-8px">
+                  <Loader2 className="size-14px animate-spin text-ember shrink-0" />
                   <p className="text-11px text-muted-foreground">
                     Link clicked in inbox or code entered will auto-activate your workspace.
                   </p>
                 </div>
-                <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30 shrink-0">
+                <span className="text-10px text-amber-500 font-semibold bg-amber-500/15 px-8px py-2px rounded border border-amber-500/30 shrink-0">
                   LISTENING
                 </span>
               </div>
 
               {/* Action Buttons Row */}
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="grid grid-cols-2 gap-8px pt-4px">
                 <button
                   type="button"
                   disabled={isResendingEmail || resendCooldown > 0}
                   onClick={handleResendEmailVerification}
-                  className="w-full py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 transition-colors"
+                  className="w-full py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-6px disabled:opacity-50 transition-colors"
                 >
-                  <RefreshCw className={`size-3.5 ${isResendingEmail ? "animate-spin" : ""}`} />
+                  <RefreshCw className={`size-14px ${isResendingEmail ? "animate-spin" : ""}`} />
                   <span>
                     {isResendingEmail
                       ? "Sending..."
@@ -1523,20 +1523,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 <button
                   type="button"
                   onClick={handleGoBackToEditForm}
-                  className="w-full py-2 rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-8px rounded-xl bg-surface border border-border hover:bg-accent text-foreground text-xs font-medium cursor-pointer flex items-center justify-center gap-6px transition-colors"
                 >
-                  <ArrowLeft className="size-3.5 text-ember" />
+                  <ArrowLeft className="size-14px text-ember" />
                   <span>Change Email</span>
                 </button>
               </div>
 
-              <div className="pt-1 border-t border-border">
+              <div className="pt-4px border-t border-border">
                 <button
                   type="button"
                   onClick={handleGoogleAuth}
-                  className="w-full py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-border hover:bg-accent text-foreground text-xs font-semibold cursor-pointer flex items-center justify-center gap-2 shadow-xs transition-all hover:border-ember/40"
+                  className="w-full py-10px rounded-xl bg-white dark:bg-zinc-900 border border-border hover:bg-accent text-foreground text-xs font-semibold cursor-pointer flex items-center justify-center gap-8px shadow-xs transition-all hover:border-ember/40"
                 >
-                  <svg className="size-4 shrink-0" viewBox="0 0 24 24">
+                  <svg className="size-16px shrink-0" viewBox="0 0 24 24">
                     <path
                       fill="#4285F4"
                       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"

@@ -88,13 +88,13 @@ export default function Testimonials() {
       id="testimonials"
       data-section="testimonials"
       data-label="Stories"
-      className="py-20 px-6 sm:px-12 bg-background"
+      className="py-80px px-24px sm:px-48px bg-background"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-1400px mx-auto">
         {/* Header */}
-        <div className="flex items-end justify-between mb-16 gap-8 flex-wrap">
+        <div className="flex items-end justify-between mb-64px gap-32px flex-wrap">
           <div>
-            <p className="text-11px tracking-1px uppercase text-orange-500 font-medium mb-3">
+            <p className="text-11px tracking-1px uppercase text-orange-500 font-medium mb-12px">
               Employee testimonials
             </p>
             <h2 className="text-clamp-testimonials-title text-charcoal-slate font-semibold">
@@ -110,7 +110,7 @@ export default function Testimonials() {
         </div>
 
         {/* Slider */}
-        <div className="overflow-hidden rounded-2xl shadow-[0_2px_40px_rgba(47,58,74,0.08)]">
+        <div className="overflow-hidden rounded-2xl shadow-card-aura">
           <div
             className="flex"
             style={{
@@ -122,32 +122,32 @@ export default function Testimonials() {
             {SLIDES.map((item, i) => (
               <div key={i} className="min-w-full grid grid-cols-1 md:grid-cols-2 bg-white">
                 {/* Left: Quote */}
-                <div className="px-10 py-16 md:px-16 md:py-20 flex flex-col justify-center">
+                <div className="px-40px py-64px md:px-64px md:py-80px flex flex-col justify-center">
                   <div
-                    className="text-100px leading-0.6 text-orange-500 opacity-15 mb-4 select-none"
+                    className="text-100px leading-0.6 text-orange-500 opacity-15 mb-16px select-none"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
                     "
                   </div>
                   <blockquote
-                    className="text-clamp-testimonials-quote text-[#2f3a4a] mb-10"
+                    className="text-clamp-testimonials-quote text-charcoal-slate mb-40px"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
                     {item.quote} <span className="text-orange-500 italic">{item.highlight}</span>
                   </blockquote>
-                  <div className="flex items-center gap-4 mt-auto">
-                    <div className="w-8 h-2px bg-orange-500 flex-shrink-0" />
+                  <div className="flex items-center gap-16px mt-auto">
+                    <div className="w-32px h-2px bg-orange-500 flex-shrink-0" />
                     <div>
-                      <div className="text-15px font-semibold text-[#2f3a4a]">{item.name}</div>
-                      <div className="text-13px text-gray-400 mt-0.5">{item.role}</div>
+                      <div className="text-15px font-semibold text-charcoal-slate">{item.name}</div>
+                      <div className="text-13px text-gray-400 mt-2px">{item.role}</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Right: Photo */}
-                <div className="relative bg-[#dfe3ea] min-h-400px md:min-h-520px flex items-center justify-center overflow-hidden">
+                <div className="relative bg-silver-mist min-h-400px md:min-h-520px flex items-center justify-center overflow-hidden">
                   <div
-                    className="w-28 h-28 rounded-full flex items-center justify-center text-36px text-[#2f3a4a] opacity-40"
+                    className="w-112px h-112px rounded-full flex items-center justify-center text-36px text-charcoal-slate opacity-40"
                     style={{
                       background: "linear-gradient(135deg, #e8e2db 0%, #d4cdc4 100%)",
                       fontFamily: "Georgia, serif",
@@ -155,7 +155,7 @@ export default function Testimonials() {
                   >
                     {item.initials}
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0px bg-gradient-to-r from-white/10 to-transparent pointer-events-none" />
                 </div>
               </div>
             ))}
@@ -163,13 +163,13 @@ export default function Testimonials() {
         </div>
 
         {/* Controls */}
-        <div className="flex items-center justify-between mt-8 flex-wrap gap-4">
-          <div className="flex gap-2">
+        <div className="flex items-center justify-between mt-32px flex-wrap gap-16px">
+          <div className="flex gap-8px">
             {TESTIMONIALS.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                className="h-2 rounded-full transition-all duration-300"
+                className="h-8px rounded-full transition-all duration-300"
                 style={{
                   width: i === realIndex ? "28px" : "8px",
                   background: i === realIndex ? "#f97316" : "#e8e2db",
@@ -180,16 +180,16 @@ export default function Testimonials() {
           </div>
 
           <p className="text-sm text-gray-400 tracking-wide">
-            <span className="text-[#2f3a4a] font-semibold">
+            <span className="text-charcoal-slate font-semibold">
               {String(realIndex + 1).padStart(2, "0")}
             </span>{" "}
             / {String(TOTAL).padStart(2, "0")}
           </p>
 
-          <div className="flex gap-2.5">
+          <div className="flex gap-10px">
             <button
               onClick={prev}
-              className="w-12 h-12 rounded-full border border-[#e8e2db] flex items-center justify-center text-[#2f3a4a] hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
+              className="w-48px h-48px rounded-full border border-warm-linen flex items-center justify-center text-charcoal-slate hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
               aria-label="Previous"
             >
               <svg
@@ -207,7 +207,7 @@ export default function Testimonials() {
             </button>
             <button
               onClick={next}
-              className="w-12 h-12 rounded-full border border-[#e8e2db] flex items-center justify-center text-[#2f3a4a] hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
+              className="w-48px h-48px rounded-full border border-warm-linen flex items-center justify-center text-charcoal-slate hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
               aria-label="Next"
             >
               <svg

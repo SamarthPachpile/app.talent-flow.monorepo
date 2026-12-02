@@ -23,13 +23,13 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
   onSelectStage,
 }) => {
   return (
-    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex justify-end font-sans">
-      <div className="w-full max-w-md bg-card border-l border-border h-full p-6 shadow-lifted space-y-4 animate-in slide-in-from-right duration-150 flex flex-col justify-between">
+    <div className="fixed inset-0px z-50 bg-background/80 backdrop-blur-xs flex justify-end font-sans">
+      <div className="w-full max-w-md bg-card border-l border-border h-full p-24px shadow-lifted space-y-16px animate-in slide-in-from-right duration-150 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-surface text-ember border border-border">
-                <Bell className="size-4" />
+          <div className="flex items-center justify-between border-b border-border pb-12px">
+            <div className="flex items-center gap-8px">
+              <div className="p-6px rounded-md bg-surface text-ember border border-border">
+                <Bell className="size-16px" />
               </div>
               <h3 className="text-lg font-display font-normal text-foreground">
                 Notifications & Alerts
@@ -37,13 +37,13 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded-md bg-surface hover:bg-accent/60 text-muted-foreground hover:text-foreground border border-border cursor-pointer"
+              className="p-4px rounded-md bg-surface hover:bg-accent/60 text-muted-foreground hover:text-foreground border border-border cursor-pointer"
             >
-              <X className="size-4" />
+              <X className="size-16px" />
             </button>
           </div>
 
-          <div className="mt-4 space-y-2.5 overflow-y-auto max-h-[calc(100vh-160px)] pr-1">
+          <div className="mt-16px space-y-10px overflow-y-auto max-h-[calc(100vh-160px)] pr-4px">
             {notifications.map((n) => (
               <div
                 key={n.id}
@@ -51,7 +51,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   onSelectStage(n.stageId);
                   onClose();
                 }}
-                className={`p-3.5 rounded-md border transition-colors cursor-pointer space-y-1 ${
+                className={`p-14px rounded-md border transition-colors cursor-pointer space-y-4px ${
                   !n.read
                     ? "bg-ember/10 border-ember/30 hover:bg-ember/15"
                     : "bg-surface border-border hover:bg-accent/60"
@@ -62,9 +62,9 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   <span className="text-10px text-muted-foreground">{n.timestamp}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">{n.message}</p>
-                <div className="text-10px text-ember font-medium pt-0.5 flex items-center gap-1">
+                <div className="text-10px text-ember font-medium pt-2px flex items-center gap-4px">
                   <span>Jump to stage details</span>
-                  <ExternalLink className="size-3" />
+                  <ExternalLink className="size-12px" />
                 </div>
               </div>
             ))}
@@ -73,7 +73,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
         <button
           onClick={onClose}
-          className="w-full py-2 rounded-md bg-surface hover:bg-accent/60 text-foreground font-medium text-xs border border-border cursor-pointer"
+          className="w-full py-8px rounded-md bg-surface hover:bg-accent/60 text-foreground font-medium text-xs border border-border cursor-pointer"
         >
           Close Drawer
         </button>

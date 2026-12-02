@@ -19,14 +19,14 @@ export const EmptyJobsIllustration: React.FC<EmptyJobsIllustrationProps> = ({
   isFiltered = false,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center py-8 px-4 text-center animate-fadeIn">
+    <div className="flex flex-col items-center justify-center py-32px px-16px text-center animate-fadeIn">
       {/* Decorative Vector Graphic */}
-      <div className="relative mb-3">
+      <div className="relative mb-12px">
         {/* Ambient Glow */}
-        <div className="absolute -inset-3 bg-gradient-to-tr from-sky-400/20 via-cyan-300/15 to-blue-500/20 rounded-full blur-xl opacity-70 pointer-events-none" />
+        <div className="absolute -inset-12px bg-gradient-to-tr from-sky-400/20 via-cyan-300/15 to-blue-500/20 rounded-full blur-xl opacity-70 pointer-events-none" />
 
         {/* Central Illustration Container */}
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto flex items-center justify-center">
+        <div className="relative w-112px h-112px sm:w-128px sm:h-128px mx-auto flex items-center justify-center">
           <svg
             className="w-full h-full drop-shadow-sm"
             viewBox="0 0 200 200"
@@ -195,21 +195,21 @@ export const EmptyJobsIllustration: React.FC<EmptyJobsIllustrationProps> = ({
       </div>
 
       {/* Title & Description */}
-      <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 tracking-tight mb-1">
+      <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 tracking-tight mb-4px">
         {title}
       </h3>
-      <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-normal mb-4">
+      <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-normal mb-16px">
         {description}
       </p>
 
       {/* Action Buttons */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-8px">
         {isFiltered && onResetFilters && (
           <button
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-6px px-12px py-6px rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
           >
-            <RotateCcw className="w-3 h-3 text-slate-500" />
+            <RotateCcw className="w-12px h-12px text-slate-500" />
             <span>Reset Filters</span>
           </button>
         )}
@@ -217,9 +217,9 @@ export const EmptyJobsIllustration: React.FC<EmptyJobsIllustrationProps> = ({
         {onAction && (
           <button
             onClick={onAction}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#00c0ef] hover:bg-[#00abdc] text-white text-xs font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-6px px-14px py-6px rounded bg-sky-cyan hover:bg-cyan-bright text-white text-xs font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
           >
-            <Briefcase className="w-3 h-3" />
+            <Briefcase className="w-12px h-12px" />
             <span>{actionText}</span>
           </button>
         )}

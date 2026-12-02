@@ -167,22 +167,22 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn font-sans pb-12">
+    <div className="space-y-24px animate-fadeIn font-sans pb-48px">
       {/* Top Header Banner */}
-      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-20px shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-16px">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex items-center gap-8px text-xs text-slate-500 mb-4px">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Jobs</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-14px h-14px" />
             <span className="text-orange-600 dark:text-orange-400 font-semibold">
               Manage Requisitions
             </span>
           </div>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2.5">
-            <Briefcase className="w-6 h-6 text-orange-500" />
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-10px">
+            <Briefcase className="w-24px h-24px text-orange-500" />
             <span>Job Postings & Openings</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1 flex items-center gap-2">
+          <p className="text-xs text-slate-500 mt-4px flex items-center gap-8px">
             <span>
               Real-time synchronization with MongoDB Atlas{" "}
               <strong className="text-orange-600 dark:text-orange-400 font-mono">
@@ -193,14 +193,14 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
         </div>
 
         {/* Action Buttons: Hiring Pipeline & Create Job (Modal) */}
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+        <div className="flex items-center gap-10px shrink-0 flex-wrap">
           {onNavigatePipeline && (
             <button
               type="button"
               onClick={onNavigatePipeline}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="px-14px py-10px rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-6px cursor-pointer shadow-2xs"
             >
-              <Users className="w-4 h-4 text-slate-500" />
+              <Users className="w-16px h-16px text-slate-500" />
               <span>Hiring Pipeline</span>
             </button>
           )}
@@ -208,65 +208,65 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer scale-100 hover:scale-[1.02] active:scale-[0.98]"
+            className="px-18px py-10px rounded-xl bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-8px cursor-pointer scale-100 hover:scale-102 active:scale-98"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-16px h-16px" />
             <span>Create Job</span>
           </button>
         </div>
       </div>
 
       {/* Metrics Banner */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600">
-            <Briefcase className="w-5 h-5" />
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-14px">
+        <div className="p-16px rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-12px">
+          <div className="p-10px rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600">
+            <Briefcase className="w-20px h-20px" />
           </div>
           <div>
             <div className="text-xl font-bold text-slate-900 dark:text-slate-100">
               {jobs.length}
             </div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-11px font-semibold text-slate-500 uppercase tracking-wider">
               Total Requisitions
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600">
-            <CheckCircle className="w-5 h-5" />
+        <div className="p-16px rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-12px">
+          <div className="p-10px rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600">
+            <CheckCircle className="w-20px h-20px" />
           </div>
           <div>
             <div className="text-xl font-bold text-slate-900 dark:text-slate-100">
               {activeCount}
             </div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-11px font-semibold text-slate-500 uppercase tracking-wider">
               Active Postings
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600">
-            <Clock className="w-5 h-5" />
+        <div className="p-16px rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-12px">
+          <div className="p-10px rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600">
+            <Clock className="w-20px h-20px" />
           </div>
           <div>
             <div className="text-xl font-bold text-slate-900 dark:text-slate-100">{draftCount}</div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-11px font-semibold text-slate-500 uppercase tracking-wider">
               Draft Positions
             </div>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
-            <Users className="w-5 h-5" />
+        <div className="p-16px rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-12px">
+          <div className="p-10px rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600">
+            <Users className="w-20px h-20px" />
           </div>
           <div>
             <div className="text-xl font-bold text-slate-900 dark:text-slate-100">
               {totalOpenings}
             </div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-11px font-semibold text-slate-500 uppercase tracking-wider">
               Target Headcounts
             </div>
           </div>
@@ -274,34 +274,34 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex flex-col md:flex-row gap-3 items-center justify-between">
+      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-16px shadow-xs flex flex-col md:flex-row gap-12px items-center justify-between">
         {/* Search */}
-        <div className="relative w-full md:w-80">
+        <div className="relative w-full md:w-320px">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title, code, skill..."
-            className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full h-36px pl-36px pr-12px text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           />
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+          <Search className="w-16px h-16px text-slate-400 absolute left-12px top-10px pointer-events-none" />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+              className="absolute right-10px top-10px text-slate-400 hover:text-slate-600"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-14px h-14px" />
             </button>
           )}
         </div>
 
         {/* Dropdown Filters */}
-        <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+        <div className="flex items-center gap-8px w-full md:w-auto overflow-x-auto pb-4px md:pb-0px">
           {/* Department Filter */}
           <select
             value={selectedDepartment}
             onChange={(e) => setSelectedDepartment(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
+            className="h-36px px-12px text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
           >
             <option value="all">All Departments</option>
             {departments.map((d) => (
@@ -315,7 +315,7 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
+            className="h-36px px-12px text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="Active">Active Only</option>
@@ -327,7 +327,7 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
           <select
             value={selectedWorkplace}
             onChange={(e) => setSelectedWorkplace(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
+            className="h-36px px-12px text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
           >
             <option value="all">All Workplaces</option>
             <option value="Remote">Remote</option>
@@ -339,16 +339,16 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
 
       {/* Jobs Grid / List */}
       {isLoading ? (
-        <div className="clip-path-card bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 p-12 text-center text-slate-400 text-xs">
-          <div className="animate-spin text-2xl mb-2">⏳</div>
+        <div className="clip-path-card bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 p-48px text-center text-slate-400 text-xs">
+          <div className="animate-spin text-2xl mb-8px">⏳</div>
           <span>Loading company job postings from MongoDB Atlas...</span>
         </div>
       ) : filteredJobs.length === 0 ? (
-        <div className="clip-path-card bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-12 text-center space-y-4 shadow-sm">
-          <div className="w-12 h-12 rounded-full bg-orange-50 dark:bg-orange-950 text-orange-500 flex items-center justify-center mx-auto">
-            <Search className="w-6 h-6" />
+        <div className="clip-path-card bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-48px text-center space-y-16px shadow-sm">
+          <div className="w-48px h-48px rounded-full bg-orange-50 dark:bg-orange-950 text-orange-500 flex items-center justify-center mx-auto">
+            <Search className="w-24px h-24px" />
           </div>
-          <div className="space-y-1">
+          <div className="space-y-4px">
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {searchQuery ||
               selectedDepartment !== "all" ||
@@ -369,27 +369,27 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
           <button
             type="button"
             onClick={onCreateNewJob}
-            className="clip-path-button-sm px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-2"
+            className="clip-path-button-sm px-20px py-10px bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-8px"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-16px h-16px" />
             <span>Create Job</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16px sm:gap-20px">
           {filteredJobs.map((job) => (
             <div
               key={job.id}
               onClick={() => setPreviewJob(job)}
-              className="clip-service bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs hover:shadow-md hover:border-orange-300 dark:hover:border-orange-500/50 transition-all cursor-pointer group flex flex-col justify-between space-y-4"
+              className="clip-service bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 p-20px sm:p-24px shadow-2xs hover:shadow-md hover:border-orange-300 dark:hover:border-orange-500/50 transition-all cursor-pointer group flex flex-col justify-between space-y-16px"
             >
-              <div className="space-y-3">
+              <div className="space-y-12px">
                 {/* Top metadata row */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                <div className="flex items-center justify-between gap-8px">
+                  <span className="px-10px py-2px rounded-full text-10.5px font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
                     {job.department || "Engineering"}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-medium">
+                  <span className="text-11px text-slate-400 font-medium">
                     {job.postedDate || "Recently posted"}
                   </span>
                 </div>
@@ -400,17 +400,17 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
                 </h3>
 
                 {/* Quick Meta Row */}
-                <div className="flex flex-wrap items-center gap-y-1.5 gap-x-3 text-xs text-slate-500 dark:text-slate-400">
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <div className="flex flex-wrap items-center gap-y-6px gap-x-12px text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-4px">
+                    <MapPin className="w-14px h-14px text-slate-400 shrink-0" />
                     <span>{job.location}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Briefcase className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <div className="flex items-center gap-4px">
+                    <Briefcase className="w-14px h-14px text-slate-400 shrink-0" />
                     <span>{job.workplaceType || job.employmentType || "Full-time"}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <DollarSign className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-4px">
+                    <DollarSign className="w-14px h-14px text-emerald-500 shrink-0" />
                     <span className="font-semibold text-slate-700 dark:text-slate-300">
                       {formatSalaryRangeDisplay(
                         job.salaryRange,
@@ -430,17 +430,17 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
 
                 {/* Skills tags */}
                 {job.skills && job.skills.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-6px pt-4px">
                     {job.skills.slice(0, 3).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10.5px] font-medium"
+                        className="px-8px py-2px bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-10.5px font-medium"
                       >
                         {skill}
                       </span>
                     ))}
                     {job.skills.length > 3 && (
-                      <span className="text-[10px] text-slate-400 font-semibold self-center">
+                      <span className="text-10px text-slate-400 font-semibold self-center">
                         +{job.skills.length - 3} more
                       </span>
                     )}
@@ -449,18 +449,18 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
               </div>
 
               {/* Card Action Footer */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-orange-500 group-hover:underline flex items-center gap-1">
+              <div className="pt-12px border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-8px">
+                <span className="text-xs font-semibold text-orange-500 group-hover:underline flex items-center gap-4px">
                   <span>Candidate View</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-12px h-12px group-hover:translate-x-2px transition-transform" />
                 </span>
 
-                <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center gap-6px" onClick={(e) => e.stopPropagation()}>
                   {/* Status Toggle / Badge */}
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(job)}
-                    className={`clip-path-button-sm px-2.5 py-1 text-xs font-bold transition-all cursor-pointer flex items-center gap-1 shadow-2xs ${
+                    className={`clip-path-button-sm px-10px py-4px text-xs font-bold transition-all cursor-pointer flex items-center gap-4px shadow-2xs ${
                       job.status === "Active"
                         ? "bg-emerald-500 text-white hover:bg-emerald-600"
                         : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600"
@@ -468,7 +468,7 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
                     title="Click to toggle Active / Draft status"
                   >
                     <span
-                      className={`w-1.5 h-1.5 rounded-full ${
+                      className={`w-6px h-6px rounded-full ${
                         job.status === "Active" ? "bg-white" : "bg-slate-400"
                       }`}
                     />
@@ -479,10 +479,10 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewingCtcJob(job)}
-                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50 border border-sky-200/80 dark:border-sky-800/60 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-10px py-4px text-xs font-semibold rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50 border border-sky-200/80 dark:border-sky-800/60 transition-colors flex items-center gap-4px cursor-pointer"
                     title="View internal CTC Compensation Breakdown"
                   >
-                    <Calculator className="w-3.5 h-3.5 text-sky-600" />
+                    <Calculator className="w-14px h-14px text-sky-600" />
                     <span>View CTC</span>
                   </button>
 
@@ -490,20 +490,20 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
                   <button
                     type="button"
                     onClick={() => copyShareLink(job)}
-                    className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-6px text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     title="Copy candidate share link"
                   >
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-14px h-14px" />
                   </button>
 
                   {/* Delete Job Button */}
                   <button
                     type="button"
                     onClick={() => handleDeleteJob(job)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                    className="p-6px text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                     title="Delete job requisition"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-14px h-14px" />
                   </button>
                 </div>
               </div>
@@ -514,19 +514,19 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
 
       {/* Candidate Portal View Details / Preview Modal */}
       {previewJob && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/70 backdrop-blur-xs animate-fadeIn overflow-y-auto">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden font-sans">
+        <div className="fixed inset-0px z-50 flex items-center justify-center p-16px sm:p-24px bg-slate-900/70 backdrop-blur-xs animate-fadeIn overflow-y-auto">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-5xl max-h-92vh flex flex-col shadow-2xl overflow-hidden font-sans">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-850 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="p-2 bg-orange-100 dark:bg-orange-950/70 text-orange-600 rounded-xl">
-                  <Eye className="w-4 h-4" />
+            <div className="px-24px py-16px border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-850 shrink-0">
+              <div className="flex items-center gap-10px">
+                <span className="p-8px bg-orange-100 dark:bg-orange-950/70 text-orange-600 rounded-xl">
+                  <Eye className="w-16px h-16px" />
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                     Candidate Portal View · {previewJob.title}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-11px text-slate-500">
                     Live candidate portal presentation for requisition{" "}
                     <code className="font-mono text-orange-600 dark:text-orange-400 font-bold">
                       {previewJob.jobCode}
@@ -537,14 +537,14 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewJob(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-6px rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-20px h-20px" />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-24px">
               <CandidateJobPreview
                 job={{
                   title: previewJob.title,
@@ -579,8 +579,8 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-850 shrink-0">
-              <div className="flex items-center gap-2">
+            <div className="px-24px py-14px border-t border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-850 shrink-0">
+              <div className="flex items-center gap-8px">
                 <span className="text-xs text-slate-500">Status:</span>
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   ● {previewJob.status}
@@ -589,7 +589,7 @@ export const CompanyJobsList: React.FC<CompanyJobsListProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewJob(null)}
-                className="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="px-20px py-8px bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
               >
                 Close Preview
               </button>

@@ -33,14 +33,14 @@ export default function ClientImpactSection() {
       id="client-impact"
       data-section="client-impact"
       data-label="Case Studies"
-      className="py-20 bg-background"
+      className="py-80px bg-background"
     >
-      <div className="max-w-[1600px] mx-auto px-6">
+      <div className="max-w-1600px mx-auto px-24px">
         {/* Top Label */}
-        <p className="text-md text-gray-500 mb-6">HR Transformation Case Studies</p>
+        <p className="text-md text-gray-500 mb-24px">HR Transformation Case Studies</p>
 
         {/* Header Row */}
-        <div className="grid md:grid-cols-2 gap-90 mb-8 items-start">
+        <div className="grid md:grid-cols-2 gap-360px mb-32px items-start">
           {/* Left Big Heading */}
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -58,23 +58,23 @@ export default function ClientImpactSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-md"
           >
-            <p className="text-gray-600 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-24px leading-relaxed">
               We partner with high-growth organizations to build intelligent HR CRM portals,
               streamline candidate application workflows, and elevate the employee experience.
             </p>
 
             <a
               href="/insights"
-              className="inline-flex items-center gap-2 text-black font-medium group"
+              className="inline-flex items-center gap-8px text-black font-medium group"
             >
               View all case studies
-              <ArrowRight className="w-4 h-4 text-orange-500 group-hover:translate-x-1 transition" />
+              <ArrowRight className="w-16px h-16px text-orange-500 group-hover:translate-x-4px transition" />
             </a>
           </motion.div>
         </div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-32px">
           {cases.map((c, i) => (
             <motion.div
               key={c.tag}
@@ -93,8 +93,8 @@ export default function ClientImpactSection() {
               </div>
 
               {/* Content */}
-              <div className="mt-4">
-                <p className="text-xs text-orange-500 font-semibold mb-2">{c.tag}</p>
+              <div className="mt-16px">
+                <p className="text-xs text-orange-500 font-semibold mb-8px">{c.tag}</p>
                 <p className="text-lg font-medium leading-snug">{c.title}</p>
               </div>
             </motion.div>

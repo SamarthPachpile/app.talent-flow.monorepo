@@ -50,24 +50,24 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+    <div className="space-y-32px font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-16px border-b border-border pb-24px">
         <div>
-          <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+          <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
             Candidate Connectors & Sourcing
           </p>
-          <h1 className="text-3xl font-display text-foreground mt-1">
+          <h1 className="text-3xl font-display text-foreground mt-4px">
             Multi-Channel Candidate Connectors
           </h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-xs text-muted-foreground mt-4px">
             Connect external sourcing channels to automatically pull candidate applications into
             your pipeline board.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs bg-surface border border-border px-3 py-1.5 rounded-lg font-medium text-foreground flex items-center gap-1.5">
-            <Zap className="size-3.5 text-ember" />
+        <div className="flex items-center gap-12px">
+          <span className="text-xs bg-surface border border-border px-12px py-6px rounded-lg font-medium text-foreground flex items-center gap-6px">
+            <Zap className="size-14px text-ember" />
             <span>
               Total Connector Imports: <strong>{interactionsCount}</strong>
             </span>
@@ -75,14 +75,14 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-24px">
         {/* LinkedIn Candidate Sourcing Connector */}
-        <div className="bg-card border border-border rounded-xl p-6 shadow-xs flex flex-col justify-between hover:border-ember/40 transition-colors">
+        <div className="bg-card border border-border rounded-xl p-24px shadow-xs flex flex-col justify-between hover:border-ember/40 transition-colors">
           <div>
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-xl bg-blue-600/10 text-blue-600 font-bold">
-                  <Linkedin className="size-6" />
+              <div className="flex items-center gap-12px">
+                <span className="grid size-48px place-items-center rounded-xl bg-blue-600/10 text-blue-600 font-bold">
+                  <Linkedin className="size-24px" />
                 </span>
                 <div>
                   <h3 className="font-display text-xl text-foreground">
@@ -96,7 +96,7 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
 
               <button
                 onClick={handleToggleLinkedIn}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-12px py-4px rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   linkedinConnected
                     ? "bg-success/15 text-success border border-success/30"
                     : "bg-muted text-muted-foreground"
@@ -106,20 +106,20 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
               </button>
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-16px text-xs text-muted-foreground leading-relaxed">
               Pulls candidate profiles, resume links, and application status directly from LinkedIn
               Recruiter into your intake micro-stages.
             </p>
 
-            <div className="mt-4 space-y-2 bg-surface p-3 rounded-lg border border-border text-xs">
+            <div className="mt-16px space-y-8px bg-surface p-12px rounded-lg border border-border text-xs">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Linked Account:</span>
                 <span className="font-medium text-foreground">acme-recruiter-pro@linkedin.com</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Sync Status:</span>
-                <span className="font-medium text-success flex items-center gap-1">
-                  <CheckCircle2 className="size-3" /> Active ({lastSyncLinkedIn})
+                <span className="font-medium text-success flex items-center gap-4px">
+                  <CheckCircle2 className="size-12px" /> Active ({lastSyncLinkedIn})
                 </span>
               </div>
               <div className="flex justify-between">
@@ -131,28 +131,28 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-border flex items-center justify-between gap-3">
+          <div className="mt-24px pt-16px border-t border-border flex items-center justify-between gap-12px">
             <span className="text-11px text-muted-foreground">
               Static Connector (Future API Integration Ready)
             </span>
             <button
               onClick={handleTriggerFetchLinkedIn}
               disabled={!linkedinConnected}
-              className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium text-xs shadow-xs hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-16px py-8px rounded-lg bg-blue-600 text-white font-medium text-xs shadow-xs hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center gap-6px cursor-pointer"
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw className="size-14px" />
               <span>Fetch Candidates from LinkedIn</span>
             </button>
           </div>
         </div>
 
         {/* Google Sheets Candidate Importer Connector */}
-        <div className="bg-card border border-border rounded-xl p-6 shadow-xs flex flex-col justify-between hover:border-ember/40 transition-colors">
+        <div className="bg-card border border-border rounded-xl p-24px shadow-xs flex flex-col justify-between hover:border-ember/40 transition-colors">
           <div>
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-xl bg-emerald-600/10 text-emerald-600 font-bold">
-                  <FileSpreadsheet className="size-6" />
+              <div className="flex items-center gap-12px">
+                <span className="grid size-48px place-items-center rounded-xl bg-emerald-600/10 text-emerald-600 font-bold">
+                  <FileSpreadsheet className="size-24px" />
                 </span>
                 <div>
                   <h3 className="font-display text-xl text-foreground">
@@ -166,7 +166,7 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
 
               <button
                 onClick={handleToggleSheets}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-12px py-4px rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   sheetsConnected
                     ? "bg-success/15 text-success border border-success/30"
                     : "bg-muted text-muted-foreground"
@@ -176,24 +176,24 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
               </button>
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-16px text-xs text-muted-foreground leading-relaxed">
               Sync candidates from shared Google Sheets. Automatically maps columns for Name, Email,
               Role, Location, and Recruiter.
             </p>
 
-            <div className="mt-4 space-y-2 bg-surface p-3 rounded-lg border border-border text-xs">
+            <div className="mt-16px space-y-8px bg-surface p-12px rounded-lg border border-border text-xs">
               <div>
-                <label className="block text-11px text-muted-foreground mb-1">
+                <label className="block text-11px text-muted-foreground mb-4px">
                   Target Google Sheet URL:
                 </label>
                 <input
                   type="text"
                   value={sheetUrl}
                   onChange={(e) => setSheetUrl(e.target.value)}
-                  className="w-full bg-card border border-input rounded px-2.5 py-1 text-11px font-mono text-foreground focus:outline-none"
+                  className="w-full bg-card border border-input rounded px-10px py-4px text-11px font-mono text-foreground focus:outline-none"
                 />
               </div>
-              <div className="flex justify-between pt-1">
+              <div className="flex justify-between pt-4px">
                 <span className="text-muted-foreground">Column Mapping:</span>
                 <span className="font-mono text-foreground text-11px">
                   Col A: Name | Col B: Email | Col C: Role
@@ -206,16 +206,16 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-border flex items-center justify-between gap-3">
+          <div className="mt-24px pt-16px border-t border-border flex items-center justify-between gap-12px">
             <span className="text-11px text-muted-foreground">
               Static Connector (Future API Integration Ready)
             </span>
             <button
               onClick={handleTriggerFetchSheets}
               disabled={!sheetsConnected}
-              className="px-4 py-2 rounded-lg bg-emerald-600 text-white font-medium text-xs shadow-xs hover:bg-emerald-700 disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-16px py-8px rounded-lg bg-emerald-600 text-white font-medium text-xs shadow-xs hover:bg-emerald-700 disabled:opacity-50 transition-colors flex items-center gap-6px cursor-pointer"
             >
-              <PlusCircle className="size-3.5" />
+              <PlusCircle className="size-14px" />
               <span>Import Candidates from Sheet</span>
             </button>
           </div>

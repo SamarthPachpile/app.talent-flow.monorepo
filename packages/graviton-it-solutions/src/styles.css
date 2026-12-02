@@ -243,7 +243,7 @@
 }
 
 .graviton-scope .form-input {
-  @apply w-full bg-[#e9ebef] rounded-md px-4 py-3 text-sm 
+  @apply w-full bg-cool-input rounded-md px-16px py-12px text-sm 
   placeholder:text-gray-500 outline-none border-none;
 }
 

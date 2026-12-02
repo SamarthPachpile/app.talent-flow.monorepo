@@ -29,39 +29,39 @@ export default function FiveReasons() {
       id="five-reasons"
       data-section="five-reasons"
       data-label="Why Graviton"
-      className="bg-background py-16 sm:py-24"
+      className="bg-background py-64px sm:py-96px"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
-        <p className="text-sm sm:text-base text-foreground/70 mb-8">Why join Graviton?</p>
+      <div className="max-w-1600px mx-auto px-16px sm:px-24px">
+        <p className="text-sm sm:text-base text-foreground/70 mb-32px">Why join Graviton?</p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-14">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium text-primary leading-[1.05] tracking-tight">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-40px mb-56px">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium text-primary leading-1.05 tracking-tight">
             5 reasons to build your career at Graviton
           </h2>
 
-          <div className="flex flex-col justify-center gap-6 lg:pt-6">
+          <div className="flex flex-col justify-center gap-24px lg:pt-24px">
             <p className="text-base sm:text-lg text-foreground/80 max-w-md">
               You have the talent. We have the opportunities for growth and development.
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-3 text-foreground hover:text-primary transition-colors group w-fit"
+              className="inline-flex items-center gap-12px text-foreground hover:text-primary transition-colors group w-fit"
             >
               <span className="text-lg font-medium">Join us!</span>
-              <span className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                <ArrowRight className="w-4 h-4" />
+              <span className="w-36px h-36px rounded-full bg-primary text-primary-foreground flex items-center justify-center group-hover:translate-x-4px transition-transform">
+                <ArrowRight className="w-16px h-16px" />
               </span>
             </a>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-16px sm:gap-20px">
           {REASONS.map((r) => (
             <div
               key={r.title}
-              className="bg-muted/60 rounded-2xl p-6 sm:p-7 min-h-340px flex flex-col"
+              className="bg-muted/60 rounded-2xl p-24px sm:p-28px min-h-340px flex flex-col"
             >
-              <h3 className="text-xl sm:text-2xl font-medium text-foreground mb-6 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-medium text-foreground mb-24px leading-snug">
                 {r.title}
               </h3>
               <p className="text-sm sm:text-15px text-foreground/70 leading-relaxed">{r.desc}</p>

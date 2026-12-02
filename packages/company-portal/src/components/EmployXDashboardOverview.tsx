@@ -50,17 +50,17 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
   const companyName = state?.profile?.name || "Company Workspace";
 
   return (
-    <div className="space-y-3.5 animate-fadeIn font-sans text-slate-800 dark:text-slate-100">
+    <div className="space-y-14px animate-fadeIn font-sans text-slate-800 dark:text-slate-100">
       {/* =========================================================================
           FEATURED CONTENT SECTION: TALENT ACQUISITION & JOB REQUISITION CREATION
          ========================================================================= */}
-      <div className="clip-service relative overflow-hidden bg-[#545C78] border border-white/10 p-4 sm:p-5 text-white shadow-md">
+      <div className="clip-service relative overflow-hidden bg-portal-slate border border-white/10 p-16px sm:p-20px text-white shadow-md">
         {/* Subtle decorative glow */}
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-16 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0px right-0px -mr-64px -mt-64px w-256px h-256px bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0px left-1/3 -mb-64px w-192px h-192px bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-16px">
+          <div className="space-y-6px max-w-2xl">
             <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
               Talent Acquisition & Job Openings Studio
             </h2>
@@ -72,12 +72,12 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           </div>
 
           {/* Action Button Group */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-10px shrink-0">
             <button
               onClick={() => setShowCreateJobModal(true)}
-              className="clip-path-button-sm px-4 py-2.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer group"
+              className="clip-path-button-sm px-16px py-10px bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-8px cursor-pointer group"
             >
-              <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform duration-200" />
+              <Plus className="w-16px h-16px group-hover:rotate-90 transition-transform duration-200" />
               <span>Create Job</span>
             </button>
 
@@ -85,9 +85,9 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               onClick={() => {
                 if (onNavigateTab) onNavigateTab("jobs-list");
               }}
-              className="clip-path-button-sm px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 backdrop-blur-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="clip-path-button-sm px-14px py-10px bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 backdrop-blur-md transition-all flex items-center gap-6px cursor-pointer"
             >
-              <Briefcase className="w-3.5 h-3.5 text-orange-300" />
+              <Briefcase className="w-14px h-14px text-orange-300" />
               <span>Manage Jobs</span>
             </button>
 
@@ -95,9 +95,9 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               onClick={() => {
                 if (onNavigateTab) onNavigateTab("pipeline");
               }}
-              className="clip-path-button-sm px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 backdrop-blur-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="clip-path-button-sm px-14px py-10px bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 backdrop-blur-md transition-all flex items-center gap-6px cursor-pointer"
             >
-              <Users className="w-3.5 h-3.5 text-white/80" />
+              <Users className="w-14px h-14px text-white/80" />
               <span>Hiring Pipeline</span>
             </button>
           </div>
@@ -107,19 +107,19 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
       {/* =========================================================================
           ROW 1: 4 TOP CARDS (Jobs for Me, My Learning, My Social Story, Profile)
          ========================================================================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14px">
         {/* CARD 1: Jobs for Me */}
-        <div className="clip-service bg-white dark:bg-slate-850 p-4 flex flex-col justify-between group shadow-2xs">
+        <div className="clip-service bg-white dark:bg-slate-850 p-16px flex flex-col justify-between group shadow-2xs">
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-8px">
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 tracking-tight">
                 Jobs for Me
               </h3>
-              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+              <span className="w-8px h-8px rounded-full bg-orange-500 animate-pulse" />
             </div>
 
             {/* Custom SVG Illustration: Professional at Computer Desk */}
-            <div className="h-28 w-full flex items-center justify-center my-1">
+            <div className="h-112px w-full flex items-center justify-center my-4px">
               <svg viewBox="0 0 160 110" className="h-full w-auto drop-shadow-xs" fill="none">
                 {/* Desk */}
                 <rect x="25" y="82" width="110" height="4" rx="2" fill="#cbd5e1" />
@@ -209,28 +209,28 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           {/* Action Link Pill Button */}
           <button
             onClick={() => setShowJobsDrawer(true)}
-            className="clip-path-button-sm mt-2 w-full py-1.5 px-3 bg-orange-50 dark:bg-orange-950/50 hover:bg-orange-100 dark:hover:bg-orange-900/50 text-orange-600 dark:text-orange-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+            className="clip-path-button-sm mt-8px w-full py-6px px-12px bg-orange-50 dark:bg-orange-950/50 hover:bg-orange-100 dark:hover:bg-orange-900/50 text-orange-600 dark:text-orange-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
           >
-            <span className="truncate flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5" />
+            <span className="truncate flex items-center gap-6px">
+              <Briefcase className="w-14px h-14px" />
               10 new jobs for you
             </span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-14px h-14px shrink-0 group-hover:translate-x-2px transition-transform" />
           </button>
         </div>
 
         {/* CARD 2: My Learning */}
-        <div className="clip-service bg-white dark:bg-slate-850 p-4 flex flex-col justify-between group shadow-2xs">
+        <div className="clip-service bg-white dark:bg-slate-850 p-16px flex flex-col justify-between group shadow-2xs">
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-8px">
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 tracking-tight">
                 My Learning
               </h3>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-8px h-8px rounded-full bg-emerald-500" />
             </div>
 
             {/* Custom SVG Illustration: Student with Headset & Laptop */}
-            <div className="h-28 w-full flex items-center justify-center my-1">
+            <div className="h-112px w-full flex items-center justify-center my-4px">
               <svg viewBox="0 0 160 110" className="h-full w-auto drop-shadow-xs" fill="none">
                 {/* Desk */}
                 <rect x="25" y="82" width="110" height="4" rx="2" fill="#cbd5e1" />
@@ -291,27 +291,27 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           {/* Action Link Pill Button */}
           <button
             onClick={() => setShowCoursesModal(true)}
-            className="clip-path-button-sm mt-2 w-full py-1.5 px-3 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+            className="clip-path-button-sm mt-8px w-full py-6px px-12px bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
           >
-            <span className="truncate flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" />3 essential courses
+            <span className="truncate flex items-center gap-6px">
+              <BookOpen className="w-14px h-14px" />3 essential courses
             </span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-14px h-14px shrink-0 group-hover:translate-x-2px transition-transform" />
           </button>
         </div>
 
         {/* CARD 3: My Social Story */}
-        <div className="clip-service bg-white dark:bg-slate-850 p-4 flex flex-col justify-between group shadow-2xs">
+        <div className="clip-service bg-white dark:bg-slate-850 p-16px flex flex-col justify-between group shadow-2xs">
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-8px">
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 tracking-tight">
                 My Social Story
               </h3>
-              <span className="w-2 h-2 rounded-full bg-purple-500" />
+              <span className="w-8px h-8px rounded-full bg-purple-500" />
             </div>
 
             {/* Custom SVG Illustration: Person with floating social chat bubbles */}
-            <div className="h-28 w-full flex items-center justify-center my-1">
+            <div className="h-112px w-full flex items-center justify-center my-4px">
               <svg viewBox="0 0 160 110" className="h-full w-auto drop-shadow-xs" fill="none">
                 {/* Central Character */}
                 <ellipse cx="80" cy="94" rx="28" ry="6" fill="#e2e8f0" />
@@ -393,22 +393,22 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           {/* Action Link Pill Button */}
           <button
             onClick={() => setShowMessagesDrawer(true)}
-            className="clip-path-button-sm mt-2 w-full py-1.5 px-3 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/50 text-purple-600 dark:text-purple-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+            className="clip-path-button-sm mt-8px w-full py-6px px-12px bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/50 text-purple-600 dark:text-purple-400 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
           >
-            <span className="truncate flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5" />4 New Messages
+            <span className="truncate flex items-center gap-6px">
+              <MessageSquare className="w-14px h-14px" />4 New Messages
             </span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-14px h-14px shrink-0 group-hover:translate-x-2px transition-transform" />
           </button>
         </div>
 
         {/* CARD 4: Nil Yeager User Profile Card */}
-        <div className="clip-service bg-white dark:bg-slate-850 p-4 flex flex-col justify-between shadow-2xs">
+        <div className="clip-service bg-white dark:bg-slate-850 p-16px flex flex-col justify-between shadow-2xs">
           <div>
             {/* Top User Header */}
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="relative w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden ring-2 ring-orange-400 shrink-0 flex items-center justify-center">
+            <div className="flex items-center justify-between mb-12px">
+              <div className="flex items-center gap-10px">
+                <div className="relative w-40px h-40px rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden ring-2 ring-orange-400 shrink-0 flex items-center justify-center">
                   <svg viewBox="0 0 40 40" className="w-full h-full" fill="none">
                     <circle cx="20" cy="16" r="8" fill="#fed7aa" />
                     <path d="M12 14C12 9 15 7 20 7C25 7 28 9 28 14" fill="#334155" />
@@ -439,24 +439,24 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                   </svg>
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900 dark:text-slate-100 flex items-center gap-1">
+                  <div className="font-bold text-xs text-slate-900 dark:text-slate-100 flex items-center gap-4px">
                     <span>Nil Yeager</span>
-                    <span className="text-[10px] text-amber-500">★</span>
+                    <span className="text-10px text-amber-500">★</span>
                   </div>
-                  <div className="text-[10.5px] text-slate-500 truncate">Lead Recruiter • Pro</div>
+                  <div className="text-10.5px text-slate-500 truncate">Lead Recruiter • Pro</div>
                 </div>
               </div>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-8px h-8px rounded-full bg-emerald-500" />
             </div>
 
             {/* Profile Completion Bar */}
-            <div className="space-y-1 my-2">
-              <div className="flex items-center justify-between text-[11px]">
+            <div className="space-y-4px my-8px">
+              <div className="flex items-center justify-between text-11px">
                 <span className="text-slate-500">Profile completion</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200">80%</span>
               </div>
-              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full w-[80%]" />
+              <div className="w-full h-6px bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-orange-500 to-amber-500 rounded-full w-4/5" />
               </div>
             </div>
           </div>
@@ -464,7 +464,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           {/* Primary Action Button */}
           <button
             onClick={() => setShowProfileModal(true)}
-            className="clip-path-button-sm mt-3 w-full py-2 px-3 bg-[#ff5f2e] hover:bg-[#e04e22] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer text-center"
+            className="clip-path-button-sm mt-12px w-full py-8px px-12px bg-vivid-orange hover:bg-ember-hover text-white text-xs font-bold shadow-xs transition-colors cursor-pointer text-center"
           >
             Finish Your Profile
           </button>
@@ -473,10 +473,10 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
       {/* =========================================================================
           ROW 2 & 3: MAIN ANALYTICS + TWO-ROW HIGH TOP ACTIVE JOBS (Dynamic Full Height & Width)
          ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-14px items-stretch">
         {/* CARD 1: Total Employees Donut Chart (Col Span 4) */}
-        <div className="lg:col-span-4 clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full shadow-2xs">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
+        <div className="lg:col-span-4 clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full shadow-2xs">
+          <div className="flex items-center justify-between pb-8px border-b border-slate-100 dark:border-slate-800 shrink-0">
             <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
               Total Employees
             </h3>
@@ -484,10 +484,10 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           </div>
 
           {/* Donut Chart with Dynamic Resizing Center Label */}
-          <div className="relative flex-1 w-full flex items-center justify-center py-3 min-h-[170px]">
+          <div className="relative flex-1 w-full flex items-center justify-center py-12px min-h-170px">
             <svg
               viewBox="0 0 160 160"
-              className="w-full h-full max-w-[190px] max-h-[190px] aspect-square drop-shadow-xs"
+              className="w-full h-full max-w-190px max-h-190px aspect-square drop-shadow-xs"
             >
               {/* Outer Glow / Background Ring */}
               <circle
@@ -538,66 +538,66 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </svg>
 
             {/* Centered Donut Text */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <div className="absolute inset-0px flex flex-col items-center justify-center pointer-events-none">
               <span className="text-xs text-slate-500 font-medium tracking-wide">
                 {hoveredGender || "Male"}
               </span>
               <span className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 {hoveredGender === "Female" ? "25%" : "75%"}
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-11px text-slate-400 font-medium">
                 {hoveredGender === "Female" ? "148 Staff" : "442 Staff"}
               </span>
             </div>
           </div>
 
           {/* Bottom Gender Legend */}
-          <div className="flex items-center justify-around w-full pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+          <div className="flex items-center justify-around w-full pt-12px border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">
             <div
-              className="flex items-center gap-2 cursor-pointer hover:text-blue-500 transition-colors"
+              className="flex items-center gap-8px cursor-pointer hover:text-blue-500 transition-colors"
               onClick={() => setHoveredGender("Male")}
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3b82f6]" />
+              <span className="w-10px h-10px rounded-full bg-blue-500" />
               <span>Male (75%)</span>
             </div>
             <div
-              className="flex items-center gap-2 cursor-pointer hover:text-emerald-500 transition-colors"
+              className="flex items-center gap-8px cursor-pointer hover:text-emerald-500 transition-colors"
               onClick={() => setHoveredGender("Female")}
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
+              <span className="w-10px h-10px rounded-full bg-emerald-500" />
               <span>Female (25%)</span>
             </div>
           </div>
         </div>
 
         {/* CARD 2: Total Projects Stacked Bar Chart (Col Span 4) */}
-        <div className="lg:col-span-4 clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full shadow-2xs">
+        <div className="lg:col-span-4 clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full shadow-2xs">
           <div className="shrink-0">
-            <div className="flex items-center justify-between pb-1">
+            <div className="flex items-center justify-between pb-4px">
               <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Total Projects
               </h3>
               <span className="font-bold text-base text-slate-900 dark:text-slate-100">87</span>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-500 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-[11px] text-blue-500 font-medium">Ongoing 24 Projects</span>
-              <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[10px] font-mono font-medium">
+            <div className="flex items-center justify-between text-xs text-slate-500 pb-8px border-b border-slate-100 dark:border-slate-800">
+              <span className="text-11px text-blue-500 font-medium">Ongoing 24 Projects</span>
+              <span className="px-8px py-2px rounded bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-10px font-mono font-medium">
                 30/11/2026
               </span>
             </div>
           </div>
 
           {/* 12-Month Stacked Bar Chart — Dynamically Fills Full Height & Width */}
-          <div className="relative flex-1 w-full my-2 flex items-end justify-between gap-1 sm:gap-1.5 pt-6 pb-1 min-h-[170px]">
+          <div className="relative flex-1 w-full my-8px flex items-end justify-between gap-4px sm:gap-6px pt-24px pb-4px min-h-170px">
             {/* Y-Axis scale lines */}
-            <div className="absolute inset-x-0 top-3 border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-[9px] text-slate-400 flex justify-start">
+            <div className="absolute inset-x-0px top-12px border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-9px text-slate-400 flex justify-start">
               100
             </div>
-            <div className="absolute inset-x-0 top-1/2 border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-[9px] text-slate-400 flex justify-start">
+            <div className="absolute inset-x-0px top-1/2 border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-9px text-slate-400 flex justify-start">
               50
             </div>
-            <div className="absolute inset-x-0 bottom-6 border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-[9px] text-slate-400 flex justify-start">
+            <div className="absolute inset-x-0px bottom-24px border-b border-slate-100 dark:border-slate-800/80 pointer-events-none text-9px text-slate-400 flex justify-start">
               10
             </div>
 
@@ -618,89 +618,89 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             ].map((b, idx) => (
               <div
                 key={idx}
-                className="flex-1 h-full flex flex-col items-center justify-end gap-1.5 z-10 group relative"
+                className="flex-1 h-full flex flex-col items-center justify-end gap-6px z-10 group relative"
               >
                 {/* Tooltip on hover */}
-                <div className="absolute -top-7 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[9px] py-0.5 px-1.5 rounded shadow pointer-events-none whitespace-nowrap z-20">
+                <div className="absolute -top-28px opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-9px py-2px px-6px rounded shadow pointer-events-none whitespace-nowrap z-20">
                   {b.month}: {b.upcoming + b.inProgress + b.complete} total
                 </div>
 
                 {/* Stacked Vertical Pill Bar taking full dynamic height */}
-                <div className="w-full max-w-[13px] flex-1 flex flex-col-reverse rounded-t overflow-hidden bg-slate-100 dark:bg-slate-800 min-h-[70px]">
+                <div className="w-full max-w-13px flex-1 flex flex-col-reverse rounded-t overflow-hidden bg-slate-100 dark:bg-slate-800 min-h-70px">
                   {/* Blue segment (Upcoming) */}
                   <div
                     style={{ height: `${b.upcoming}%` }}
-                    className="w-full bg-[#3b82f6] transition-all"
+                    className="w-full bg-blue-500 transition-all"
                   />
                   {/* Green segment (In Progress) */}
                   <div
                     style={{ height: `${b.inProgress}%` }}
-                    className="w-full bg-[#10b981] transition-all"
+                    className="w-full bg-emerald-500 transition-all"
                   />
                   {/* Gray segment (Complete) */}
                   <div
                     style={{ height: `${b.complete}%` }}
-                    className="w-full bg-[#cbd5e1] dark:bg-slate-600 transition-all"
+                    className="w-full bg-slate-300 dark:bg-slate-600 transition-all"
                   />
                 </div>
 
-                <span className="text-[9px] text-slate-400 font-medium shrink-0">{b.month}</span>
+                <span className="text-9px text-slate-400 font-medium shrink-0">{b.month}</span>
               </div>
             ))}
           </div>
 
           {/* Bottom Projects Legend */}
-          <div className="flex items-center justify-around w-full pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#3b82f6]" />
+          <div className="flex items-center justify-around w-full pt-12px border-t border-slate-100 dark:border-slate-800 text-11px font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+            <div className="flex items-center gap-6px">
+              <span className="w-8px h-8px rounded-full bg-blue-500" />
               <span>Upcoming</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+            <div className="flex items-center gap-6px">
+              <span className="w-8px h-8px rounded-full bg-emerald-500" />
               <span>In Progress</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#cbd5e1] dark:bg-slate-600" />
+            <div className="flex items-center gap-6px">
+              <span className="w-8px h-8px rounded-full bg-slate-300 dark:bg-slate-600" />
               <span>Complete</span>
             </div>
           </div>
         </div>
 
         {/* Right Column (4 cols, 2 rows high!): TOP ACTIVE JOBS CARD */}
-        <div className="lg:col-span-4 lg:row-span-2 clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full shadow-2xs space-y-3">
+        <div className="lg:col-span-4 lg:row-span-2 clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full shadow-2xs space-y-12px">
           <div>
             {/* Header & Timeframe Filter + Post Job Action */}
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 gap-2">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between pb-8px border-b border-slate-100 dark:border-slate-800 gap-8px">
+              <div className="flex items-center gap-8px">
                 <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 tracking-tight">
                   Top Active Jobs
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 text-[10px] font-bold">
+                <span className="px-8px py-2px rounded-full bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 text-10px font-bold">
                   Live
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-6px">
                 <button
                   onClick={() => setShowCreateJobModal(true)}
-                  className="px-2 py-1 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
+                  className="px-8px py-4px bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-11px font-bold transition-all flex items-center gap-4px cursor-pointer shadow-2xs"
                   title="Create New Job Posting"
                 >
-                  <Plus className="w-3 h-3" />
+                  <Plus className="w-12px h-12px" />
                   <span>Post Job</span>
                 </button>
 
                 <div className="relative">
                   <button
                     onClick={() => setShowTimeframeMenu(!showTimeframeMenu)}
-                    className="clip-path-button-sm px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-750 flex items-center gap-1 cursor-pointer"
+                    className="clip-path-button-sm px-10px py-4px text-xs font-semibold bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-750 flex items-center gap-4px cursor-pointer"
                   >
                     <span>{timeframe}</span>
-                    <ChevronRight className="w-3 h-3 rotate-90 text-orange-500" />
+                    <ChevronRight className="w-12px h-12px rotate-90 text-orange-500" />
                   </button>
 
                   {showTimeframeMenu && (
-                    <div className="absolute right-0 mt-1 w-28 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg py-1 z-30 text-xs">
+                    <div className="absolute right-0px mt-4px w-112px bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg py-4px z-30 text-xs">
                       {["This week", "Last month", "Last 3 months", "This year"].map((t) => (
                         <button
                           key={t}
@@ -709,7 +709,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                             setShowTimeframeMenu(false);
                             toast.info(`Filtered for: ${t}`);
                           }}
-                          className="w-full text-left px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700"
+                          className="w-full text-left px-12px py-6px hover:bg-slate-50 dark:hover:bg-slate-700"
                         >
                           {t}
                         </button>
@@ -721,16 +721,16 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Metric Toggle Badges */}
-            <div className="flex items-center gap-3 text-xs font-semibold py-2">
+            <div className="flex items-center gap-12px text-xs font-semibold py-8px">
               <button
                 onClick={() =>
                   setActiveJobFilter(activeJobFilter === "applications" ? "all" : "applications")
                 }
-                className={`flex items-center gap-1.5 transition-opacity cursor-pointer ${
+                className={`flex items-center gap-6px transition-opacity cursor-pointer ${
                   activeJobFilter === "shortlisted" ? "opacity-40" : "opacity-100"
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
+                <span className="w-10px h-10px rounded-full bg-emerald-500" />
                 <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                   Applications
                 </span>
@@ -740,11 +740,11 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                 onClick={() =>
                   setActiveJobFilter(activeJobFilter === "shortlisted" ? "all" : "shortlisted")
                 }
-                className={`flex items-center gap-1.5 transition-opacity cursor-pointer ${
+                className={`flex items-center gap-6px transition-opacity cursor-pointer ${
                   activeJobFilter === "applications" ? "opacity-40" : "opacity-100"
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]" />
+                <span className="w-10px h-10px rounded-full bg-violet-500" />
                 <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                   Shortlisted
                 </span>
@@ -752,7 +752,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Smooth SVG Spline Area Chart (Green + Purple Waves) */}
-            <div className="relative h-28 w-full my-2">
+            <div className="relative h-112px w-full my-8px">
               <svg viewBox="0 0 280 80" className="w-full h-full" preserveAspectRatio="none">
                 <defs>
                   {/* Purple Area Gradient */}
@@ -824,7 +824,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               </svg>
 
               {/* X-axis months */}
-              <div className="flex justify-between text-[9.5px] text-slate-400 font-medium pt-1">
+              <div className="flex justify-between text-9.5px text-slate-400 font-medium pt-4px">
                 <span>Jan</span>
                 <span>Feb</span>
                 <span>Mar</span>
@@ -835,7 +835,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Extended List of 6 Top Jobs (Fitting 2 rows height) */}
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+            <div className="pt-8px border-t border-slate-100 dark:border-slate-800 space-y-6px">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span>Job Position</span>
                 <span>Applications</span>
@@ -851,22 +851,22 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="clip-service p-2 bg-slate-50 dark:bg-slate-800/50 hover:bg-orange-50/60 dark:hover:bg-orange-950/30 transition-all cursor-pointer flex items-center justify-between gap-2"
+                  className="clip-service p-8px bg-slate-50 dark:bg-slate-800/50 hover:bg-orange-50/60 dark:hover:bg-orange-950/30 transition-all cursor-pointer flex items-center justify-between gap-8px"
                   onClick={() => {
                     if (onNavigateTab) onNavigateTab("pipeline");
                   }}
                 >
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0px flex-1">
                     <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
                       {item.title}
                     </div>
-                    <div className="text-[10px] text-slate-400">{item.dept}</div>
+                    <div className="text-10px text-slate-400">{item.dept}</div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-6px shrink-0">
                     <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
                       {item.count}
                     </span>
-                    <span className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-16px h-16px rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center text-10px font-bold">
                       ✓
                     </span>
                   </div>
@@ -878,44 +878,44 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           {/* Quick Action Footer */}
           <button
             onClick={() => onNavigateTab?.("pipeline")}
-            className="clip-path-button-sm w-full py-2 px-3 bg-[#ff5f2e] hover:bg-[#e04e22] text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+            className="clip-path-button-sm w-full py-8px px-12px bg-vivid-orange hover:bg-ember-hover text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-6px cursor-pointer shrink-0"
           >
             <span>View All Jobs in Pipeline</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-14px h-14px" />
           </button>
         </div>
 
         {/* Left Column Bottom (8 cols): 3 RADIAL CIRCULAR PROGRESS STATS CARDS (Dynamic Full Height & Width) */}
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5 h-full">
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-14px h-full">
           {/* Metric 1: Applications (60% Blue Ring) */}
           <div
             onClick={() => {
               if (onNavigateTab) onNavigateTab("pipeline");
               toast.info("Filtered pipeline for all submitted applications");
             }}
-            className="clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
+            className="clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
           >
             {/* Top Label */}
             <div className="flex items-center justify-between w-full">
               <span className="text-xs text-slate-400 font-bold group-hover:text-orange-500 transition-colors uppercase tracking-wider">
                 Applications ➔
               </span>
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
+              <span className="w-8px h-8px rounded-full bg-blue-500" />
             </div>
 
             {/* Middle Main Metric & Radial Ring taking full width */}
-            <div className="flex items-center justify-between gap-3 my-auto py-2 w-full">
+            <div className="flex items-center justify-between gap-12px my-auto py-8px w-full">
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   132.0K
                 </div>
-                <span className="text-[11px] text-emerald-500 font-semibold flex items-center gap-0.5 mt-1">
-                  <TrendingUp className="w-3.5 h-3.5" /> +14.8% this month
+                <span className="text-11px text-emerald-500 font-semibold flex items-center gap-2px mt-4px">
+                  <TrendingUp className="w-14px h-14px" /> +14.8% this month
                 </span>
               </div>
 
               {/* 60% Blue Circular Ring */}
-              <div className="relative w-16 h-16 sm:w-18 sm:h-18 shrink-0 flex items-center justify-center">
+              <div className="relative w-64px h-64px sm:w-72px sm:h-72px shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 44 44" className="w-full h-full -rotate-90">
                   <circle
                     cx="22"
@@ -944,8 +944,8 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Bottom Progress Bar filling full width */}
-            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div className="h-full bg-[#3b82f6] rounded-full w-[60%]" />
+            <div className="w-full h-6px bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4px">
+              <div className="h-full bg-blue-500 rounded-full w-3/5" />
             </div>
           </div>
 
@@ -955,29 +955,29 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               if (onNavigateTab) onNavigateTab("pipeline");
               toast.info("Filtered pipeline for shortlisted candidates");
             }}
-            className="clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
+            className="clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
           >
             {/* Top Label */}
             <div className="flex items-center justify-between w-full">
               <span className="text-xs text-slate-400 font-bold group-hover:text-emerald-500 transition-colors uppercase tracking-wider">
                 Shortlisted ➔
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-8px h-8px rounded-full bg-emerald-500" />
             </div>
 
             {/* Middle Main Metric & Radial Ring taking full width */}
-            <div className="flex items-center justify-between gap-3 my-auto py-2 w-full">
+            <div className="flex items-center justify-between gap-12px my-auto py-8px w-full">
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   10.9k
                 </div>
-                <span className="text-[11px] text-emerald-500 font-semibold flex items-center gap-0.5 mt-1">
-                  <TrendingUp className="w-3.5 h-3.5" /> +8.2% this month
+                <span className="text-11px text-emerald-500 font-semibold flex items-center gap-2px mt-4px">
+                  <TrendingUp className="w-14px h-14px" /> +8.2% this month
                 </span>
               </div>
 
               {/* 50% Green Circular Ring */}
-              <div className="relative w-16 h-16 sm:w-18 sm:h-18 shrink-0 flex items-center justify-center">
+              <div className="relative w-64px h-64px sm:w-72px sm:h-72px shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 44 44" className="w-full h-full -rotate-90">
                   <circle
                     cx="22"
@@ -1006,8 +1006,8 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Bottom Progress Bar filling full width */}
-            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div className="h-full bg-[#10b981] rounded-full w-[50%]" />
+            <div className="w-full h-6px bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4px">
+              <div className="h-full bg-emerald-500 rounded-full w-1/2" />
             </div>
           </div>
           {/* Metric 3: On Hold (34% Purple Ring) */}
@@ -1016,29 +1016,29 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               if (onNavigateTab) onNavigateTab("pipeline");
               toast.info("Filtered pipeline for candidates on hold / awaiting interview");
             }}
-            className="clip-service bg-white dark:bg-slate-850 p-4 sm:p-5 flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
+            className="clip-service bg-white dark:bg-slate-850 p-16px sm:p-20px flex flex-col justify-between h-full w-full cursor-pointer group shadow-2xs hover:shadow-md transition-all"
           >
             {/* Top Label */}
             <div className="flex items-center justify-between w-full">
               <span className="text-xs text-slate-400 font-bold group-hover:text-purple-500 transition-colors uppercase tracking-wider">
                 On Hold ➔
               </span>
-              <span className="w-2 h-2 rounded-full bg-purple-500" />
+              <span className="w-8px h-8px rounded-full bg-purple-500" />
             </div>
 
             {/* Middle Main Metric & Radial Ring taking full width */}
-            <div className="flex items-center justify-between gap-3 my-auto py-2 w-full">
+            <div className="flex items-center justify-between gap-12px my-auto py-8px w-full">
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   03.1k
                 </div>
-                <span className="text-[11px] text-purple-500 font-semibold flex items-center gap-0.5 mt-1">
-                  <Clock className="w-3.5 h-3.5" /> 24 in interview
+                <span className="text-11px text-purple-500 font-semibold flex items-center gap-2px mt-4px">
+                  <Clock className="w-14px h-14px" /> 24 in interview
                 </span>
               </div>
 
               {/* 34% Purple Circular Ring */}
-              <div className="relative w-16 h-16 sm:w-18 sm:h-18 shrink-0 flex items-center justify-center">
+              <div className="relative w-64px h-64px sm:w-72px sm:h-72px shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 44 44" className="w-full h-full -rotate-90">
                   <circle
                     cx="22"
@@ -1067,8 +1067,8 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
             </div>
 
             {/* Bottom Progress Bar filling full width */}
-            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div className="h-full bg-[#8b5cf6] rounded-full w-[34%]" />
+            <div className="w-full h-6px bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4px">
+              <div className="h-full bg-violet-500 rounded-full w-34pct" />
             </div>
           </div>
         </div>
@@ -1077,37 +1077,37 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
       {/* =========================================================================
           ROW 4: ACTIVITY & PIPELINE QUICK ACTIONS BAR
          ========================================================================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-4 shadow-xs flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-14px">
+        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-16px shadow-xs flex items-center justify-between">
           <div>
             <span className="text-xs text-slate-400 font-medium">Total Followers</span>
             <div className="text-lg font-bold text-slate-900 dark:text-slate-100">48.5K</div>
-            <span className="text-[10px] text-slate-500">Across LinkedIn & TalentFlow</span>
+            <span className="text-10px text-slate-500">Across LinkedIn & TalentFlow</span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-            <Users className="w-4 h-4" />
+          <div className="w-36px h-36px rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <Users className="w-16px h-16px" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-4 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-16px shadow-xs flex items-center justify-between">
           <div>
             <span className="text-xs text-slate-400 font-medium">Growth Rate</span>
             <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">+28.4%</div>
-            <span className="text-[10px] text-slate-500">Quarter-over-Quarter</span>
+            <span className="text-10px text-slate-500">Quarter-over-Quarter</span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <TrendingUp className="w-4 h-4" />
+          <div className="w-36px h-36px rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <TrendingUp className="w-16px h-16px" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-4 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800 p-16px shadow-xs flex items-center justify-between">
           <div>
             <span className="text-xs text-slate-400 font-medium">Active Pipeline Stages</span>
             <div className="text-lg font-bold text-purple-600 dark:text-purple-400">28 Stages</div>
-            <span className="text-[10px] text-slate-500">Autonomous Screening Active</span>
+            <span className="text-10px text-slate-500">Autonomous Screening Active</span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-            <Layers className="w-4 h-4" />
+          <div className="w-36px h-36px rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <Layers className="w-16px h-16px" />
           </div>
         </div>
       </div>
@@ -1115,22 +1115,22 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
       {/* =========================================================================
           FLOATING YELLOW ACTION / CHAT BOT BUTTON
          ========================================================================= */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-24px right-24px z-40">
         <button
           onClick={() => setShowChatBot(!showChatBot)}
-          className="w-12 h-12 rounded-2xl bg-[#f59e0b] hover:bg-[#d97706] text-white shadow-xl flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95"
+          className="w-48px h-48px rounded-2xl bg-amber-500 hover:bg-amber-600 text-white shadow-xl flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95"
           title="EmployX AI Recruiter Assistant"
         >
-          <Sparkles className="w-5 h-5 fill-white" />
+          <Sparkles className="w-20px h-20px fill-white" />
         </button>
 
         {/* AI Assistant Flyout */}
         {showChatBot && (
-          <div className="absolute bottom-16 right-0 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 animate-fadeIn z-50">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-amber-500 text-white flex items-center justify-center">
-                  <Sparkles className="w-3.5 h-3.5 fill-white" />
+          <div className="absolute bottom-64px right-0px w-320px bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-16px space-y-12px animate-fadeIn z-50">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-8px">
+              <div className="flex items-center gap-8px">
+                <div className="w-24px h-24px rounded-md bg-amber-500 text-white flex items-center justify-center">
+                  <Sparkles className="w-14px h-14px fill-white" />
                 </div>
                 <h4 className="font-bold text-xs text-slate-900 dark:text-slate-100">
                   EmployX AI Copilot
@@ -1138,9 +1138,9 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               </div>
               <button
                 onClick={() => setShowChatBot(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-4px"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-14px h-14px" />
               </button>
             </div>
 
@@ -1149,16 +1149,16 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               the <em>Project Manager</em> opening.
             </p>
 
-            <div className="space-y-1.5 pt-1">
+            <div className="space-y-6px pt-4px">
               <button
                 onClick={() => {
                   setShowChatBot(false);
                   if (onNavigateTab) onNavigateTab("pipeline");
                 }}
-                className="w-full py-1.5 px-3 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-xs font-semibold text-left hover:bg-blue-100 transition-colors flex items-center justify-between"
+                className="w-full py-6px px-12px rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-xs font-semibold text-left hover:bg-blue-100 transition-colors flex items-center justify-between"
               >
                 <span>Open Pipeline Board</span>
-                <ChevronRight className="w-3 h-3" />
+                <ChevronRight className="w-12px h-12px" />
               </button>
 
               <button
@@ -1166,10 +1166,10 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                   setShowChatBot(false);
                   if (onNavigateTab) onNavigateTab("connectors");
                 }}
-                className="w-full py-1.5 px-3 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-xs font-semibold text-left hover:bg-emerald-100 transition-colors flex items-center justify-between"
+                className="w-full py-6px px-12px rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-xs font-semibold text-left hover:bg-emerald-100 transition-colors flex items-center justify-between"
               >
                 <span>Sync LinkedIn Connector</span>
-                <ChevronRight className="w-3 h-3" />
+                <ChevronRight className="w-12px h-12px" />
               </button>
             </div>
           </div>
@@ -1180,12 +1180,12 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           INTERACTIVE MODAL: Finish Your Profile (Nil Yeager)
          ========================================================================= */}
       {showProfileModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white dark:bg-slate-900 max-w-lg w-full rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <UserCheck className="w-5 h-5" />
+        <div className="fixed inset-0px z-50 flex items-center justify-center p-16px bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 max-w-lg w-full rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-85vh">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-20px flex items-center justify-between">
+              <div className="flex items-center gap-12px">
+                <div className="w-40px h-40px rounded-full bg-white/20 flex items-center justify-center">
+                  <UserCheck className="w-20px h-20px" />
                 </div>
                 <div>
                   <h3 className="font-bold text-base">Complete Recruiter Profile</h3>
@@ -1194,57 +1194,57 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               </div>
               <button
                 onClick={() => setShowProfileModal(false)}
-                className="text-white/80 hover:text-white p-1"
+                className="text-white/80 hover:text-white p-4px"
               >
-                <X className="w-5 h-5" />
+                <X className="w-20px h-20px" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-200">
+            <div className="p-20px overflow-y-auto space-y-16px text-xs text-slate-700 dark:text-slate-200">
               <div>
-                <label className="block font-semibold mb-1">Company / Workspace Role</label>
+                <label className="block font-semibold mb-4px">Company / Workspace Role</label>
                 <input
                   type="text"
                   defaultValue="Senior Technical Recruiter & Hiring Lead"
-                  className="w-full h-8 px-2.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
+                  className="w-full h-32px px-10px text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">Recruitment Focus Areas</label>
+                <label className="block font-semibold mb-4px">Recruitment Focus Areas</label>
                 <input
                   type="text"
                   defaultValue="Fullstack Engineering, Product Management, AI/ML"
-                  className="w-full h-8 px-2.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
+                  className="w-full h-32px px-10px text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold mb-1">Recruiter Bio & Values</label>
+                <label className="block font-semibold mb-4px">Recruiter Bio & Values</label>
                 <textarea
                   rows={3}
                   defaultValue="Building high-impact engineering teams with automated screening, equitable evaluations, and delightful candidate journeys."
-                  className="w-full p-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
+                  className="w-full p-8px text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100"
                 />
               </div>
 
-              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center justify-between">
+              <div className="p-12px bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center justify-between">
                 <div>
                   <div className="font-bold text-emerald-800 dark:text-emerald-300">
                     LinkedIn Connector Synced
                   </div>
-                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400">
+                  <div className="text-10px text-emerald-600 dark:text-emerald-400">
                     Auto-sourcing enabled for open jobs
                   </div>
                 </div>
-                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                <CheckCircle2 className="w-20px h-20px text-emerald-500" />
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+            <div className="p-12px bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-8px">
               <button
                 onClick={() => setShowProfileModal(false)}
-                className="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100"
+                className="px-12px py-6px rounded border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100"
               >
                 Cancel
               </button>
@@ -1253,7 +1253,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                   setShowProfileModal(false);
                   toast.success("Profile 100% completed! Recruiter badge updated.");
                 }}
-                className="px-4 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
+                className="px-16px py-6px rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
               >
                 Save & Update (100%)
               </button>
@@ -1266,24 +1266,24 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           INTERACTIVE DRAWER: 10 New Jobs For You
          ========================================================================= */}
       {showJobsDrawer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0px z-50 flex items-center justify-end bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white dark:bg-slate-900 w-full max-w-md h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
-            <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-blue-500" />
+            <div className="p-16px border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-8px">
+                <Briefcase className="w-16px h-16px text-blue-500" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                   Recommended Open Roles (10)
                 </h3>
               </div>
               <button
                 onClick={() => setShowJobsDrawer(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-4px"
               >
-                <X className="w-4 h-4" />
+                <X className="w-16px h-16px" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+            <div className="flex-1 overflow-y-auto p-16px space-y-10px">
               {[
                 { title: "Senior React Architect", dept: "Engineering", count: 48, match: "98%" },
                 { title: "Lead Product Designer", dept: "UX & Product", count: 32, match: "94%" },
@@ -1308,30 +1308,30 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               ].map((j, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all flex items-center justify-between"
+                  className="p-12px rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all flex items-center justify-between"
                 >
                   <div>
                     <h4 className="font-bold text-xs text-slate-900 dark:text-slate-100">
                       {j.title}
                     </h4>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-10px text-slate-500">
                       {j.dept} • {j.count} Candidates
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                  <span className="px-8px py-2px rounded text-10px font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                     {j.match} Match
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850">
+            <div className="p-12px border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850">
               <button
                 onClick={() => {
                   setShowJobsDrawer(false);
                   if (onNavigateTab) onNavigateTab("pipeline");
                 }}
-                className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold"
+                className="w-full py-8px bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold"
               >
                 Open Full Pipeline
               </button>
@@ -1344,24 +1344,24 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           INTERACTIVE MODAL: My Learning Courses
          ========================================================================= */}
       {showCoursesModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-500" />
+        <div className="fixed inset-0px z-50 flex items-center justify-center p-16px bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-20px space-y-16px">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-8px">
+              <div className="flex items-center gap-8px">
+                <BookOpen className="w-16px h-16px text-emerald-500" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                   Essential Recruitment Modules
                 </h3>
               </div>
               <button
                 onClick={() => setShowCoursesModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-4px"
               >
-                <X className="w-4 h-4" />
+                <X className="w-16px h-16px" />
               </button>
             </div>
 
-            <div className="space-y-2.5 text-xs">
+            <div className="space-y-10px text-xs">
               {[
                 {
                   title: "Structured Behavioral Interviewing",
@@ -1381,15 +1381,15 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               ].map((c, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-100 dark:border-slate-700 flex items-center justify-between"
+                  className="p-12px bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-100 dark:border-slate-700 flex items-center justify-between"
                 >
                   <div>
                     <div className="font-semibold text-slate-900 dark:text-slate-100">
                       {c.title}
                     </div>
-                    <div className="text-[10px] text-slate-400">{c.duration}</div>
+                    <div className="text-10px text-slate-400">{c.duration}</div>
                   </div>
-                  <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded">
+                  <span className="text-10px font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-8px py-2px rounded">
                     {c.status}
                   </span>
                 </div>
@@ -1401,7 +1401,7 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
                 setShowCoursesModal(false);
                 toast.success("Course progress synced to HR dashboard!");
               }}
-              className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold"
+              className="w-full py-8px bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold"
             >
               Continue Learning
             </button>
@@ -1413,24 +1413,24 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
           INTERACTIVE DRAWER: 4 New Messages
          ========================================================================= */}
       {showMessagesDrawer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0px z-50 flex items-center justify-end bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white dark:bg-slate-900 w-full max-w-md h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
-            <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-purple-500" />
+            <div className="p-16px border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-8px">
+                <MessageSquare className="w-16px h-16px text-purple-500" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                   Recruiter Inbox (4 Unread)
                 </h3>
               </div>
               <button
                 onClick={() => setShowMessagesDrawer(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 p-4px"
               >
-                <X className="w-4 h-4" />
+                <X className="w-16px h-16px" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            <div className="flex-1 overflow-y-auto p-16px space-y-12px">
               {[
                 {
                   name: "Alex Rivera",
@@ -1459,16 +1459,16 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               ].map((m, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="p-12px rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   onClick={() => toast.info(`Replying to ${m.name}`)}
                 >
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between mb-4px">
                     <span className="font-bold text-xs text-slate-900 dark:text-slate-100">
                       {m.name}
                     </span>
-                    <span className="text-[10px] text-slate-400">{m.time}</span>
+                    <span className="text-10px text-slate-400">{m.time}</span>
                   </div>
-                  <div className="text-[10px] text-blue-500 font-medium mb-1">{m.role}</div>
+                  <div className="text-10px text-blue-500 font-medium mb-4px">{m.role}</div>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
                     {m.msg}
                   </p>
@@ -1476,13 +1476,13 @@ export const EmployXDashboardOverview: React.FC<EmployXDashboardOverviewProps> =
               ))}
             </div>
 
-            <div className="p-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="p-12px border-t border-slate-100 dark:border-slate-800">
               <button
                 onClick={() => {
                   setShowMessagesDrawer(false);
                   toast.success("All messages marked as read.");
                 }}
-                className="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-semibold"
+                className="w-full py-8px bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-semibold"
               >
                 Mark All as Read
               </button>

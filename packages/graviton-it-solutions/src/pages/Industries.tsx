@@ -90,11 +90,11 @@ export default function Industries() {
         id="industries-hero"
         data-section="industries-hero"
         data-label="Overview"
-        className="pt-32 sm:pt-50 pb-16 sm:pb-40 bg-background"
+        className="pt-128px sm:pt-200px pb-64px sm:pb-160px bg-background"
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-20">
-          <p className="text-sm text-foreground/60 mb-6">Industries</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight max-w-6xl text-foreground">
+        <div className="max-w-1600px mx-auto px-16px sm:px-80px">
+          <p className="text-sm text-foreground/60 mb-24px">Industries</p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium leading-1.05 tracking-tight max-w-6xl text-foreground">
             Redefining industries by solving their unique challenges
           </h1>
         </div>
@@ -105,11 +105,11 @@ export default function Industries() {
         id="industries-grid"
         data-section="industries-grid"
         data-label="Industries"
-        className="bg-[#3f4b6b] py-16 sm:py-24"
+        className="bg-midnight-slate py-64px sm:py-96px"
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-2 grid grid-cols-1 lg:grid-cols-3 gap-30">
+        <div className="max-w-1600px mx-auto px-16px sm:px-8px grid grid-cols-1 lg:grid-cols-3 gap-120px">
           <div className="lg:col-span-1">
-            <h2 className="text-3xl sm:text-5xl font-medium text-white mb-6 leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-medium text-white mb-24px leading-tight">
               What industries do we help?
             </h2>
             <p className="text-white/70 leading-relaxed text-sm sm:text-base">
@@ -119,7 +119,7 @@ export default function Industries() {
             </p>
           </div>
 
-          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-24px gap-y-16px">
             {INDUSTRIES.map((ind) => (
               <Link
                 key={ind.title}
@@ -128,16 +128,16 @@ export default function Industries() {
                     ? `/industries/${INDUSTRY_DATA.find((d) => d.name === ind.title)!.slug}`
                     : "/industries"
                 }
-                className="flex gap-4 p-3 bg-white/5 hover:bg-primary transition-colors group"
+                className="flex gap-16px p-12px bg-white/5 hover:bg-primary transition-colors group"
               >
                 <img
                   src={ind.img}
                   alt={ind.title}
                   loading="lazy"
-                  className="w-30 h-30 object-cover flex-shrink-0"
+                  className="w-120px h-120px object-cover flex-shrink-0"
                 />
                 <div>
-                  <h3 className="text-white font-medium text-xl mb-1 transition-colors">
+                  <h3 className="text-white font-medium text-xl mb-4px transition-colors">
                     {ind.title}
                   </h3>
                   <p className="text-white/60 text-sm leading-relaxed">{ind.desc}</p>
@@ -153,12 +153,12 @@ export default function Industries() {
         id="tailored-solutions"
         data-section="tailored-solutions"
         data-label="Solutions"
-        className="py-20 sm:py-28 bg-background"
+        className="py-80px sm:py-112px bg-background"
       >
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-40 items-center">
+        <div className="max-w-1500px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-2 gap-160px items-center">
           <div>
-            <p className="text-md text-foreground/60 mb-6">Industry Smart</p>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-medium leading-[1.05] tracking-tight mb-8 text-foreground">
+            <p className="text-md text-foreground/60 mb-24px">Industry Smart</p>
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-medium leading-1.05 tracking-tight mb-32px text-foreground">
               Tailored solutions to deliver impact
             </h2>
             <p className="text-foreground/70 max-w-md text-base sm:text-lg leading-relaxed">
@@ -166,7 +166,7 @@ export default function Industries() {
               opportunities within a particular industry to accelerate transformation.
             </p>
           </div>
-          <div className="aspect-[4/5] clip-path-card overflow-hidden">
+          <div className="aspect-4/5 clip-path-card overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop"
               alt="Tailored industry solutions"
@@ -181,39 +181,39 @@ export default function Industries() {
         id="featured-insights"
         data-section="featured-insights"
         data-label="Insights"
-        className="py-16 sm:py-20 bg-background"
+        className="py-64px sm:py-80px bg-background"
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-40 mb-12">
+        <div className="max-w-1600px mx-auto px-16px sm:px-24px">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-160px mb-48px">
             <h2 className="text-3xl sm:text-6xl font-medium text-foreground">Featured Insights</h2>
             <div>
-              <p className="text-foreground/70 mb-3">
+              <p className="text-foreground/70 mb-12px">
                 Explore fresh thinking from some of Graviton's strategists and engineers on how
                 technology is reshaping industries and what it means for business leaders.
               </p>
               <a
                 href="/insights"
-                className="inline-flex items-center gap-2 text-primary font-medium"
+                className="inline-flex items-center gap-8px text-primary font-medium"
               >
-                See all <ArrowRight className="w-4 h-4" />
+                See all <ArrowRight className="w-16px h-16px" />
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-24px">
             {FEATURED.map((f) => (
               <article key={f.title} className="group cursor-pointer">
-                <div className="relative aspect-[4/3] clip-path-nav-sm overflow-hidden mb-4">
+                <div className="relative aspect-4/3 clip-path-nav-sm overflow-hidden mb-16px">
                   <img
                     src={f.img}
                     alt={f.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-3 left-7 bg-background/95 text-foreground text-sm px-3 py-2 clip-path-button-sm">
+                  <span className="absolute top-12px left-28px bg-background/95 text-foreground text-sm px-12px py-8px clip-path-button-sm">
                     {f.tag}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 mb-2">{f.category}</p>
+                <p className="text-xs text-foreground/60 mb-8px">{f.category}</p>
                 <h3 className="text-lg font-medium text-foreground group-hover:text-primary transition-colors">
                   {f.title}
                 </h3>

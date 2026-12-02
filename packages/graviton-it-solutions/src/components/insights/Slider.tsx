@@ -36,11 +36,11 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
   };
 
   return (
-    <section className="w-full py-12 overflow-hidden">
+    <section className="w-full py-48px overflow-hidden">
       <div className="overflow-hidden relative">
         {/* SLIDER TRACK */}
         <motion.div
-          className="flex gap-4px px-[15vw]"
+          className="flex gap-4px px-15vw"
           style={{ willChange: "transform" }}
           animate={{
             x: `calc(-${index} * (70vw + 4px))`,
@@ -69,7 +69,7 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
             return (
               <motion.div
                 key={i}
-                className="flex-shrink-0 w-[70vw]"
+                className="flex-shrink-0 w-70vw"
                 animate={{
                   scale: isActive ? 1 : 0.85,
                   opacity: isActive ? 1 : 0.5,
@@ -80,16 +80,16 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
                   <img src={item.img} alt={item.title} className="w-full h-600px object-cover" />
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                  <div className="absolute inset-0px bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
                   {/* Content */}
                   {isActive && (
-                    <div className="absolute bottom-8 left-8 right-8 text-white max-w-2xl">
-                      <div className="flex gap-2 flex-wrap mb-3">
+                    <div className="absolute bottom-32px left-32px right-32px text-white max-w-2xl">
+                      <div className="flex gap-8px flex-wrap mb-12px">
                         {item.tags.map((tag: string) => (
                           <span
                             key={tag}
-                            className="text-xs bg-white/20 backdrop-blur-md px-3 py-1 rounded-full font-medium"
+                            className="text-xs bg-white/20 backdrop-blur-md px-12px py-4px rounded-full font-medium"
                           >
                             {tag}
                           </span>
@@ -100,7 +100,7 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
                         {item.title}
                       </h2>
 
-                      <p className="text-sm text-white/80 mt-2 font-medium">{item.date}</p>
+                      <p className="text-sm text-white/80 mt-8px font-medium">{item.date}</p>
                     </div>
                   )}
                 </div>
@@ -113,7 +113,7 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
         <button
           onClick={handlePrev}
           aria-label="Previous Slide"
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 bg-black/50 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-black/80 transition-colors text-2xl"
+          className="absolute left-24px top-1/2 -translate-y-1/2 z-20 bg-black/50 text-white w-48px h-48px rounded-full flex items-center justify-center hover:bg-black/80 transition-colors text-2xl"
         >
           ‹
         </button>
@@ -121,15 +121,15 @@ export default function InfiniteSlider({ items }: { items: SliderItem[] }) {
         <button
           onClick={handleNext}
           aria-label="Next Slide"
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 bg-black/50 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-black/80 transition-colors text-2xl"
+          className="absolute right-24px top-1/2 -translate-y-1/2 z-20 bg-black/50 text-white w-48px h-48px rounded-full flex items-center justify-center hover:bg-black/80 transition-colors text-2xl"
         >
           ›
         </button>
       </div>
 
       {/* PROGRESS BAR */}
-      <div className="mt-8 flex justify-center px-4">
-        <div className="w-full max-w-md h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+      <div className="mt-32px flex justify-center px-16px">
+        <div className="w-full max-w-md h-6px bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
           <motion.div
             key={index}
             initial={{ width: "0%" }}

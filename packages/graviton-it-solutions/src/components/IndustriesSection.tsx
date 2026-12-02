@@ -22,16 +22,16 @@ export default function IndustriesSection() {
       id="industries"
       data-section="industries"
       data-label="Industries"
-      className="w-screen min-h-screen bg-[#f3f3f3] flex items-start py-14 sm:py-20 overflow-hidden"
+      className="w-screen min-h-screen bg-anti-flash-white flex items-start py-56px sm:py-80px overflow-hidden"
     >
-      <div className="w-full mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="w-full mx-auto px-24px sm:px-40px lg:px-64px">
         {/* Label */}
-        <p className="text-[#33456b] text-lg sm:text-2xl mb-10 tracking-[-0.02em]">
+        <p className="text-deep-slate-blue text-lg sm:text-2xl mb-40px tracking-neg-0.02em">
           Workforce & HR CRM Solutions by Industry
         </p>
 
         {/* Industry List */}
-        <div className="leading-[0.95] tracking-[-0.055em] flex flex-wrap items-center">
+        <div className="leading-0.95 tracking-neg-0.055em flex flex-wrap items-center">
           {industries.map((industry, i) => {
             const isActive = active === i;
             const isLast = i === industries.length - 1;
@@ -39,21 +39,23 @@ export default function IndustriesSection() {
             return (
               <span
                 key={i}
-                className="inline-flex items-center my-2"
+                className="inline-flex items-center my-8px"
                 onMouseEnter={() => setActive(i)}
               >
                 {/* Text */}
                 <button
                   className={`inline-flex items-center text-left transition-colors duration-300 ${
-                    isActive ? "text-[#111625]" : "text-[#8b90a5] hover:text-[#6d7388]"
-                  } text-[2.5rem] sm:text-[2.2rem] md:text-[3.2rem] lg:text-[4.2rem] xl:text-[4.8rem] font-light cursor-pointer`}
+                    isActive
+                      ? "text-graviton-dark"
+                      : "text-periwinkle-grey hover:text-cool-slate-hover"
+                  } text-2.5rem sm:text-2.2rem md:text-3.2rem lg:text-4.2rem xl:text-4.8rem font-light cursor-pointer`}
                 >
                   {industry}
                 </button>
 
                 {/* Arrow / Dot Slot */}
                 {(isActive || !isLast) && (
-                  <span className="relative mx-3 sm:mx-4 lg:mx-6 w-8 sm:w-12 lg:w-16 h-8 sm:h-12 lg:h-16 flex items-center justify-center overflow-hidden">
+                  <span className="relative mx-12px sm:mx-16px lg:mx-24px w-32px sm:w-48px lg:w-64px h-32px sm:h-48px lg:h-64px flex items-center justify-center overflow-hidden">
                     <AnimatePresence mode="wait">
                       {isActive ? (
                         <motion.span
@@ -65,9 +67,9 @@ export default function IndustriesSection() {
                             duration: 0.25,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="absolute flex items-center justify-center text-[#ff5a1f]"
+                          className="absolute flex items-center justify-center text-graviton-orange"
                         >
-                          <ArrowRight className="w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14 stroke-[2.5]" />
+                          <ArrowRight className="w-32px h-32px sm:w-40px sm:h-40px lg:w-56px lg:h-56px stroke-2.5" />
                         </motion.span>
                       ) : (
                         <motion.span
@@ -76,7 +78,7 @@ export default function IndustriesSection() {
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0.5, opacity: 0 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute text-[#8b90a5]/60 text-[2.5rem] sm:text-[3.5rem] lg:text-[5rem] leading-none select-none"
+                          className="absolute text-periwinkle-grey/60 text-2.5rem sm:text-3.5rem lg:text-5rem leading-none select-none"
                         >
                           ·
                         </motion.span>

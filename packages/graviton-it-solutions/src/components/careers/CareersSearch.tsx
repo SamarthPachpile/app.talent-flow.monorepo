@@ -4,18 +4,18 @@ export default function CareersSearch() {
       id="careers-search"
       data-section="careers-search"
       data-label="Search Jobs"
-      className="py-16 px-4 bg-background"
+      className="py-64px px-16px bg-background"
     >
-      <div className="clip-path-card max-w-7xl mx-auto bg-[#f1f2f4] rounded-3xl p-10 relative">
+      <div className="clip-path-card max-w-7xl mx-auto bg-cloud-grey rounded-3xl p-40px relative">
         {/* Badge */}
-        <div className="absolute top-8 right-8 bg-[#e6ea9c] text-sm px-5 py-2 rounded-full font-medium">
+        <div className="absolute top-32px right-32px bg-lime-cream text-sm px-20px py-8px rounded-full font-medium">
           784 Open positions
         </div>
 
         {/* Heading */}
-        <h1 className="text-7xl text-[#1c1f2a] mb-4">Find your match</h1>
+        <h1 className="text-7xl text-graphite-dark mb-16px">Find your match</h1>
 
-        <p className="text-gray-600 text-xl mb-10">
+        <p className="text-gray-600 text-xl mb-40px">
           Explore exciting career opportunities in GlobalLogic
         </p>
 
@@ -23,36 +23,38 @@ export default function CareersSearch() {
         <input
           type="text"
           placeholder="Search by Skills or Job title"
-          className="w-full bg-white mb-6 px-5 py-4 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          className="w-full bg-white mb-24px px-20px py-16px rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400"
         />
 
         {/* Filters Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <select className="px-5 py-4 bg-white rounded-lg border border-gray-200 text-gray-600">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16px mb-24px">
+          <select className="px-20px py-16px bg-white rounded-lg border border-gray-200 text-gray-600">
             <option>Select Experience</option>
           </select>
 
-          <select className="px-5 py-4 rounded-lg bg-white border border-gray-200 text-gray-600">
+          <select className="px-20px py-16px rounded-lg bg-white border border-gray-200 text-gray-600">
             <option>Select Location</option>
           </select>
         </div>
 
         {/* Bottom Row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-24px">
           {/* Checkboxes */}
-          <div className="flex flex-wrap gap-6 text-gray-700">
+          <div className="flex flex-wrap gap-24px text-gray-700">
             {["Freelance", "Remote", "Hybrid", "On Site"].map((item) => (
-              <label key={item} className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4" />
+              <label key={item} className="flex items-center gap-8px cursor-pointer">
+                <input type="checkbox" className="w-16px h-16px" />
                 {item}
               </label>
             ))}
           </div>
 
           {/* CTA */}
-          <button className="flex items-center gap-2 text-lg font-medium text-black group">
+          <button className="flex items-center gap-8px text-lg font-medium text-black group">
             Search jobs
-            <span className="text-orange-500 text-xl group-hover:translate-x-1 transition">→</span>
+            <span className="text-orange-500 text-xl group-hover:translate-x-4px transition">
+              →
+            </span>
           </button>
         </div>
       </div>

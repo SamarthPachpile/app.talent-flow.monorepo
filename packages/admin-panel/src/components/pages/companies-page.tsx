@@ -94,21 +94,21 @@ export function OnboardedCompaniesPage() {
       <AppNav onLogout={() => setIsAuthenticated(false)} />
 
       <header className="border-b border-border bg-surface">
-        <div className="px-6 py-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="px-24px py-24px">
+          <div className="flex flex-wrap items-end justify-between gap-16px">
             <div>
-              <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+              <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
                 Super Admin Portal · Multi-Tenant Control
               </p>
-              <h1 className="mt-1 text-4xl leading-none font-display font-semibold">
+              <h1 className="mt-4px text-4xl leading-none font-display font-semibold">
                 Individual Company Pipeline Boards
               </h1>
-              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              <p className="mt-8px max-w-2xl text-sm text-muted-foreground">
                 Select any onboarded company below to inspect its individual candidate board,
                 micro-stage distribution, active connectors, and candidate interaction logs.
               </p>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-24px">
               <Stat label="Onboarded Companies" value={companies.length} />
               <Stat label="Selected Company Roles" value={activeCompany.openRoles || 0} />
               <Stat label="Candidates In Board" value={companyCandidates.length} accent />
@@ -117,9 +117,9 @@ export function OnboardedCompaniesPage() {
         </div>
       </header>
 
-      <main className="px-6 py-8 space-y-8 max-w-7xl mx-auto">
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+      <main className="px-24px py-32px space-y-32px max-w-7xl mx-auto">
+        <section className="space-y-16px">
+          <div className="flex flex-wrap items-center justify-between gap-16px">
             <div>
               <h2 className="text-xl font-display text-foreground">
                 Select Onboarded Company ({filteredCompanies.length})
@@ -129,30 +129,30 @@ export function OnboardedCompaniesPage() {
               </p>
             </div>
             <div className="relative w-full max-w-xs">
-              <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute top-1/2 left-12px size-16px -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search company name or industry..."
-                className="bg-card pl-9 text-xs"
+                className="bg-card pl-36px text-xs"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20px">
             {filteredCompanies.map((c) => {
               const isSelected = companyId === c.id;
               return (
                 <div
                   key={c.id}
                   onClick={() => setCompanyId(c.id)}
-                  className={`bg-card border rounded-xl p-5 shadow-xs cursor-pointer transition-all flex flex-col justify-between hover:border-ember ${
+                  className={`bg-card border rounded-xl p-20px shadow-xs cursor-pointer transition-all flex flex-col justify-between hover:border-ember ${
                     isSelected ? "border-ember ring-2 ring-ember bg-surface/60" : "border-border"
                   }`}
                 >
                   <div>
                     <div className="flex items-start justify-between">
-                      <span className="grid size-10 place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-sm">
+                      <span className="grid size-40px place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-sm">
                         {c.short}
                       </span>
                       <Badge
@@ -167,17 +167,17 @@ export function OnboardedCompaniesPage() {
                       </Badge>
                     </div>
 
-                    <h3 className="text-lg font-display font-semibold text-foreground mt-3">
+                    <h3 className="text-lg font-display font-semibold text-foreground mt-12px">
                       {c.name}
                     </h3>
                     <p className="text-xs text-muted-foreground">
                       {c.industry} · {c.size || "Enterprise"}
                     </p>
-                    <p className="text-xs font-mono text-ember font-medium mt-1">
+                    <p className="text-xs font-mono text-ember font-medium mt-4px">
                       {getCandidateDomainUrl().replace(/^https?:\/\//, "")}/{c.subdomain || c.id}
                     </p>
 
-                    <div className="mt-4 pt-3 border-t border-border space-y-1.5 text-xs text-muted-foreground">
+                    <div className="mt-16px pt-12px border-t border-border space-y-6px text-xs text-muted-foreground">
                       <div className="flex justify-between">
                         <span>Admin:</span>
                         <span className="font-medium text-foreground truncate max-w-140px">
@@ -193,28 +193,28 @@ export function OnboardedCompaniesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
+                  <div className="mt-16px pt-12px border-t border-border flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-6px">
                       {c.connectors?.linkedin && (
                         <span
-                          className="text-blue-600 bg-blue-600/10 p-1 rounded"
+                          className="text-blue-600 bg-blue-600/10 p-4px rounded"
                           title="LinkedIn Connector Active"
                         >
-                          <Linkedin className="size-3" />
+                          <Linkedin className="size-12px" />
                         </span>
                       )}
                       {c.connectors?.googleSheets && (
                         <span
-                          className="text-emerald-600 bg-emerald-600/10 p-1 rounded"
+                          className="text-emerald-600 bg-emerald-600/10 p-4px rounded"
                           title="Google Sheets Importer Active"
                         >
-                          <FileSpreadsheet className="size-3" />
+                          <FileSpreadsheet className="size-12px" />
                         </span>
                       )}
                     </div>
 
                     <span
-                      className={`text-11px font-semibold flex items-center gap-1 ${isSelected ? "text-ember" : "text-muted-foreground"}`}
+                      className={`text-11px font-semibold flex items-center gap-4px ${isSelected ? "text-ember" : "text-muted-foreground"}`}
                     >
                       {isSelected ? "Active Board Below" : "Select Board →"}
                     </span>
@@ -225,22 +225,22 @@ export function OnboardedCompaniesPage() {
           </div>
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-6 shadow-lifted space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5">
-            <div className="flex items-center gap-4">
-              <span className="grid size-12 place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-lg">
+        <section className="bg-card border border-border rounded-2xl p-24px shadow-lifted space-y-24px">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-16px border-b border-border pb-20px">
+            <div className="flex items-center gap-16px">
+              <span className="grid size-48px place-items-center rounded-xl bg-ember text-ember-foreground font-bold text-lg">
                 {activeCompany.short}
               </span>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-8px">
                   <h2 className="text-2xl font-display font-bold text-foreground">
                     {activeCompany.name}
                   </h2>
-                  <span className="bg-success/15 text-success border border-success/30 text-11px px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="bg-success/15 text-success border border-success/30 text-11px px-10px py-2px rounded-full font-semibold">
                     {activeCompany.plan} Plan · Active
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-2px">
                   <span className="font-mono text-ember">
                     {getCandidateDomainUrl().replace(/^https?:\/\//, "")}/
                     {activeCompany.subdomain || activeCompany.id}
@@ -252,49 +252,49 @@ export function OnboardedCompaniesPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-8px">
               <button
                 onClick={() => setViewTab("board")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`px-12px py-6px rounded-lg text-xs font-semibold flex items-center gap-6px transition-colors cursor-pointer ${
                   viewTab === "board"
                     ? "bg-ember text-ember-foreground shadow-xs"
                     : "bg-surface border border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <LayoutGrid className="size-3.5" />
+                <LayoutGrid className="size-14px" />
                 <span>Candidate Pipeline Board ({companyCandidates.length})</span>
               </button>
 
               <button
                 onClick={() => setViewTab("interactions")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`px-12px py-6px rounded-lg text-xs font-semibold flex items-center gap-6px transition-colors cursor-pointer ${
                   viewTab === "interactions"
                     ? "bg-ember text-ember-foreground shadow-xs"
                     : "bg-surface border border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Activity className="size-3.5" />
+                <Activity className="size-14px" />
                 <span>Interactions Feed ({companyAudit.length})</span>
               </button>
             </div>
           </div>
 
           {viewTab === "board" && (
-            <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3">
+            <div className="space-y-24px">
+              <div className="flex flex-wrap items-center justify-between gap-16px">
+                <div className="flex flex-wrap items-center gap-12px">
                   <div className="relative w-full max-w-xs">
-                    <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Search className="absolute top-1/2 left-12px size-16px -translate-y-1/2 text-muted-foreground" />
                     <Input
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Search name, role or stage"
-                      className="bg-surface pl-9 text-xs"
+                      className="bg-surface pl-36px text-xs"
                     />
                   </div>
                   <Select value={role} onValueChange={setRole}>
-                    <SelectTrigger className="w-48 bg-surface text-xs">
-                      <Filter className="size-3.5 text-muted-foreground" />
+                    <SelectTrigger className="w-192px bg-surface text-xs">
+                      <Filter className="size-14px text-muted-foreground" />
                       <SelectValue placeholder="Role" />
                     </SelectTrigger>
                     <SelectContent>
@@ -307,8 +307,8 @@ export function OnboardedCompaniesPage() {
                     </SelectContent>
                   </Select>
                   <Select value={recruiter} onValueChange={setRecruiter}>
-                    <SelectTrigger className="w-48 bg-surface text-xs">
-                      <Users className="size-3.5 text-muted-foreground" />
+                    <SelectTrigger className="w-192px bg-surface text-xs">
+                      <Users className="size-14px text-muted-foreground" />
                       <SelectValue placeholder="Recruiter" />
                     </SelectTrigger>
                     <SelectContent>
@@ -322,28 +322,28 @@ export function OnboardedCompaniesPage() {
                   </Select>
                 </div>
 
-                <div className="flex items-center gap-4 text-xs">
+                <div className="flex items-center gap-16px text-xs">
                   <span>
                     In Pipeline: <strong>{companyCandidates.length}</strong>
                   </span>
                   {blockedCount > 0 && (
-                    <span className="text-ember font-semibold bg-ember/10 px-2 py-0.5 rounded">
+                    <span className="text-ember font-semibold bg-ember/10 px-8px py-2px rounded">
                       Needs Attention: {blockedCount}
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="board-scroll overflow-x-auto pb-4">
-                <div className="flex min-w-max gap-4">
+              <div className="board-scroll overflow-x-auto pb-16px">
+                <div className="flex min-w-max gap-16px">
                   {PHASES.map((phase) => {
                     const items = companyCandidates.filter(
                       (c) => phaseOfStage(c.stage).id === phase.id,
                     );
                     return (
-                      <section key={phase.id} className="flex w-72 shrink-0 flex-col">
-                        <div className="rounded-t-lg border border-b-0 border-border bg-surface px-3 py-3">
-                          <div className="flex items-center justify-between gap-2">
+                      <section key={phase.id} className="flex w-288px shrink-0 flex-col">
+                        <div className="rounded-t-lg border border-b-0 border-border bg-surface px-12px py-12px">
+                          <div className="flex items-center justify-between gap-8px">
                             <h3 className="text-sm font-display font-semibold leading-none">
                               {phase.label}
                             </h3>
@@ -351,12 +351,12 @@ export function OnboardedCompaniesPage() {
                               {items.length}
                             </Badge>
                           </div>
-                          <p className="mt-1 text-11px text-muted-foreground">{phase.hint}</p>
+                          <p className="mt-4px text-11px text-muted-foreground">{phase.hint}</p>
                         </div>
                         <div className="stage-rail h-px bg-border" />
-                        <div className="flex flex-1 flex-col gap-3 rounded-b-lg border border-t-0 border-border bg-surface/40 p-3">
+                        <div className="flex flex-1 flex-col gap-12px rounded-b-lg border border-t-0 border-border bg-surface/40 p-12px">
                           {items.length === 0 ? (
-                            <p className="rounded-md border border-dashed border-border px-3 py-6 text-center text-xs text-muted-foreground">
+                            <p className="rounded-md border border-dashed border-border px-12px py-24px text-center text-xs text-muted-foreground">
                               No candidates
                             </p>
                           ) : (
@@ -378,7 +378,7 @@ export function OnboardedCompaniesPage() {
           )}
 
           {viewTab === "interactions" && (
-            <div className="space-y-4">
+            <div className="space-y-16px">
               <h3 className="text-lg font-display text-foreground">
                 Interaction Audit Log for {activeCompany.name}
               </h3>
@@ -391,35 +391,35 @@ export function OnboardedCompaniesPage() {
                 <table className="w-full text-left text-xs">
                   <thead className="bg-surface border-b border-border text-muted-foreground font-semibold uppercase text-10px">
                     <tr>
-                      <th className="p-3">Timestamp</th>
-                      <th className="p-3">Candidate</th>
-                      <th className="p-3">Actor</th>
-                      <th className="p-3">Action Description</th>
-                      <th className="p-3">Channel</th>
+                      <th className="p-12px">Timestamp</th>
+                      <th className="p-12px">Candidate</th>
+                      <th className="p-12px">Actor</th>
+                      <th className="p-12px">Action Description</th>
+                      <th className="p-12px">Channel</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {companyAudit.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="p-6 text-center text-muted-foreground">
+                        <td colSpan={5} className="p-24px text-center text-muted-foreground">
                           No audit interactions recorded for {activeCompany.name} yet.
                         </td>
                       </tr>
                     ) : (
                       companyAudit.map((entry) => (
                         <tr key={entry.id} className="hover:bg-surface/50 transition-colors">
-                          <td className="p-3 text-muted-foreground font-mono text-11px">
+                          <td className="p-12px text-muted-foreground font-mono text-11px">
                             {entry.at}
                           </td>
-                          <td className="p-3 font-semibold text-foreground">
+                          <td className="p-12px font-semibold text-foreground">
                             {entry.candidateName}
                           </td>
-                          <td className="p-3 text-muted-foreground">{entry.actor}</td>
-                          <td className="p-3 text-foreground">
+                          <td className="p-12px text-muted-foreground">{entry.actor}</td>
+                          <td className="p-12px text-foreground">
                             {entry.action} {entry.detail ? `— ${entry.detail}` : ""}
                           </td>
-                          <td className="p-3">
-                            <span className="bg-accent text-accent-foreground px-2 py-0.5 rounded text-10px font-medium">
+                          <td className="p-12px">
+                            <span className="bg-accent text-accent-foreground px-8px py-2px rounded text-10px font-medium">
                               {entry.channel}
                             </span>
                           </td>
@@ -465,7 +465,7 @@ function Stat({ label, value, accent }: { label: string; value: number; accent?:
       >
         {value}
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">{label}</p>
+      <p className="mt-4px text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }

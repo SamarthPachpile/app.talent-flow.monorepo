@@ -22,7 +22,7 @@ function CharSpan({
   return (
     <motion.span
       style={{ opacity, y }}
-      className={`inline-block whitespace-pre ${highlight ? "text-[#ff5a1f] font-normal" : ""}`}
+      className={`inline-block whitespace-pre ${highlight ? "text-graviton-orange font-normal" : ""}`}
     >
       {char === " " ? "\u00A0" : char}
     </motion.span>
@@ -68,16 +68,16 @@ export default function TransformSection() {
       id="about-intro"
       data-section="about-intro"
       data-label="About"
-      className="w-screen min-h-screen bg-[#f3f3f3] flex items-center overflow-hidden"
+      className="w-screen min-h-screen bg-anti-flash-white flex items-center overflow-hidden"
     >
-      <div className="w-full h-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14 lg:py-16 flex flex-col justify-between">
+      <div className="w-full h-full max-w-1920px mx-auto px-24px sm:px-40px lg:px-64px py-40px sm:py-56px lg:py-64px flex flex-col justify-between">
         {/* Top */}
         <div>
-          <p className="text-10px sm:text-xs uppercase tracking-[0.35em] text-[#7b8196] mb-5">
+          <p className="text-10px sm:text-xs uppercase tracking-0.35em text-mist-slate mb-20px">
             Next-Gen HR CRM & Workforce Solutions
           </p>
 
-          <p className="max-w-720px text-[#33456b] text-16px sm:text-22px lg:text-30px leading-[1.22] tracking-[-0.02em]">
+          <p className="max-w-720px text-deep-slate-blue text-16px sm:text-22px lg:text-30px leading-1.22 tracking-neg-0.02em">
             Graviton is a dedicated enterprise software suite that delivers end-to-end recruitment
             CRM, candidate application portals, and unified employee lifecycle management.
           </p>
@@ -85,7 +85,7 @@ export default function TransformSection() {
 
         {/* Full Scroll Animation */}
         <div className="flex-1 flex items-center">
-          <h2 className="text-[#454d72] font-light leading-[0.93] tracking-[-0.055em] text-[3rem] sm:text-[5rem] md:text-[6.5rem] lg:text-[8rem] xl:text-[9rem] max-w-[1800px] flex flex-wrap">
+          <h2 className="text-twilight-indigo font-light leading-0.93 tracking-neg-0.055em text-3rem sm:text-5rem md:text-6.5rem lg:text-8rem xl:text-9rem max-w-1800px flex flex-wrap">
             {renderLetters(firstText)}
             {renderLetters(secondText, firstText.length, true)}
           </h2>
@@ -95,10 +95,10 @@ export default function TransformSection() {
         <div className="flex justify-end">
           <a
             href="/about"
-            className="group flex items-center gap-4 text-[#0e1730] text-base sm:text-xl lg:text-3xl font-medium tracking-[-0.02em]"
+            className="group flex items-center gap-16px text-obsidian-navy text-base sm:text-xl lg:text-3xl font-medium tracking-neg-0.02em"
           >
             Learn more about our HR portal software
-            <span className="text-[#ff5a1f] text-3xl lg:text-5xl transition-transform duration-300 group-hover:translate-x-2">
+            <span className="text-graviton-orange text-3xl lg:text-5xl transition-transform duration-300 group-hover:translate-x-8px">
               →
             </span>
           </a>

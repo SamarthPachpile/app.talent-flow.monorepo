@@ -52,20 +52,20 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ candidate, onClose
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4 font-sans">
-      <div className="bg-card border border-border rounded-lg max-w-lg w-full p-5 shadow-lifted space-y-4 animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0px z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-16px font-sans">
+      <div className="bg-card border border-border rounded-lg max-w-lg w-full p-20px shadow-lifted space-y-16px animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between border-b border-border pb-12px">
+          <div className="flex items-center gap-12px">
             {company?.logoUrl ? (
               <img
                 src={company.logoUrl}
                 alt={compName}
-                className="h-8 w-auto max-w-[140px] object-contain shrink-0"
+                className="h-32px w-auto max-w-140px object-contain shrink-0"
               />
             ) : (
               <div
-                className="size-8 rounded-lg grid place-items-center text-white font-bold text-xs shadow-xs shrink-0"
+                className="size-32px rounded-lg grid place-items-center text-white font-bold text-xs shadow-xs shrink-0"
                 style={{ backgroundColor: compColor }}
               >
                 {compName.substring(0, 2).toUpperCase()}
@@ -75,8 +75,8 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ candidate, onClose
               <div className="text-xs font-semibold text-foreground">
                 {adminName} · {compName} HR
               </div>
-              <div className="text-11px text-ember flex items-center gap-1">
-                <Building2 className="size-3" />
+              <div className="text-11px text-ember flex items-center gap-4px">
+                <Building2 className="size-12px" />
                 <span>{company?.admin?.workEmail || candidate.recruiter.role}</span>
               </div>
             </div>
@@ -84,21 +84,21 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ candidate, onClose
 
           <button
             onClick={onClose}
-            className="p-1 rounded-md bg-surface hover:bg-accent/60 text-muted-foreground hover:text-foreground border border-border cursor-pointer"
+            className="p-4px rounded-md bg-surface hover:bg-accent/60 text-muted-foreground hover:text-foreground border border-border cursor-pointer"
           >
-            <X className="size-4" />
+            <X className="size-16px" />
           </button>
         </div>
 
         {/* Message Thread */}
-        <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+        <div className="space-y-10px max-h-320px overflow-y-auto pr-4px">
           {messages.map((m, idx) => (
             <div
               key={idx}
               className={`flex flex-col ${m.sender === "candidate" ? "items-end" : "items-start"}`}
             >
               <div
-                className={`p-3 rounded-md max-w-[85%] text-xs ${
+                className={`p-12px rounded-md max-w-85pct text-xs ${
                   m.sender === "candidate"
                     ? "bg-ember text-ember-foreground"
                     : "bg-surface text-foreground border border-border"
@@ -106,7 +106,7 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ candidate, onClose
               >
                 <p>{m.text}</p>
               </div>
-              <span className="text-9px text-muted-foreground mt-0.5 px-1">
+              <span className="text-9px text-muted-foreground mt-2px px-4px">
                 {m.name} · {m.time}
               </span>
             </div>
@@ -114,19 +114,22 @@ export const HelpdeskModal: React.FC<HelpdeskModalProps> = ({ candidate, onClose
         </div>
 
         {/* Message Input */}
-        <form onSubmit={handleSend} className="flex items-center gap-2 pt-2 border-t border-border">
+        <form
+          onSubmit={handleSend}
+          className="flex items-center gap-8px pt-8px border-t border-border"
+        >
           <input
             type="text"
             value={inputMsg}
             onChange={(e) => setInputMsg(e.target.value)}
             placeholder="Type your question for HR or Recruiter..."
-            className="flex-1 px-3.5 py-2 rounded-md bg-surface border border-border text-foreground text-xs focus:outline-none focus:border-ember"
+            className="flex-1 px-14px py-8px rounded-md bg-surface border border-border text-foreground text-xs focus:outline-none focus:border-ember"
           />
           <button
             type="submit"
-            className="px-3.5 py-2 rounded-md bg-ember text-ember-foreground text-xs font-semibold flex items-center gap-1 transition-colors hover:bg-ember/90 cursor-pointer shadow-xs"
+            className="px-14px py-8px rounded-md bg-ember text-ember-foreground text-xs font-semibold flex items-center gap-4px transition-colors hover:bg-ember/90 cursor-pointer shadow-xs"
           >
-            <Send className="size-3.5" />
+            <Send className="size-14px" />
           </button>
         </form>
       </div>

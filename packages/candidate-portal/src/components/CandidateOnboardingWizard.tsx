@@ -216,26 +216,26 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
   const progressPercent = Math.round((currentStep / totalSteps) * 100);
 
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground p-4 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-ember/5 via-transparent to-transparent pointer-events-none" />
+    <div className="min-h-screen bg-background font-sans text-foreground p-16px sm:p-32px flex flex-col items-center justify-center relative overflow-hidden">
+      <div className="absolute inset-0px bg-gradient-to-br from-ember/5 via-transparent to-transparent pointer-events-none" />
 
-      <div className="w-full max-w-3xl bg-card border border-border rounded-2xl shadow-lifted p-6 sm:p-10 relative z-10 space-y-8 my-auto">
+      <div className="w-full max-w-3xl bg-card border border-border rounded-2xl shadow-lifted p-24px sm:p-40px relative z-10 space-y-32px my-auto">
         {/* Header Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-2xl bg-ember text-ember-foreground font-bold text-base shadow-xs shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-16px border-b border-border pb-24px">
+          <div className="flex items-center gap-12px">
+            <span className="grid size-44px place-items-center rounded-2xl bg-ember text-ember-foreground font-bold text-base shadow-xs shrink-0">
               TF
             </span>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-8px">
                 <h1 className="font-display text-2xl font-bold text-foreground leading-tight">
                   Candidate Setup Wizard
                 </h1>
-                <span className="text-10px bg-ember/15 text-ember border border-ember/30 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
-                  <Sparkles className="size-3" /> Step {currentStep} of {totalSteps}
+                <span className="text-10px bg-ember/15 text-ember border border-ember/30 font-semibold px-8px py-2px rounded-full flex items-center gap-4px shrink-0">
+                  <Sparkles className="size-12px" /> Step {currentStep} of {totalSteps}
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-2px">
                 Complete your candidate profile to track your application and hiring roadmap
               </p>
             </div>
@@ -243,7 +243,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
 
           <div className="text-right shrink-0">
             <span className="text-xs font-bold text-ember">{progressPercent}% Completed</span>
-            <div className="w-36 h-2 bg-surface rounded-full overflow-hidden border border-border mt-1">
+            <div className="w-144px h-8px bg-surface rounded-full overflow-hidden border border-border mt-4px">
               <div
                 className="h-full bg-ember transition-all duration-300 rounded-full"
                 style={{ width: `${progressPercent}%` }}
@@ -253,7 +253,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
         </div>
 
         {/* Step Indicator Pills */}
-        <div className="grid grid-cols-4 gap-2 text-center text-xs">
+        <div className="grid grid-cols-4 gap-8px text-center text-xs">
           {[
             { step: 1, label: "1. Personal Profile", icon: User },
             { step: 2, label: "2. Resume Details", icon: FileText },
@@ -271,7 +271,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   if (isDone) setCurrentStep(item.step);
                 }}
                 disabled={!isDone && !isCurrent}
-                className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
+                className={`p-10px rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-6px cursor-pointer ${
                   isCurrent
                     ? "bg-ember text-ember-foreground border-ember shadow-xs font-semibold"
                     : isDone
@@ -279,7 +279,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                       : "bg-surface text-muted-foreground border-border opacity-60 cursor-not-allowed"
                 }`}
               >
-                <Icon className="size-4" />
+                <Icon className="size-16px" />
                 <span className="text-11px truncate hidden sm:inline">{item.label}</span>
               </button>
             );
@@ -288,22 +288,22 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
 
         {/* Step 1: Personal Profile */}
         {currentStep === 1 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
+          <div className="space-y-20px animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <User className="size-5 text-ember" /> Personal Profile & Contact Details
+              <h2 className="text-lg font-bold text-foreground flex items-center gap-8px">
+                <User className="size-20px text-ember" /> Personal Profile & Contact Details
               </h2>
-              <span className="text-10px font-semibold text-success bg-success/15 border border-success/30 px-2.5 py-1 rounded-full flex items-center gap-1">
-                <CheckCircle className="size-3" /> Pre-filled from Verified Registration
+              <span className="text-10px font-semibold text-success bg-success/15 border border-success/30 px-10px py-4px rounded-full flex items-center gap-4px">
+                <CheckCircle className="size-12px" /> Pre-filled from Verified Registration
               </span>
             </div>
 
             {/* Candidate Profile Photo Upload */}
-            <div className="p-3.5 bg-surface rounded-xl border border-border flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+            <div className="p-14px bg-surface rounded-xl border border-border flex items-center justify-between gap-16px">
+              <div className="flex items-center gap-12px">
                 <div
                   onClick={() => avatarInputRef.current?.click()}
-                  className="relative group size-12 rounded-full overflow-hidden ring-2 ring-ember/30 bg-card shrink-0 cursor-pointer flex items-center justify-center shadow-xs"
+                  className="relative group size-48px rounded-full overflow-hidden ring-2 ring-ember/30 bg-card shrink-0 cursor-pointer flex items-center justify-center shadow-xs"
                   title="Click to upload profile photo"
                 >
                   {avatarUrl ? (
@@ -313,8 +313,8 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                       {fullName ? fullName.charAt(0).toUpperCase() : "U"}
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                    <Camera className="size-3.5 text-white" />
+                  <div className="absolute inset-0px bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                    <Camera className="size-14px text-white" />
                   </div>
                 </div>
                 <div>
@@ -335,18 +335,18 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
               <button
                 type="button"
                 onClick={() => avatarInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-accent text-xs font-semibold text-foreground transition-colors cursor-pointer"
+                className="inline-flex items-center gap-6px px-12px py-6px rounded-lg border border-border bg-card hover:bg-accent text-xs font-semibold text-foreground transition-colors cursor-pointer"
               >
-                <Upload className="size-3" />
+                <Upload className="size-12px" />
                 <span>{avatarUrl ? "Change Photo" : "Upload Photo"}</span>
               </button>
             </div>
 
             {/* Verified Contact Info Box */}
-            <div className="p-4 bg-surface rounded-xl border border-border space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-16px bg-surface rounded-xl border border-border space-y-12px">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
+                  <label className="block text-xs font-semibold text-foreground mb-4px">
                     Legal Full Name <span className="text-ember">*</span>
                   </label>
                   <input
@@ -355,55 +355,55 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Alex Rivera"
-                    className="w-full px-3.5 py-2 rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                    className="w-full px-14px py-8px rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
+                  <label className="block text-xs font-semibold text-foreground mb-4px">
                     Mobile / Contact Phone <span className="text-ember">*</span>
                   </label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <Phone className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                     <input
                       type="tel"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+1 (555) 234-5678"
-                      className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                      className="w-full pl-36px pr-14px py-8px rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px pt-4px">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
+                  <label className="block text-xs font-semibold text-foreground mb-4px">
                     Verified Account Email
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <Mail className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                     <input
                       type="email"
                       disabled
                       value={email}
-                      className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-card/60 border border-border text-ember text-xs font-mono font-semibold cursor-not-allowed opacity-90"
+                      className="w-full pl-36px pr-14px py-8px rounded-xl bg-card/60 border border-border text-ember text-xs font-mono font-semibold cursor-not-allowed opacity-90"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
+                  <label className="block text-xs font-semibold text-foreground mb-4px">
                     Country
                   </label>
                   <div className="relative">
-                    <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <Globe className="absolute left-12px top-1/2 -translate-y-1/2 size-16px text-muted-foreground" />
                     <input
                       type="text"
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                      className="w-full pl-36px pr-14px py-8px rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                     />
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-foreground mb-1">
+              <label className="block text-xs font-semibold text-foreground mb-4px">
                 Candidate Bio & Professional Headline
               </label>
               <textarea
@@ -419,7 +419,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Brief summary of your expertise & technical background..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
               />
             </div>
           </div>
@@ -427,17 +427,17 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
 
         {/* Step 2: Resume Details */}
         {currentStep === 2 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-              <FileText className="size-5 text-ember" /> Resume & Professional Details
+          <div className="space-y-20px animate-in fade-in duration-200">
+            <h2 className="text-lg font-bold text-foreground flex items-center gap-8px">
+              <FileText className="size-20px text-ember" /> Resume & Professional Details
             </h2>
 
             {/* Resume Upload / File Display Card */}
-            <div className="p-4 bg-surface rounded-xl border border-border space-y-3">
+            <div className="p-16px bg-surface rounded-xl border border-border space-y-12px">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-ember/10 border border-ember/30 text-ember shrink-0">
-                    <Paperclip className="size-5" />
+                <div className="flex items-center gap-12px">
+                  <div className="p-10px rounded-xl bg-ember/10 border border-ember/30 text-ember shrink-0">
+                    <Paperclip className="size-20px" />
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-foreground">
@@ -446,8 +446,8 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                     <p className="text-11px font-mono text-muted-foreground">{resumeFileName}</p>
                   </div>
                 </div>
-                <label className="px-3 py-1.5 rounded-lg bg-card border border-border hover:border-ember text-foreground text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shrink-0">
-                  <Upload className="size-3.5 text-ember" />
+                <label className="px-12px py-6px rounded-lg bg-card border border-border hover:border-ember text-foreground text-xs font-semibold flex items-center gap-6px cursor-pointer transition-colors shrink-0">
+                  <Upload className="size-14px text-ember" />
                   <span>Update Resume</span>
                   <input
                     type="file"
@@ -459,7 +459,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   Resume Highlights / Key Experience Summary
                 </label>
                 <textarea
@@ -467,20 +467,20 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={resumeSummary}
                   onChange={(e) => setResumeSummary(e.target.value)}
                   placeholder="Key highlights from your resume (e.g. 5+ years building distributed React/Node systems)..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                  className="w-full px-14px py-10px rounded-xl bg-card border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   Years of Professional Experience
                 </label>
                 <select
                   value={experienceYears}
                   onChange={(e) => setExperienceYears(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember cursor-pointer"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember cursor-pointer"
                 >
                   <option value="0-2 Years">0-2 Years (Junior)</option>
                   <option value="3-5 Years">3-5 Years (Mid-level)</option>
@@ -491,7 +491,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   Technical Core Skills (Comma separated)
                 </label>
                 <input
@@ -499,14 +499,14 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={skillsInput}
                   onChange={(e) => setSkillsInput(e.target.value)}
                   placeholder="TypeScript, React, Node.js, Go, AWS..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-12px">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   LinkedIn Profile
                 </label>
                 <input
@@ -514,12 +514,12 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={linkedinUrl}
                   onChange={(e) => setLinkedinUrl(e.target.value)}
                   placeholder="https://linkedin.com/in/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   GitHub URL
                 </label>
                 <input
@@ -527,12 +527,12 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={githubUrl}
                   onChange={(e) => setGithubUrl(e.target.value)}
                   placeholder="https://github.com/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   Portfolio URL
                 </label>
                 <input
@@ -540,7 +540,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={portfolioUrl}
                   onChange={(e) => setPortfolioUrl(e.target.value)}
                   placeholder="https://yourportfolio.dev"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
                 />
               </div>
             </div>
@@ -549,14 +549,14 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
 
         {/* Step 3: Education */}
         {currentStep === 3 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-              <GraduationCap className="size-5 text-ember" /> Education & Academic History
+          <div className="space-y-20px animate-in fade-in duration-200">
+            <h2 className="text-lg font-bold text-foreground flex items-center gap-8px">
+              <GraduationCap className="size-20px text-ember" /> Education & Academic History
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   Highest Degree Earned
                 </label>
                 <input
@@ -564,12 +564,12 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={degree}
                   onChange={(e) => setDegree(e.target.value)}
                   placeholder="e.g. B.S. Computer Science"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   College / University Institution
                 </label>
                 <input
@@ -577,13 +577,13 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                   value={institution}
                   onChange={(e) => setInstitution(e.target.value)}
                   placeholder="e.g. Stanford University"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
+                  className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-foreground mb-1">
+              <label className="block text-xs font-semibold text-foreground mb-4px">
                 Graduation Year
               </label>
               <input
@@ -591,7 +591,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                 value={graduationYear}
                 onChange={(e) => setGraduationYear(e.target.value)}
                 placeholder="2018"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
+                className="w-full px-14px py-10px rounded-xl bg-surface border border-input text-foreground text-xs focus:outline-none focus:border-ember font-mono"
               />
             </div>
           </div>
@@ -599,30 +599,30 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
 
         {/* Step 4: Summary & Final Submission */}
         {currentStep === 4 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-              <ShieldCheck className="size-5 text-ember" /> Final Profile Confirmation & MongoDB
+          <div className="space-y-20px animate-in fade-in duration-200">
+            <h2 className="text-lg font-bold text-foreground flex items-center gap-8px">
+              <ShieldCheck className="size-20px text-ember" /> Final Profile Confirmation & MongoDB
               Submit
             </h2>
 
-            <div className="p-4 rounded-xl bg-surface border border-border space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-border pb-2">
+            <div className="p-16px rounded-xl bg-surface border border-border space-y-12px text-xs">
+              <div className="flex items-center justify-between border-b border-border pb-8px">
                 <span className="text-muted-foreground">Candidate Name:</span>
                 <span className="font-semibold text-foreground">{fullName}</span>
               </div>
-              <div className="flex items-center justify-between border-b border-border pb-2">
+              <div className="flex items-center justify-between border-b border-border pb-8px">
                 <span className="text-muted-foreground">Account Email:</span>
                 <span className="font-mono text-ember font-semibold">{email}</span>
               </div>
-              <div className="flex items-center justify-between border-b border-border pb-2">
+              <div className="flex items-center justify-between border-b border-border pb-8px">
                 <span className="text-muted-foreground">Attached Resume:</span>
                 <span className="font-mono text-foreground font-semibold">{resumeFileName}</span>
               </div>
-              <div className="flex items-center justify-between border-b border-border pb-2">
+              <div className="flex items-center justify-between border-b border-border pb-8px">
                 <span className="text-muted-foreground">Experience Level:</span>
                 <span className="font-semibold text-foreground">{experienceYears}</span>
               </div>
-              <div className="flex items-center justify-between border-b border-border pb-2">
+              <div className="flex items-center justify-between border-b border-border pb-8px">
                 <span className="text-muted-foreground">Core Skills:</span>
                 <span className="font-mono text-foreground font-semibold">
                   {skillsInput || "Not specified"}
@@ -630,14 +630,14 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Database Storage:</span>
-                <span className="font-mono text-ember font-bold bg-ember/15 px-2 py-0.5 rounded border border-ember/30">
+                <span className="font-mono text-ember font-bold bg-ember/15 px-8px py-2px rounded border border-ember/30">
                   mongodb/candidates/{fullName.toLowerCase().replace(/[^a-z0-9]/g, "")}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+            <div className="space-y-8px">
+              <label className="flex items-center gap-8px text-xs text-foreground cursor-pointer">
                 <input
                   type="checkbox"
                   checked={emailStageUpdates}
@@ -647,7 +647,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                 <span>Receive instant email notifications on candidate stage transitions</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+              <label className="flex items-center gap-8px text-xs text-foreground cursor-pointer">
                 <input
                   type="checkbox"
                   checked={emailInterviewInvites}
@@ -657,7 +657,7 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
                 <span>Receive interview calendar invites & schedule updates</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+              <label className="flex items-center gap-8px text-xs text-foreground cursor-pointer">
                 <input
                   type="checkbox"
                   checked={smsReminders}
@@ -671,14 +671,14 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
         )}
 
         {/* Wizard Footer Navigation */}
-        <div className="flex items-center justify-between pt-4 border-t border-border">
+        <div className="flex items-center justify-between pt-16px border-t border-border">
           <button
             type="button"
             onClick={handleBack}
             disabled={currentStep === 1 || isSubmitting}
-            className="px-5 py-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-accent text-xs font-semibold disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
+            className="px-20px py-10px rounded-xl border border-border bg-surface text-foreground hover:bg-accent text-xs font-semibold disabled:opacity-40 cursor-pointer flex items-center gap-6px"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-14px" />
             <span>Back</span>
           </button>
 
@@ -686,19 +686,19 @@ export const CandidateOnboardingWizard: React.FC<CandidateOnboardingWizardProps>
             <button
               type="button"
               onClick={handleNext}
-              className="px-6 py-2.5 rounded-xl bg-ember text-ember-foreground text-xs font-semibold shadow-xs hover:bg-ember/90 transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-24px py-10px rounded-xl bg-ember text-ember-foreground text-xs font-semibold shadow-xs hover:bg-ember/90 transition-colors flex items-center gap-8px cursor-pointer"
             >
               <span>Continue to Step {currentStep + 1}</span>
-              <ArrowRight className="size-3.5" />
+              <ArrowRight className="size-14px" />
             </button>
           ) : (
             <button
               type="button"
               disabled={isSubmitting}
               onClick={handleSubmit}
-              className="px-7 py-3 rounded-xl bg-ember text-ember-foreground text-xs font-bold shadow-lifted hover:bg-ember/90 transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-28px py-12px rounded-xl bg-ember text-ember-foreground text-xs font-bold shadow-lifted hover:bg-ember/90 transition-colors flex items-center gap-8px cursor-pointer disabled:opacity-50"
             >
-              <CheckCircle2 className="size-4" />
+              <CheckCircle2 className="size-16px" />
               <span>{isSubmitting ? "Saving..." : "Complete Setup & Launch Dashboard"}</span>
             </button>
           )}

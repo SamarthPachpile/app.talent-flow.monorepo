@@ -45,35 +45,35 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3">
+      <header className="fixed top-0px left-0px right-0px z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-12px px-24px py-12px">
           {/* Brand Logo & Candidate Title */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-12px">
             <a
               href="/"
               title="Candidate Portal Directory"
-              className="flex items-center gap-2.5 group cursor-pointer"
+              className="flex items-center gap-10px group cursor-pointer"
             >
               {company?.logoUrl ? (
                 <img
                   src={company.logoUrl}
                   alt={compName}
-                  className="h-8 w-auto max-w-[160px] object-contain shrink-0 group-hover:scale-105 transition-transform"
+                  className="h-32px w-auto max-w-160px object-contain shrink-0 group-hover:scale-105 transition-transform"
                 />
               ) : (
                 <span
-                  className="grid size-9 place-items-center rounded-xl text-white font-bold text-xs shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+                  className="grid size-36px place-items-center rounded-xl text-white font-bold text-xs shadow-xs shrink-0 group-hover:scale-105 transition-transform"
                   style={{ backgroundColor: compColor }}
                 >
                   {compName.substring(0, 2).toUpperCase()}
                 </span>
               )}
               <div className="leading-tight">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-6px">
                   <p className="text-sm font-semibold text-foreground group-hover:text-ember transition-colors">
                     {compName}
                   </p>
-                  <span className="text-10px font-mono px-1.5 py-0.5 rounded bg-surface border border-border text-muted-foreground">
+                  <span className="text-10px font-mono px-6px py-2px rounded bg-surface border border-border text-muted-foreground">
                     /{company?.subdomain || "portal"}/
                   </span>
                 </div>
@@ -85,20 +85,20 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Navigation Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             {/* Candidate Profile Pill */}
-            <div className="flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-xs text-foreground">
+            <div className="flex items-center gap-8px rounded-md border border-border bg-surface px-12px py-6px text-xs text-foreground">
               {candidate.avatarUrl ? (
                 <img
                   src={candidate.avatarUrl}
                   alt={candidate.name}
-                  className="size-4.5 rounded-full object-cover"
+                  className="size-18px rounded-full object-cover"
                   onError={(e) => {
                     (e.target as HTMLElement).style.display = "none";
                   }}
                 />
               ) : (
-                <div className="size-4.5 rounded-full bg-ember text-white text-[10px] font-bold flex items-center justify-center">
+                <div className="size-18px rounded-full bg-ember text-white text-10px font-bold flex items-center justify-center">
                   {candidate.name ? candidate.name.charAt(0).toUpperCase() : "U"}
                 </div>
               )}
@@ -111,30 +111,30 @@ export const Header: React.FC<HeaderProps> = ({
             {/* HR Chat Button */}
             <button
               onClick={onOpenHelpdesk}
-              className="flex items-center gap-1.5 rounded-md bg-surface border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
+              className="flex items-center gap-6px rounded-md bg-surface border border-border px-12px py-6px text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
             >
-              <MessageSquare className="size-3.5 text-ember" />
+              <MessageSquare className="size-14px text-ember" />
               <span>Ask HR</span>
             </button>
 
             {/* Settings */}
             <button
               onClick={onOpenSettings}
-              className="p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Candidate Settings"
             >
-              <Settings className="size-4 text-muted-foreground" />
+              <Settings className="size-16px text-muted-foreground" />
             </button>
 
             {/* Notifications */}
             <button
               onClick={onToggleNotifications}
-              className="relative p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="relative p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Notifications"
             >
-              <Bell className="size-4" />
+              <Bell className="size-16px" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 size-4 bg-ember text-ember-foreground rounded-full text-10px font-bold flex items-center justify-center">
+                <span className="absolute -top-4px -right-4px size-16px bg-ember text-ember-foreground rounded-full text-10px font-bold flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}
@@ -143,22 +143,22 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Sign Out Candidate Session */}
             <button
               onClick={handleLogoutCandidate}
-              className="p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Sign Out Candidate Session"
             >
-              <LogOut className="size-4 text-ember" />
+              <LogOut className="size-16px text-ember" />
             </button>
 
             {/* Theme Switcher */}
             <button
               onClick={onToggleDarkMode}
-              className="p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Toggle theme"
             >
               {darkMode ? (
-                <Sun className="size-4 text-warning" />
+                <Sun className="size-16px text-warning" />
               ) : (
-                <Moon className="size-4 text-ember" />
+                <Moon className="size-16px text-ember" />
               )}
             </button>
           </div>
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({
       </header>
 
       {/* Fixed Navbar Spacer */}
-      <div className="h-[57px] shrink-0" aria-hidden="true" />
+      <div className="h-57px shrink-0" aria-hidden="true" />
     </>
   );
 };

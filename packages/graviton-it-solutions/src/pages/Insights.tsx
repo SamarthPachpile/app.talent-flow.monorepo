@@ -82,10 +82,10 @@ export default function Insights() {
         id="insights-hero"
         data-section="insights-hero"
         data-label="Overview"
-        className="max-w-[1500px] mx-auto px-4 sm:px-6 py-32 sm:py-40"
+        className="max-w-1500px mx-auto px-16px sm:px-24px py-128px sm:py-160px"
       >
-        <p className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Workforce Insights</p>
-        <h1 className="text-3xl sm:text-4xl md:text-7xl mb-10 max-w-6xl">
+        <p className="text-xs uppercase tracking-0.3em text-primary mb-12px">Workforce Insights</p>
+        <h1 className="text-3xl sm:text-4xl md:text-7xl mb-40px max-w-6xl">
           Fresh thinking on HR CRM, <br /> candidate management, and workforce AI
         </h1>
       </section>
@@ -99,13 +99,13 @@ export default function Insights() {
         id="insights-library"
         data-section="insights-library"
         data-label="Library"
-        className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12"
+        className="max-w-1400px mx-auto px-16px sm:px-24px py-48px"
       >
-        <div className="flex gap-6 mb-8 border-b border-border overflow-x-auto">
+        <div className="flex gap-24px mb-32px border-b border-border overflow-x-auto">
           {tabs.map((tab, i) => (
             <button
               key={tab}
-              className={`pb-3 text-sm font-medium ${
+              className={`pb-12px text-sm font-medium ${
                 i === 0 ? "text-foreground border-b-2 border-foreground" : "text-muted-foreground"
               }`}
             >
@@ -114,32 +114,34 @@ export default function Insights() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-24px">
           {articles.map((article, i) => (
             <a key={i} href="#" className="group">
-              <div className="relative rounded-xl overflow-hidden mb-3">
+              <div className="relative rounded-xl overflow-hidden mb-12px">
                 <img
                   src={article.img}
                   alt={article.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition"
+                  className="w-full h-192px object-cover group-hover:scale-105 transition"
                 />
-                <span className="absolute top-3 left-3 bg-white/90 text-black text-xs px-2 py-1 rounded">
+                <span className="absolute top-12px left-12px bg-white/90 text-black text-xs px-8px py-4px rounded">
                   {article.tag}
                 </span>
               </div>
 
-              <div className="text-xs text-muted-foreground mb-1 flex gap-2">
+              <div className="text-xs text-muted-foreground mb-4px flex gap-8px">
                 <span>{article.author}</span>
                 {article.date && <span>{article.date}</span>}
               </div>
 
-              <h3 className="text-sm font-medium group-hover:text-primary mb-2">{article.title}</h3>
+              <h3 className="text-sm font-medium group-hover:text-primary mb-8px">
+                {article.title}
+              </h3>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-6px">
                 {article.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-10px px-2 py-0.5 border rounded-full text-primary border-primary"
+                    className="text-10px px-8px py-2px border rounded-full text-primary border-primary"
                   >
                     {tag}
                   </span>

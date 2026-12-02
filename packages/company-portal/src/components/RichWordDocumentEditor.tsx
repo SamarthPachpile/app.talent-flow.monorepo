@@ -334,27 +334,27 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
   };
 
   const getBtnClass = (isActive: boolean, extra = "") =>
-    `p-1.5 rounded-md text-xs transition-all cursor-pointer ${
+    `p-6px rounded-md text-xs transition-all cursor-pointer ${
       isActive
         ? "bg-orange-500 text-white font-bold shadow-xs ring-1 ring-orange-400 dark:ring-orange-600"
         : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-750"
     } ${extra}`;
 
   const getHeadingBtnClass = (isActive: boolean) =>
-    `px-2 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+    `px-8px py-4px rounded-md text-xs font-bold transition-all cursor-pointer ${
       isActive
         ? "bg-orange-500 text-white shadow-xs ring-1 ring-orange-400"
         : "text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-750"
     }`;
 
   return (
-    <div className="space-y-1.5 font-sans">
+    <div className="space-y-6px font-sans">
       {/* Label and Badge */}
       <div className="flex items-center justify-between">
-        <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+        <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-6px">
           <span>{label}</span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-semibold border border-orange-200/60 dark:border-orange-800/40 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-orange-500" />
+          <span className="text-10px px-8px py-2px rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-semibold border border-orange-200/60 dark:border-orange-800/40 flex items-center gap-4px">
+            <Sparkles className="w-12px h-12px text-orange-500" />
             <span>Microsoft Word Document Mode</span>
           </span>
         </label>
@@ -363,19 +363,19 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
       {/* Editor Container */}
       <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-xs focus-within:ring-2 focus-within:ring-orange-500/80 focus-within:border-orange-500 transition-all flex flex-col">
         {/* Full Word Document Ribbon Toolbar */}
-        <div className="bg-slate-50 dark:bg-slate-850 px-2.5 py-1.5 border-b border-slate-200 dark:border-slate-750 flex flex-wrap items-center gap-1 text-slate-700 dark:text-slate-300 select-none">
+        <div className="bg-slate-50 dark:bg-slate-850 px-10px py-6px border-b border-slate-200 dark:border-slate-750 flex flex-wrap items-center gap-4px text-slate-700 dark:text-slate-300 select-none">
           {/* Undo / Redo */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
                 e.preventDefault();
                 exec("undo");
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer"
               title="Undo (Ctrl+Z)"
             >
-              <Undo2 className="w-3.5 h-3.5" />
+              <Undo2 className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -383,15 +383,15 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 exec("redo");
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer"
               title="Redo (Ctrl+Y)"
             >
-              <Redo2 className="w-3.5 h-3.5" />
+              <Redo2 className="w-14px h-14px" />
             </button>
           </div>
 
           {/* Headings */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
@@ -401,7 +401,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.paragraph)}
               title="Normal Paragraph"
             >
-              <Pilcrow className="w-3.5 h-3.5" />
+              <Pilcrow className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -439,7 +439,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
           </div>
 
           {/* Formatting: Bold, Italic, Underline, Strikethrough, Code */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
@@ -449,7 +449,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.bold)}
               title="Bold (Ctrl+B)"
             >
-              <Bold className="w-3.5 h-3.5" />
+              <Bold className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -460,7 +460,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.italic)}
               title="Italic (Ctrl+I)"
             >
-              <Italic className="w-3.5 h-3.5" />
+              <Italic className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -471,7 +471,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.underline)}
               title="Underline (Ctrl+U)"
             >
-              <Underline className="w-3.5 h-3.5" />
+              <Underline className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -482,12 +482,12 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.strike)}
               title="Strikethrough"
             >
-              <Strikethrough className="w-3.5 h-3.5" />
+              <Strikethrough className="w-14px h-14px" />
             </button>
           </div>
 
           {/* Text Color & Highlight Pickers */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700 relative">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700 relative">
             <div className="relative">
               <button
                 type="button"
@@ -495,13 +495,13 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                   setShowColorPicker(!showColorPicker);
                   setShowHighlightPicker(false);
                 }}
-                className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer flex items-center gap-0.5"
+                className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer flex items-center gap-2px"
                 title="Font Color"
               >
-                <Palette className="w-3.5 h-3.5 text-orange-500" />
+                <Palette className="w-14px h-14px text-orange-500" />
               </button>
               {showColorPicker && (
-                <div className="absolute top-full left-0 mt-1 z-30 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl flex gap-1 w-44 animate-fadeIn">
+                <div className="absolute top-full left-0px mt-4px z-30 p-8px bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl flex gap-4px w-176px animate-fadeIn">
                   {TEXT_COLORS.map((c) => (
                     <button
                       key={c.name}
@@ -511,7 +511,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                         handleApplyTextColor(c.color);
                       }}
                       style={{ backgroundColor: c.color === "inherit" ? "#94a3b8" : c.color }}
-                      className="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 hover:scale-125 transition-transform cursor-pointer"
+                      className="w-20px h-20px rounded-full border border-slate-300 dark:border-slate-600 hover:scale-125 transition-transform cursor-pointer"
                       title={c.name}
                     />
                   ))}
@@ -526,13 +526,13 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                   setShowHighlightPicker(!showHighlightPicker);
                   setShowColorPicker(false);
                 }}
-                className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer flex items-center gap-0.5"
+                className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer flex items-center gap-2px"
                 title="Text Highlight Color"
               >
-                <Highlighter className="w-3.5 h-3.5 text-amber-500" />
+                <Highlighter className="w-14px h-14px text-amber-500" />
               </button>
               {showHighlightPicker && (
-                <div className="absolute top-full left-0 mt-1 z-30 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl flex gap-1 w-44 animate-fadeIn">
+                <div className="absolute top-full left-0px mt-4px z-30 p-8px bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl flex gap-4px w-176px animate-fadeIn">
                   {HIGHLIGHT_COLORS.map((c) => (
                     <button
                       key={c.name}
@@ -542,7 +542,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                         handleApplyHighlight(c.color);
                       }}
                       style={{ backgroundColor: c.color === "transparent" ? "#ffffff" : c.color }}
-                      className="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 hover:scale-125 transition-transform cursor-pointer"
+                      className="w-20px h-20px rounded-full border border-slate-300 dark:border-slate-600 hover:scale-125 transition-transform cursor-pointer"
                       title={c.name}
                     />
                   ))}
@@ -552,7 +552,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
           </div>
 
           {/* Paragraph Alignment */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
@@ -562,7 +562,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.alignLeft)}
               title="Align Left (Ctrl+L)"
             >
-              <AlignLeft className="w-3.5 h-3.5" />
+              <AlignLeft className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -573,7 +573,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.alignCenter)}
               title="Align Center (Ctrl+E)"
             >
-              <AlignCenter className="w-3.5 h-3.5" />
+              <AlignCenter className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -584,7 +584,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.alignRight)}
               title="Align Right (Ctrl+R)"
             >
-              <AlignRight className="w-3.5 h-3.5" />
+              <AlignRight className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -595,12 +595,12 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.alignJustify)}
               title="Justify (Ctrl+J)"
             >
-              <AlignJustify className="w-3.5 h-3.5" />
+              <AlignJustify className="w-14px h-14px" />
             </button>
           </div>
 
           {/* Lists & Indentation */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
@@ -610,7 +610,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.bullet)}
               title="Bullet List (• item)"
             >
-              <List className="w-3.5 h-3.5" />
+              <List className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -621,7 +621,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.numbered)}
               title="Numbered List (1. item)"
             >
-              <ListOrdered className="w-3.5 h-3.5" />
+              <ListOrdered className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -629,10 +629,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 handleInsertChecklist();
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Insert Checklist Item (✅)"
             >
-              <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
+              <CheckSquare className="w-14px h-14px text-emerald-500" />
             </button>
             <button
               type="button"
@@ -640,10 +640,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 exec("outdent");
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Decrease Indent (Shift+Tab)"
             >
-              <Outdent className="w-3.5 h-3.5" />
+              <Outdent className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -651,15 +651,15 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 exec("indent");
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Increase Indent (Tab)"
             >
-              <Indent className="w-3.5 h-3.5" />
+              <Indent className="w-14px h-14px" />
             </button>
           </div>
 
           {/* Blockquote, Divider, Link */}
-          <div className="flex items-center gap-0.5 pr-1 border-r border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-2px pr-4px border-r border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onMouseDown={(e) => {
@@ -669,7 +669,7 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
               className={getBtnClass(activeStates.blockquote)}
               title="Quote / Callout Block"
             >
-              <Quote className="w-3.5 h-3.5" />
+              <Quote className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -677,10 +677,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 exec("insertHorizontalRule");
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Horizontal Divider Line"
             >
-              <Minus className="w-3.5 h-3.5" />
+              <Minus className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -688,10 +688,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 handleInsertLink();
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Insert Link"
             >
-              <LinkIcon className="w-3.5 h-3.5" />
+              <LinkIcon className="w-14px h-14px" />
             </button>
             <button
               type="button"
@@ -699,10 +699,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 handleUnlink();
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-6px hover:bg-slate-200 dark:hover:bg-slate-750 rounded-md text-slate-700 dark:text-slate-200 cursor-pointer"
               title="Remove Link"
             >
-              <Unlink className="w-3.5 h-3.5" />
+              <Unlink className="w-14px h-14px" />
             </button>
           </div>
 
@@ -714,10 +714,10 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
                 e.preventDefault();
                 handleClearFormatting();
               }}
-              className="px-2.5 py-1 hover:bg-amber-100 dark:hover:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-md text-xs font-semibold flex items-center gap-1 border border-amber-200 dark:border-amber-900/60 cursor-pointer transition-colors"
+              className="px-10px py-4px hover:bg-amber-100 dark:hover:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-md text-xs font-semibold flex items-center gap-4px border border-amber-200 dark:border-amber-900/60 cursor-pointer transition-colors"
               title="Clear Formatting (Strips headings, bold, styles from selection or entire document)"
             >
-              <Eraser className="w-3.5 h-3.5 text-amber-600" />
+              <Eraser className="w-14px h-14px text-amber-600" />
               <span>Clear Format</span>
             </button>
           </div>
@@ -735,17 +735,17 @@ export const RichWordDocumentEditor: React.FC<RichWordDocumentEditorProps> = ({
           onKeyDown={handleKeyDown}
           style={{ minHeight }}
           data-placeholder={placeholder}
-          className="w-full p-6 text-sm sm:text-[14.5px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none leading-relaxed font-sans prose prose-slate dark:prose-invert max-w-none empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:pointer-events-none [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 dark:[&_h2]:border-slate-800 [&_h3]:text-base [&_h3]:font-bold [&_h3]:mt-3 [&_h3]:mb-1 [&_h4]:text-sm [&_h4]:font-bold [&_h4]:mt-2.5 [&_h4]:mb-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-2 [&_ol]:space-y-1 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:bg-orange-50/50 dark:[&_blockquote]:bg-orange-950/20 [&_blockquote]:p-3 [&_blockquote]:my-2 [&_blockquote]:rounded-r-lg [&_blockquote]:italic [&_hr]:my-4 [&_hr]:border-slate-200 dark:[&_hr]:border-slate-800 [&_a]:text-orange-500 [&_a]:underline"
+          className="w-full p-24px text-sm sm:text-14.5px bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none leading-relaxed font-sans prose prose-slate dark:prose-invert max-w-none empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400 empty:before:pointer-events-none [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-16px [&_h2]:mb-8px [&_h2]:pb-4px [&_h2]:border-b [&_h2]:border-slate-100 dark:[&_h2]:border-slate-800 [&_h3]:text-base [&_h3]:font-bold [&_h3]:mt-12px [&_h3]:mb-4px [&_h4]:text-sm [&_h4]:font-bold [&_h4]:mt-10px [&_h4]:mb-4px [&_ul]:list-disc [&_ul]:pl-20px [&_ul]:my-8px [&_ul]:space-y-4px [&_ol]:list-decimal [&_ol]:pl-20px [&_ol]:my-8px [&_ol]:space-y-4px [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:bg-orange-50/50 dark:[&_blockquote]:bg-orange-950/20 [&_blockquote]:p-12px [&_blockquote]:my-8px [&_blockquote]:rounded-r-lg [&_blockquote]:italic [&_hr]:my-16px [&_hr]:border-slate-200 dark:[&_hr]:border-slate-800 [&_a]:text-orange-500 [&_a]:underline"
         />
 
         {/* Word Document Status Bar */}
-        <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-850 border-t border-slate-200 dark:border-slate-750 flex items-center justify-between text-[11px] text-slate-500">
-          <div className="flex items-center gap-3">
+        <div className="px-14px py-8px bg-slate-50 dark:bg-slate-850 border-t border-slate-200 dark:border-slate-750 flex items-center justify-between text-11px text-slate-500">
+          <div className="flex items-center gap-12px">
             <span>{wordCount} words</span>
             <span>·</span>
             <span>{charCount} characters</span>
           </div>
-          <div className="text-[10.5px] text-slate-400">
+          <div className="text-10.5px text-slate-400">
             Word Processor Document Mode · Tab to Indent · Shift+Tab to Outdent
           </div>
         </div>

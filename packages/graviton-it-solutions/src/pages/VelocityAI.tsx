@@ -82,17 +82,17 @@ export default function VelocityAI() {
         id="velocity-hero"
         data-section="velocity-hero"
         data-label="Hero"
-        className="relative pt-32 sm:pt-40 pb-20 bg-gradient-to-br from-[#ffe5d4] via-[#ffd4b8] to-[#ffb892] overflow-hidden"
+        className="relative pt-128px sm:pt-160px pb-80px bg-gradient-to-br from-peach-pale via-apricot-soft to-peach-tint overflow-hidden"
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 relative z-10">
-          <p className="text-sm text-foreground/70 mb-6">Graviton VelocityAI</p>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-medium leading-[0.95] tracking-tight text-foreground max-w-5xl">
+        <div className="max-w-1600px mx-auto px-16px sm:px-24px relative z-10">
+          <p className="text-sm text-foreground/70 mb-24px">Graviton VelocityAI</p>
+          <h1 className="text-5xl sm:text-7xl md:text-8xl font-medium leading-0.95 tracking-tight text-foreground max-w-5xl">
             Beyond Bold Ideas
             <br />
             to <em className="italic font-light">Measurable Impact</em>
           </h1>
         </div>
-        <div className="absolute right-0 top-0 w-1/2 h-full opacity-40 pointer-events-none bg-[radial-gradient(circle_at_70%_30%,#ff5a1f_0%,transparent_60%)]" />
+        <div className="absolute right-0px top-0px w-1/2 h-full opacity-40 pointer-events-none bg-[radial-gradient(circle_at_70%_30%,#ff5a1f_0%,transparent_60%)]" />
       </section>
 
       {/* INTRO */}
@@ -100,10 +100,10 @@ export default function VelocityAI() {
         id="velocity-intro"
         data-section="velocity-intro"
         data-label="Overview"
-        className="py-20 sm:py-24 bg-background"
+        className="py-80px sm:py-96px bg-background"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-foreground/60 mb-8">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px">
+          <p className="text-xs uppercase tracking-0.25em text-foreground/60 mb-32px">
             Reimagining business with VelocityAI
           </p>
           <p className="text-2xl sm:text-3xl md:text-4xl text-foreground leading-tight max-w-5xl tracking-tight">
@@ -121,22 +121,22 @@ export default function VelocityAI() {
         id="velocity-capabilities"
         data-section="velocity-capabilities"
         data-label="Capabilities"
-        className="py-16 bg-muted/40"
+        className="py-64px bg-muted/40"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px grid grid-cols-1 md:grid-cols-3 gap-24px">
           {CAPABILITIES.map((c) => (
             <div
               key={c.title}
-              className="bg-background rounded-2xl p-8 border border-border/60 hover:border-primary/40 transition-colors"
+              className="bg-background rounded-2xl p-32px border border-border/60 hover:border-primary/40 transition-colors"
             >
-              <p className="text-xs uppercase tracking-[0.2em] text-foreground/50 mb-4">{c.tag}</p>
-              <h3 className="text-xl font-medium text-foreground mb-3">{c.title}</h3>
-              <p className="text-sm text-foreground/70 leading-relaxed mb-5">{c.desc}</p>
+              <p className="text-xs uppercase tracking-0.2em text-foreground/50 mb-16px">{c.tag}</p>
+              <h3 className="text-xl font-medium text-foreground mb-12px">{c.title}</h3>
+              <p className="text-sm text-foreground/70 leading-relaxed mb-20px">{c.desc}</p>
               <a
                 href="#"
-                className="text-sm text-primary inline-flex items-center gap-1 font-medium"
+                className="text-sm text-primary inline-flex items-center gap-4px font-medium"
               >
-                Learn more <ArrowRight className="w-3.5 h-3.5" />
+                Learn more <ArrowRight className="w-14px h-14px" />
               </a>
             </div>
           ))}
@@ -148,16 +148,16 @@ export default function VelocityAI() {
         id="velocity-metrics"
         data-section="velocity-metrics"
         data-label="Impact"
-        className="py-20 bg-background"
+        className="py-80px bg-background"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <p className="text-sm text-foreground/60 mb-10">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px">
+          <p className="text-sm text-foreground/60 mb-40px">
             <span className="text-primary font-medium">VelocityAI</span> can deliver
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-border/60 pt-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-32px border-t border-border/60 pt-40px">
             {METRICS.map((m) => (
               <div key={m.label}>
-                <p className="text-5xl sm:text-6xl font-medium text-primary mb-3 tracking-tight">
+                <p className="text-5xl sm:text-6xl font-medium text-primary mb-12px tracking-tight">
                   {m.value}
                 </p>
                 <p className="text-sm text-foreground/70 max-w-240px">{m.label}</p>
@@ -172,29 +172,29 @@ export default function VelocityAI() {
         id="velocity-stories"
         data-section="velocity-stories"
         data-label="Stories"
-        className="py-16 bg-muted/40"
+        className="py-64px bg-muted/40"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <p className="text-sm text-foreground/60 mb-8">Stories</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px">
+          <p className="text-sm text-foreground/60 mb-32px">Stories</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-24px">
             {STORIES.map((s) => (
               <article
                 key={s.title}
                 className="bg-background rounded-2xl overflow-hidden group cursor-pointer"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-4/3 overflow-hidden">
                   <img
                     src={s.img}
                     alt={s.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-medium text-foreground mb-3 group-hover:text-primary transition-colors">
+                <div className="p-20px">
+                  <h3 className="text-lg font-medium text-foreground mb-12px group-hover:text-primary transition-colors">
                     {s.title}
                   </h3>
-                  <a href="#" className="text-sm text-primary inline-flex items-center gap-1">
-                    Learn more <ArrowRight className="w-3.5 h-3.5" />
+                  <a href="#" className="text-sm text-primary inline-flex items-center gap-4px">
+                    Learn more <ArrowRight className="w-14px h-14px" />
                   </a>
                 </div>
               </article>
@@ -208,22 +208,22 @@ export default function VelocityAI() {
         id="velocity-banner"
         data-section="velocity-banner"
         data-label="Concept"
-        className="relative py-32 bg-gradient-to-br from-[#ffd4b8] to-[#ff8855] overflow-hidden"
+        className="relative py-128px bg-gradient-to-br from-apricot-soft to-coral-orange overflow-hidden"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative z-10">
-          <p className="text-sm text-foreground/70 mb-4">From Concept</p>
-          <h2 className="text-5xl sm:text-7xl md:text-8xl font-medium text-foreground leading-[0.95] tracking-tight">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px relative z-10">
+          <p className="text-sm text-foreground/70 mb-16px">From Concept</p>
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-medium text-foreground leading-0.95 tracking-tight">
             Let's turn ideas
             <br />
             into impact, <em className="italic font-light text-primary">together.</em>
           </h2>
           <a
             href="/contact"
-            className="mt-10 inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full font-medium hover:scale-105 transition-transform"
+            className="mt-40px inline-flex items-center gap-12px bg-primary text-primary-foreground px-28px py-16px rounded-full font-medium hover:scale-105 transition-transform"
           >
             Get in touch
-            <span className="w-8 h-8 rounded-full bg-background flex items-center justify-center">
-              <ArrowRight className="w-4 h-4 text-foreground" />
+            <span className="w-32px h-32px rounded-full bg-background flex items-center justify-center">
+              <ArrowRight className="w-16px h-16px text-foreground" />
             </span>
           </a>
         </div>
@@ -234,27 +234,27 @@ export default function VelocityAI() {
         id="velocity-industries"
         data-section="velocity-industries"
         data-label="Industries"
-        className="py-20 bg-background"
+        className="py-80px bg-background"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-2 gap-48px items-center">
           <div>
-            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-6">
+            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-24px">
               Industries Transformed.
               <br />
               <span className="text-primary italic font-light">Impact Delivered.</span>
             </h2>
-            <p className="text-foreground/70 leading-relaxed mb-6">
+            <p className="text-foreground/70 leading-relaxed mb-24px">
               Reimagining industries with intelligent automation and human-centered AI experiences
               across financial services, healthcare, retail, manufacturing, and technology.
             </p>
-            <ul className="space-y-2 text-sm text-foreground/80">
+            <ul className="space-y-8px text-sm text-foreground/80">
               <li>• Financial services</li>
               <li>• Healthcare & life sciences</li>
               <li>• Retail & consumer</li>
               <li>• Technology & SaaS</li>
             </ul>
           </div>
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden">
+          <div className="aspect-4/3 rounded-2xl overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&auto=format&fit=crop"
               alt="Industries transformed"
@@ -269,10 +269,10 @@ export default function VelocityAI() {
         id="velocity-progress"
         data-section="velocity-progress"
         data-label="Process"
-        className="py-20 bg-muted/30"
+        className="py-80px bg-muted/30"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden order-2 lg:order-1">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-2 gap-48px items-center">
+          <div className="aspect-4/3 rounded-2xl overflow-hidden order-2 lg:order-1">
             <img
               src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80&auto=format&fit=crop"
               alt="Iterative progress"
@@ -280,12 +280,12 @@ export default function VelocityAI() {
             />
           </div>
           <div className="order-1 lg:order-2">
-            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-2">
+            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-8px">
               <span className="text-primary">Iterative Progress.</span>
               <br />
               <span className="text-primary">Real Impact.</span>
             </h2>
-            <p className="text-2xl sm:text-3xl text-foreground mb-6 mt-4">
+            <p className="text-2xl sm:text-3xl text-foreground mb-24px mt-16px">
               Your Enterprise AI Journey with Impact IQ.
             </p>
             <p className="text-foreground/70 leading-relaxed">
@@ -301,11 +301,11 @@ export default function VelocityAI() {
         id="velocity-outcomes"
         data-section="velocity-outcomes"
         data-label="Outcomes"
-        className="py-20 bg-background"
+        className="py-80px bg-background"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-2 gap-48px items-center">
           <div>
-            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-6">
+            <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight mb-24px">
               <span className="text-primary">Outcomes, not Features.</span>
               <br />
               Modern Product Practices approach helps deliver what's important to the business,
@@ -316,7 +316,7 @@ export default function VelocityAI() {
               release compounds into a measurable business outcome.
             </p>
           </div>
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden">
+          <div className="aspect-4/3 rounded-2xl overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80&auto=format&fit=crop"
               alt="Modern product practices"
@@ -331,10 +331,10 @@ export default function VelocityAI() {
         id="velocity-platform"
         data-section="velocity-platform"
         data-label="Platform"
-        className="py-20 bg-muted/30"
+        className="py-80px bg-muted/30"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-10">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-48px mb-40px">
             <h2 className="text-4xl sm:text-5xl font-medium text-foreground leading-tight tracking-tight">
               The Platform that Powers our <span className="text-primary">Enterprise-Grade AI</span>
             </h2>
@@ -343,7 +343,7 @@ export default function VelocityAI() {
               each new use case ships in weeks, not quarters.
             </p>
           </div>
-          <div className="aspect-[16/7] rounded-2xl overflow-hidden">
+          <div className="aspect-16/7 rounded-2xl overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=1600&q=80&auto=format&fit=crop"
               alt="Enterprise AI platform"
@@ -358,9 +358,9 @@ export default function VelocityAI() {
         id="velocity-faq"
         data-section="velocity-faq"
         data-label="FAQ"
-        className="py-20 bg-background"
+        className="py-80px bg-background"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="max-w-1400px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-3 gap-48px">
           <div>
             <h2 className="text-3xl sm:text-4xl font-medium text-foreground leading-tight tracking-tight">
               Your questions about <span className="text-primary">VelocityAI</span> – Answered
@@ -388,21 +388,21 @@ export default function VelocityAI() {
         id="velocity-get-started"
         data-section="velocity-get-started"
         data-label="Get Started"
-        className="bg-[#3f4b6b] py-20 sm:py-28"
+        className="bg-midnight-slate py-80px sm:py-112px"
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <h2 className="text-5xl sm:text-7xl md:text-8xl font-medium text-white leading-[0.95] tracking-tight">
+        <div className="max-w-1600px mx-auto px-16px sm:px-24px grid grid-cols-1 lg:grid-cols-2 gap-40px items-center">
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-medium text-white leading-0.95 tracking-tight">
             Get moving with Graviton{" "}
             <span className="text-primary italic font-light">VelocityAI</span>
           </h2>
           <div className="flex lg:justify-end">
             <a
               href="/contact"
-              className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium hover:scale-105 transition-transform"
+              className="inline-flex items-center gap-12px bg-primary text-primary-foreground px-32px py-16px rounded-full font-medium hover:scale-105 transition-transform"
             >
               Get in touch
-              <span className="w-8 h-8 rounded-full bg-background flex items-center justify-center">
-                <ArrowRight className="w-4 h-4 text-foreground" />
+              <span className="w-32px h-32px rounded-full bg-background flex items-center justify-center">
+                <ArrowRight className="w-16px h-16px text-foreground" />
               </span>
             </a>
           </div>

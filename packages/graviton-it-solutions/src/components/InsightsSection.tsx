@@ -34,35 +34,40 @@ const insights = [
 
 export default function InsightsSection() {
   return (
-    <section id="insights" data-section="insights" data-label="Insights" className="py-16 sm:py-20">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between mb-8 sm:mb-10 gap-4">
+    <section
+      id="insights"
+      data-section="insights"
+      data-label="Insights"
+      className="py-64px sm:py-80px"
+    >
+      <div className="max-w-1400px mx-auto px-16px sm:px-24px">
+        <div className="flex items-center justify-between mb-32px sm:mb-40px gap-16px">
           <h2 className="text-xl sm:text-2xl font-medium">Featured insights</h2>
           <a
             href="/insights"
-            className="text-sm text-primary flex items-center gap-1 hover:underline whitespace-nowrap"
+            className="text-sm text-primary flex items-center gap-4px hover:underline whitespace-nowrap"
           >
-            View all <ArrowRight className="w-3.5 h-3.5" />
+            View all <ArrowRight className="w-14px h-14px" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16px sm:gap-24px">
           {insights.map((item, i) => (
             <a key={i} href="/insights" className="group">
-              <div className="relative rounded-xl overflow-hidden mb-3">
+              <div className="relative rounded-xl overflow-hidden mb-12px">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-176px sm:h-192px object-cover group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   width={768}
                   height={512}
                 />
-                <span className="absolute top-3 left-3 bg-primary-foreground/90 text-foreground text-xs px-2 py-1 rounded">
+                <span className="absolute top-12px left-12px bg-primary-foreground/90 text-foreground text-xs px-8px py-4px rounded">
                   {item.tag}
                 </span>
               </div>
-              <p className="text-xs text-primary mb-1">{item.author}</p>
+              <p className="text-xs text-primary mb-4px">{item.author}</p>
               <h3 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                 {item.title}
               </h3>

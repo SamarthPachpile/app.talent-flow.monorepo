@@ -79,13 +79,13 @@ export default function ServicesSection() {
       id="services"
       data-section="services"
       data-label="Services"
-      className="w-screen min-h-screen bg-anti-flash-white py-12 sm:py-16 overflow-hidden"
+      className="w-screen min-h-screen bg-anti-flash-white py-48px sm:py-64px overflow-hidden"
     >
       {/* Header */}
-      <div className="max-w-1800px mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-14">
+      <div className="max-w-1800px mx-auto px-24px sm:px-40px lg:px-64px">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-40px items-start mb-56px">
           <div>
-            <p className="text-deep-slate-blue text-lg sm:text-2xl mb-6 tracking-neg-1px">
+            <p className="text-deep-slate-blue text-lg sm:text-2xl mb-24px tracking-neg-1px">
               Our HR CRM Capabilities
             </p>
 
@@ -94,7 +94,7 @@ export default function ServicesSection() {
             </h2>
           </div>
 
-          <div className="lg:pt-10 lg:pl-10">
+          <div className="lg:pt-40px lg:pl-40px">
             <p className="text-deep-slate-blue text-lg sm:text-xl max-w-700px">
               Unify candidate applications, smart candidature verification, and employee lifecycle
               management in one high-performance enterprise portal platform.
@@ -110,7 +110,7 @@ export default function ServicesSection() {
         onMouseLeave={resetSpeed}
         className="relative overflow-hidden cursor-ew-resize select-none w-full"
       >
-        <motion.div ref={contentRef} style={{ x }} className="flex gap-6 w-max">
+        <motion.div ref={contentRef} style={{ x }} className="flex gap-24px w-max">
           {[...services, ...services, ...services].map((service, i) => (
             <motion.div
               key={i}
@@ -125,14 +125,14 @@ export default function ServicesSection() {
                   {service.subtitle}
                 </h3>
 
-                <p className="mt-8 text-deep-slate-blue group-hover:text-white/90 transition-colors duration-300 text-18px max-w-300px">
+                <p className="mt-32px text-deep-slate-blue group-hover:text-white/90 transition-colors duration-300 text-18px max-w-300px">
                   {service.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-graviton-dark group-hover:text-white transition-colors duration-300 text-20px">
+              <div className="flex items-center gap-16px text-graviton-dark group-hover:text-white transition-colors duration-300 text-20px">
                 Learn More
-                <ArrowRight className="w-8 h-8 text-graviton-orange group-hover:text-white transition-all duration-300 group-hover:translate-x-2" />
+                <ArrowRight className="w-32px h-32px text-graviton-orange group-hover:text-white transition-all duration-300 group-hover:translate-x-8px" />
               </div>
             </motion.div>
           ))}

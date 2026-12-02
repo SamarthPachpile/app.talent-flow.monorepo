@@ -32,23 +32,23 @@ export const MyApplicationRoadmapView: React.FC<MyApplicationRoadmapViewProps> =
   const progressPercent = Math.round((completedStages / portalState.stages.length) * 100);
 
   return (
-    <div className="space-y-3.5 animate-fadeIn">
+    <div className="space-y-14px animate-fadeIn">
       {/* Onboarding Progress Summary Banner */}
-      <div className="bg-white dark:bg-slate-850 rounded-md border border-slate-200/90 dark:border-slate-800 shadow-2xs p-3.5 sm:p-4">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00c0ef]">
+      <div className="bg-white dark:bg-slate-850 rounded-md border border-slate-200/90 dark:border-slate-800 shadow-2xs p-14px sm:p-16px">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-12px">
+          <div className="space-y-2px">
+            <div className="flex items-center gap-6px">
+              <span className="text-10.5px font-bold uppercase tracking-wider text-sky-cyan">
                 Candidate Onboarding Pipeline
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+              <span className="px-6px py-2px rounded text-9.5px font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                 {completedStages} of {portalState.stages.length} Stages Completed
               </span>
             </div>
             <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
               {portalState.candidate.roleTitle}
             </h2>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-11px text-slate-500">
               {company?.name || portalState.candidate.companyName} • Target Start Date:{" "}
               <strong className="text-slate-700 dark:text-slate-300">
                 {portalState.candidate.targetStartDate}
@@ -56,14 +56,14 @@ export const MyApplicationRoadmapView: React.FC<MyApplicationRoadmapViewProps> =
             </p>
           </div>
 
-          <div className="w-full md:w-44 space-y-1 shrink-0">
-            <div className="flex justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+          <div className="w-full md:w-176px space-y-4px shrink-0">
+            <div className="flex justify-between text-11px font-semibold text-slate-700 dark:text-slate-300">
               <span>Overall Progress</span>
               <span>{progressPercent}%</span>
             </div>
-            <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div className="h-6px w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#00c0ef] to-emerald-500 rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-sky-cyan to-emerald-500 rounded-full transition-all duration-500"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -72,7 +72,7 @@ export const MyApplicationRoadmapView: React.FC<MyApplicationRoadmapViewProps> =
       </div>
 
       {/* 7-Stage Roadmap Stepper */}
-      <div className="bg-white dark:bg-slate-850 rounded-md border border-slate-200/90 dark:border-slate-800 shadow-2xs p-3.5 sm:p-4">
+      <div className="bg-white dark:bg-slate-850 rounded-md border border-slate-200/90 dark:border-slate-800 shadow-2xs p-14px sm:p-16px">
         <StageStepper
           stages={portalState.stages}
           activeStageId={activeStageId}
@@ -81,7 +81,7 @@ export const MyApplicationRoadmapView: React.FC<MyApplicationRoadmapViewProps> =
       </div>
 
       {/* Active Stage View Body */}
-      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-md p-3.5 sm:p-4 shadow-2xs">
+      <div className="bg-white dark:bg-slate-850 border border-slate-200/90 dark:border-slate-800 rounded-md p-14px sm:p-16px shadow-2xs">
         {activeStageId === "application" && (
           <ApplicationStageView
             application={portalState.application}

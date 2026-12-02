@@ -58,23 +58,23 @@ export default function CareersIntro() {
       id="intro"
       data-section="intro"
       data-label="Life at Graviton"
-      className="bg-[#f3efea] py-24 overflow-hidden"
+      className="bg-warm-sand py-96px overflow-hidden"
     >
-      <div className="max-w-[1400px] mx-auto px-6">
+      <div className="max-w-1400px mx-auto px-24px">
         {/* Top text */}
         <motion.p
           style={{
             opacity: topOpacity,
             y: topY,
           }}
-          className="text-sm text-gray-600 max-w-md mb-10 leading-relaxed"
+          className="text-sm text-gray-600 max-w-md mb-40px leading-relaxed"
         >
           Graviton is an enterprise HR CRM and workforce software partner helping companies build
           exceptional hiring and employment journeys.
         </motion.p>
 
         {/* Animated heading */}
-        <h2 className="text-4xl sm:text-5xl md:text-6xl leading-tight text-[#484f6b] max-w-7xl flex flex-wrap gap-x-3">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl leading-tight text-muted-indigo max-w-7xl flex flex-wrap gap-x-12px">
           {words.map((word, index) => (
             <WordSpan
               key={index}
@@ -92,17 +92,17 @@ export default function CareersIntro() {
             opacity: bottomOpacity,
             y: bottomY,
           }}
-          className="mt-12 flex justify-end"
+          className="mt-48px flex justify-end"
         >
           <div className="max-w-md text-gray-600 text-base leading-relaxed">
-            <p className="mb-6">
+            <p className="mb-24px">
               Since 2018, we've been building scalable HR portals and candidate experiences that
               power thousands of workplaces worldwide.
             </p>
 
-            <button className="flex items-center gap-2 text-black font-medium group">
+            <button className="flex items-center gap-8px text-black font-medium group">
               Learn more about what sets us apart
-              <span className="text-orange-500 group-hover:translate-x-1 transition">→</span>
+              <span className="text-orange-500 group-hover:translate-x-4px transition">→</span>
             </button>
           </div>
         </motion.div>

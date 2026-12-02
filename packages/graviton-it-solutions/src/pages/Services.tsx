@@ -50,29 +50,29 @@ export default function Services() {
         id="services"
         data-section="services"
         data-label="Our Services"
-        className="pt-32 sm:pt-40 pb-16 sm:pb-20 max-w-[1400px] mx-auto px-4 sm:px-6"
+        className="pt-128px sm:pt-160px pb-64px sm:pb-80px max-w-1400px mx-auto px-16px sm:px-24px"
       >
-        <p className="text-10px sm:text-xs uppercase tracking-[0.3em] text-primary mb-3">
+        <p className="text-10px sm:text-xs uppercase tracking-0.3em text-primary mb-12px">
           Software & Services
         </p>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-24px">
           HR CRM & Workforce Solutions
         </h1>
-        <p className="text-muted-foreground max-w-xl mb-12">
+        <p className="text-muted-foreground max-w-xl mb-48px">
           A complete enterprise suite for candidate application management, smart candidature
           verification, employee lifecycle HRMS, and real-time portal operations.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16px sm:gap-24px">
           {services.map((s) => (
             <div
               key={s.title}
-              className="group border border-border rounded-xl p-5 sm:p-6 hover:bg-[#ff5a1f] hover:border-[#ff5a1f] hover:shadow-md transition-colors duration-300 cursor-pointer"
+              className="group border border-border rounded-xl p-20px sm:p-24px hover:bg-graviton-orange hover:border-graviton-orange hover:shadow-md transition-colors duration-300 cursor-pointer"
             >
-              <div className="w-8 h-8 rounded bg-primary/10 group-hover:bg-white/20 mb-4 flex items-center justify-center transition-colors">
-                <div className="w-3 h-3 rounded-sm bg-primary group-hover:bg-white transition-colors" />
+              <div className="w-32px h-32px rounded bg-primary/10 group-hover:bg-white/20 mb-16px flex items-center justify-center transition-colors">
+                <div className="w-12px h-12px rounded-sm bg-primary group-hover:bg-white transition-colors" />
               </div>
-              <h3 className="text-base sm:text-lg font-semibold mb-2 group-hover:text-white transition-colors">
+              <h3 className="text-base sm:text-lg font-semibold mb-8px group-hover:text-white transition-colors">
                 {s.title}
               </h3>
               <p className="text-sm text-muted-foreground group-hover:text-white/90 transition-colors">

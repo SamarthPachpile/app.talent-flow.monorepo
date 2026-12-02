@@ -16,14 +16,14 @@ export function AutomationSettings() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl font-sans">
+    <div className="space-y-24px max-w-4xl font-sans">
       <SettingsCard
         icon={Zap}
         title="CRM Automation Rules & Trigger Engine"
         description="Automate 28 micro-stage transitions, calendar invites, and candidate email notifications."
       >
-        <div className="space-y-4 text-xs">
-          <div className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-surface">
+        <div className="space-y-16px text-xs">
+          <div className="flex items-center justify-between p-14px rounded-lg border border-border bg-surface">
             <div>
               <p className="font-semibold text-foreground">Auto-Send Google Calendar Invites</p>
               <p className="text-11px text-muted-foreground">
@@ -33,7 +33,7 @@ export function AutomationSettings() {
             <Switch checked={autoInvites} onCheckedChange={setAutoInvites} />
           </div>
 
-          <div className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-surface">
+          <div className="flex items-center justify-between p-14px rounded-lg border border-border bg-surface">
             <div>
               <p className="font-semibold text-foreground">Interview Reminder Ping Engine</p>
               <p className="text-11px text-muted-foreground">
@@ -43,7 +43,7 @@ export function AutomationSettings() {
             <Switch checked={reminderEngine} onCheckedChange={setReminderEngine} />
           </div>
 
-          <div className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-surface">
+          <div className="flex items-center justify-between p-14px rounded-lg border border-border bg-surface">
             <div>
               <p className="font-semibold text-foreground">Duplicate Candidate Detector</p>
               <p className="text-11px text-muted-foreground">
@@ -53,7 +53,7 @@ export function AutomationSettings() {
             <Switch checked={duplicateCheck} onCheckedChange={setDuplicateCheck} />
           </div>
 
-          <div className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-surface">
+          <div className="flex items-center justify-between p-14px rounded-lg border border-border bg-surface">
             <div>
               <p className="font-semibold text-foreground">Stage Transition Email Notifications</p>
               <p className="text-11px text-muted-foreground">
@@ -63,12 +63,12 @@ export function AutomationSettings() {
             <Switch checked={autoEmailNotify} onCheckedChange={setAutoEmailNotify} />
           </div>
 
-          <div className="pt-4 flex justify-end">
+          <div className="pt-16px flex justify-end">
             <Button
               onClick={handleSave}
-              className="bg-ember hover:bg-ember/90 text-ember-foreground text-xs gap-1.5"
+              className="bg-ember hover:bg-ember/90 text-ember-foreground text-xs gap-6px"
             >
-              <CheckCircle2 className="size-3.5" /> Save Automation Settings
+              <CheckCircle2 className="size-14px" /> Save Automation Settings
             </Button>
           </div>
         </div>

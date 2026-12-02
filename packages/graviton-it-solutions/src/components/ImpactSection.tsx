@@ -198,8 +198,8 @@ function ActiveDescription({ slot, text, direction, dark, smoothIndex }: ActiveD
         y: { duration: 0.14, ease: "easeOut" },
       }}
       style={{ opacity, y }}
-      className={`absolute inset-x-0 top-0 text-base sm:text-lg xl:text-2xl leading-snug transition-colors duration-500 ${
-        dark ? "text-white" : "text-[#111625]"
+      className={`absolute inset-x-0px top-0px text-base sm:text-lg xl:text-2xl leading-snug transition-colors duration-500 ${
+        dark ? "text-white" : "text-graviton-dark"
       }`}
     >
       {text}
@@ -253,11 +253,11 @@ function TimelineDot({
       tabIndex={isSelectable ? 0 : -1}
       aria-label={`Jump to ${item.time} ${item.suffix}`}
       style={{ left, top, x: "-50%", y: "-50%", scale, opacity }}
-      className={`absolute w-[30px] h-[30px] rounded-full bg-[#ff5a1f] transition-shadow duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#ff5a1f]/40 ${
+      className={`absolute w-30px h-30px rounded-full bg-graviton-orange transition-shadow duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-graviton-orange/40 ${
         isActive
-          ? "shadow-[0_0_0_6px_rgba(255,90,31,0.18)] z-20"
+          ? "shadow-dot-active z-20"
           : isSelectable
-            ? "hover:shadow-[0_0_0_5px_rgba(255,90,31,0.22)] cursor-pointer z-10"
+            ? "hover:shadow-dot-hover cursor-pointer z-10"
             : "pointer-events-none z-0"
       }`}
     />
@@ -303,14 +303,14 @@ function TimelineTimeItem({
         onClick={() => isSelectable && onSelect(slot)}
         tabIndex={isSelectable ? 0 : -1}
         aria-label={`Select ${item.time} ${item.suffix}`}
-        className={`relative inline-block text-[3.25rem] sm:text-[4.25rem] lg:text-[5.5rem] xl:text-[6rem] leading-none tracking-[-0.05em] transition-colors duration-500 focus:outline-none ${
+        className={`relative inline-block text-3.25rem sm:text-4.25rem lg:text-5.5rem xl:text-6rem leading-none tracking-neg-0.05em transition-colors duration-500 focus:outline-none ${
           isActive
             ? dark
               ? "text-white"
-              : "text-[#111625]"
+              : "text-graviton-dark"
             : dark
               ? "text-white/55 hover:text-white/80 cursor-pointer"
-              : "text-[#7d8399] hover:text-[#4a5568] cursor-pointer"
+              : "text-steel-grey hover:text-slate-muted cursor-pointer"
         }`}
       >
         {item.time}
@@ -319,7 +319,7 @@ function TimelineTimeItem({
             initial={false}
             animate={{ opacity: isActive ? 0.55 : 0 }}
             transition={{ duration: 0.25 }}
-            className="absolute left-full bottom-[0.12em] ml-1.5 text-[1.1rem] sm:text-[1.4rem] lg:text-[1.85rem] tracking-wide font-normal pointer-events-none"
+            className="absolute left-full bottom-0.12em ml-6px text-1.1rem sm:text-1.4rem lg:text-1.85rem tracking-wide font-normal pointer-events-none"
           >
             {item.suffix}
           </motion.span>
@@ -411,7 +411,7 @@ export default function ImpactSection() {
     };
   });
 
-  const headingTone = dark ? "text-white" : "text-[#111625]";
+  const headingTone = dark ? "text-white" : "text-graviton-dark";
 
   return (
     <motion.section
@@ -422,20 +422,20 @@ export default function ImpactSection() {
       transition={{ duration: 0.6 }}
       className="w-screen min-h-screen flex items-center justify-center overflow-hidden"
     >
-      <div className="w-full pt-20 pb-16 sm:pt-24 sm:pb-8 relative">
+      <div className="w-full pt-80px pb-64px sm:pt-96px sm:pb-32px relative">
         {/* HEADER SECTION */}
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6">
-          <div className="max-w-[1060px] mb-4 sm:mb-6 lg:mb-8 px-2 sm:px-6 lg:ml-12">
+        <div className="w-full max-w-1920px mx-auto px-16px sm:px-24px">
+          <div className="max-w-1060px mb-16px sm:mb-24px lg:mb-32px px-8px sm:px-24px lg:ml-48px">
             <h1
-              className={`text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[4rem] leading-[1.1] tracking-[-0.02em] transition-colors duration-500 ${headingTone}`}
+              className={`text-2rem sm:text-2.75rem lg:text-3.25rem xl:text-4rem leading-1.1 tracking-neg-0.02em transition-colors duration-500 ${headingTone}`}
             >
               Empowering every moment of <br className="hidden sm:inline" />
               the workforce lifecycle
             </h1>
 
             <p
-              className={`mt-3 sm:mt-4 text-base sm:text-lg xl:text-xl leading-snug max-w-[780px] transition-colors duration-500 ${
-                dark ? "text-white/70" : "text-[#4a5568]"
+              className={`mt-12px sm:mt-16px text-base sm:text-lg xl:text-xl leading-snug max-w-780px transition-colors duration-500 ${
+                dark ? "text-white/70" : "text-slate-muted"
               }`}
             >
               From first candidate application to tenured employee milestones, our HR CRM powers
@@ -445,7 +445,7 @@ export default function ImpactSection() {
         </div>
 
         {/* TIMELINE STAGE (TIME LABELS + DESCRIPTION + CURVE + DOTS) */}
-        <div className="relative z-10 w-full h-[370px] sm:h-[410px] lg:h-[430px] overflow-hidden select-none">
+        <div className="relative z-10 w-full h-370px sm:h-410px lg:h-430px overflow-hidden select-none">
           {slotItems.map((entry) => (
             <TimelineTimeItem
               key={entry.slot}
@@ -458,7 +458,7 @@ export default function ImpactSection() {
           ))}
 
           {/* CENTER DESCRIPTION TEXT (pinned cleanly above the curve peak) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-[76px] sm:top-[90px] lg:top-[98px] xl:top-[100px] w-[min(90vw,340px)] xl:w-[400px] text-center pointer-events-none z-20">
+          <div className="absolute left-1/2 -translate-x-1/2 top-76px sm:top-90px lg:top-98px xl:top-100px w-90vw max-w-340px xl:w-400px text-center pointer-events-none z-20">
             <AnimatePresence initial={false} custom={direction}>
               <ActiveDescription
                 key={virtualIndex}
@@ -472,7 +472,7 @@ export default function ImpactSection() {
           </div>
 
           {/* CURVE & NAVIGABLE DOTS */}
-          <div className="absolute inset-x-0 bottom-0 h-[240px] sm:h-[275px] lg:h-[290px]">
+          <div className="absolute inset-x-0px bottom-0px h-240px sm:h-275px lg:h-290px">
             <svg
               viewBox="0 0 1600 320"
               className="w-full h-full overflow-visible pointer-events-none"
@@ -500,49 +500,49 @@ export default function ImpactSection() {
         </div>
 
         {/* CONTROLS */}
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6">
-          <div className="relative z-20 mt-2 sm:mt-4 flex items-center justify-center gap-6 sm:gap-11">
+        <div className="w-full max-w-1920px mx-auto px-16px sm:px-24px">
+          <div className="relative z-20 mt-8px sm:mt-16px flex items-center justify-center gap-24px sm:gap-44px">
             <button
               type="button"
               onClick={() => navigateToVirtual(virtualIndex - 1)}
               aria-label="Previous timeline milestone"
               className={`hover:scale-110 transition cursor-pointer ${headingTone}`}
             >
-              <ArrowLeft className="w-9 sm:w-12 h-auto" />
+              <ArrowLeft className="w-36px sm:w-48px h-auto" />
             </button>
 
             <motion.div
               animate={{ backgroundColor: phaseMeta.pillBg }}
               transition={{ duration: 0.5 }}
-              className="relative w-[280px] h-[82px] rounded-full flex items-center justify-between px-3.5 shadow-md scale-90 sm:scale-100"
+              className="relative w-280px h-82px rounded-full flex items-center justify-between px-14px shadow-md scale-90 sm:scale-100"
             >
               {PHASE_BUTTONS.map((btn, pIndex) => (
                 <button
                   type="button"
                   key={btn.label}
                   onClick={() => handlePhaseJump(pIndex as 0 | 1 | 2)}
-                  className="w-14 h-14 rounded-full flex items-center justify-center z-10 focus:outline-none cursor-pointer"
+                  className="w-56px h-56px rounded-full flex items-center justify-center z-10 focus:outline-none cursor-pointer"
                   aria-label={`Jump to ${btn.label}`}
                 >
                   <div
-                    className={`w-4 h-4 rounded-full transition-opacity duration-300 ${
-                      dark ? "bg-white/40" : "bg-[#111625]/30"
+                    className={`w-16px h-16px rounded-full transition-opacity duration-300 ${
+                      dark ? "bg-white/40" : "bg-graviton-dark/30"
                     } ${phaseMeta.phaseIndex === pIndex ? "opacity-0" : "opacity-100"}`}
                   />
                 </button>
               ))}
 
               <motion.div
-                className="absolute top-[13px] w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center z-20 pointer-events-none"
+                className="absolute top-13px w-56px h-56px rounded-full bg-white shadow-lg flex items-center justify-center z-20 pointer-events-none"
                 animate={{ left: PHASE_BUTTONS[phaseMeta.phaseIndex].bubbleLeft }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
               >
                 {dark ? (
-                  <Moon className="w-7 h-7 text-[#111625]" />
+                  <Moon className="w-28px h-28px text-graviton-dark" />
                 ) : (
                   <Sun
-                    className={`w-7 h-7 ${
-                      current.phase === "afternoon" ? "text-amber-600" : "text-[#111625]"
+                    className={`w-28px h-28px ${
+                      current.phase === "afternoon" ? "text-amber-600" : "text-graviton-dark"
                     }`}
                   />
                 )}
@@ -555,7 +555,7 @@ export default function ImpactSection() {
               aria-label="Next timeline milestone"
               className={`hover:scale-110 transition cursor-pointer ${headingTone}`}
             >
-              <ArrowRight className="w-9 sm:w-12 h-auto" />
+              <ArrowRight className="w-36px sm:w-48px h-auto" />
             </button>
           </div>
         </div>

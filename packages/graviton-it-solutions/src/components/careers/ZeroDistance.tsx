@@ -232,23 +232,23 @@ export default function ZeroDistance() {
       id="locations"
       data-section="locations"
       data-label="Locations"
-      className="relative bg-[#f0f1f5] overflow-hidden py-32"
+      className="relative bg-frost-bg overflow-hidden py-128px"
     >
       {/* BIG BACKGROUND TEXT */}
       <h2
-        className="absolute top-10 left-1/2 -translate-x-1/2
+        className="absolute top-40px left-1/2 -translate-x-1/2
         text-120px sm:text-180px md:text-240px
-        font-semibold text-[#2f3a4a] opacity-20 leading-none whitespace-nowrap pointer-events-none"
+        font-semibold text-charcoal-slate opacity-20 leading-none whitespace-nowrap pointer-events-none"
       >
         'zero distance'
       </h2>
 
-      <div className="relative max-w-1400px mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
+      <div className="relative max-w-1400px mx-auto px-24px grid md:grid-cols-2 items-center gap-48px">
         {/* THREE.JS GLOBE */}
         <div className="flex justify-center items-center">
           <div className="relative">
             <div
-              className="absolute inset-0 rounded-full pointer-events-none"
+              className="absolute inset-0px rounded-full pointer-events-none"
               style={{
                 background:
                   "radial-gradient(ellipse 60% 40% at 50% 60%, rgba(0,0,0,0.78) 0%, transparent 70%)",
@@ -270,24 +270,24 @@ export default function ZeroDistance() {
         </div>
 
         {/* RIGHT TEXT */}
-        <div className="mt-10 md:mt-0 md:pl-10 lg:pl-20">
-          <h3 className="text-5xl md:text-7xl font-semibold text-[#2f3a4a] leading-tight">
+        <div className="mt-40px md:mt-0px md:pl-40px lg:pl-80px">
+          <h3 className="text-5xl md:text-7xl font-semibold text-charcoal-slate leading-tight">
             to clients
           </h3>
-          <p className="mt-6 text-gray-600 max-w-md text-lg">
+          <p className="mt-24px text-gray-600 max-w-md text-lg">
             Graviton's footprint offers timezone alignment and geographic proximity to support our{" "}
-            <span className="font-medium text-[#2f3a4a]">"zero distance"</span> to clients
+            <span className="font-medium text-charcoal-slate">"zero distance"</span> to clients
             philosophy.
           </p>
 
           {/* Location chips */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-32px flex flex-wrap gap-8px">
             {LOCATIONS.map(({ label }) => (
               <span
                 key={label}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 border border-orange-200/60 text-sm text-[#2f3a4a]"
+                className="flex items-center gap-6px px-12px py-4px rounded-full bg-white/70 border border-orange-200/60 text-sm text-charcoal-slate"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block" />
+                <span className="w-6px h-6px rounded-full bg-orange-500 inline-block" />
                 {label}
               </span>
             ))}
@@ -296,8 +296,8 @@ export default function ZeroDistance() {
       </div>
 
       {/* CTA */}
-      <div className="absolute bottom-10 left-10">
-        <button className="flex items-center gap-3 bg-orange-500 hover:bg-orange-600 transition-colors text-white px-8 py-3.5 rounded-full font-medium shadow-lg">
+      <div className="absolute bottom-40px left-40px">
+        <button className="flex items-center gap-12px bg-orange-500 hover:bg-orange-600 transition-colors text-white px-32px py-14px rounded-full font-medium shadow-lg">
           See all locations →
         </button>
       </div>

@@ -228,11 +228,11 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="border border-border bg-surface rounded-xl p-6 shadow-xs space-y-6">
+      <header className="border border-border bg-surface rounded-xl p-24px shadow-xs space-y-24px">
         {/* Top Row: Title & Subtitle (Left) + Company Logo (Right) */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-24px">
+          <div className="space-y-4px">
+            <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
               {companyName} · Recruitment Operations
             </p>
             <h1 className="text-3xl sm:text-4xl leading-tight font-display text-foreground font-semibold">
@@ -249,17 +249,17 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
               <img
                 src={logoUrl}
                 alt={companyName}
-                className="h-20 sm:h-24 md:h-28 w-auto max-w-[380px] max-h-28 object-contain block"
+                className="h-80px sm:h-96px md:h-112px w-auto max-w-380px max-h-112px object-contain block"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = "none";
                 }}
               />
             ) : (
-              <div className="flex items-center gap-3.5">
-                <div className="size-14 rounded-2xl bg-ember text-ember-foreground font-bold text-xl flex items-center justify-center shrink-0 shadow-sm">
+              <div className="flex items-center gap-14px">
+                <div className="size-56px rounded-2xl bg-ember text-ember-foreground font-bold text-xl flex items-center justify-center shrink-0 shadow-sm">
                   {companyName ? companyName.substring(0, 2).toUpperCase() : "CO"}
                 </div>
-                <span className="text-xl font-bold text-foreground truncate max-w-[280px]">
+                <span className="text-xl font-bold text-foreground truncate max-w-280px">
                   {companyName}
                 </span>
               </div>
@@ -268,24 +268,24 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
         </div>
 
         {/* Bottom Row: Search & Filters (Left) + Stats (Right) horizontally aligned */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-4 border-t border-border">
-          <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative w-full sm:w-64 max-w-xs">
-              <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-16px pt-16px border-t border-border">
+          <div className="flex flex-wrap items-center gap-12px flex-1">
+            <div className="relative w-full sm:w-256px max-w-xs">
+              <Search className="absolute top-1/2 left-12px size-16px -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 value={query}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
                 placeholder="Search name, role or stage"
-                className="w-full bg-card border border-input rounded-lg pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember"
+                className="w-full bg-card border border-input rounded-lg pl-36px pr-12px py-8px text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember"
               />
             </div>
 
-            <div className="relative w-full sm:w-48">
+            <div className="relative w-full sm:w-192px">
               <select
                 value={role}
                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setRole(e.target.value)}
-                className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember appearance-none cursor-pointer"
+                className="w-full bg-card border border-input rounded-lg px-12px py-8px text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember appearance-none cursor-pointer"
               >
                 <option value="all">All roles</option>
                 {roles.map((r) => (
@@ -294,14 +294,14 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                   </option>
                 ))}
               </select>
-              <Filter className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+              <Filter className="absolute right-12px top-1/2 -translate-y-1/2 size-14px text-muted-foreground pointer-events-none" />
             </div>
 
-            <div className="relative w-full sm:w-48">
+            <div className="relative w-full sm:w-192px">
               <select
                 value={recruiter}
                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setRecruiter(e.target.value)}
-                className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember appearance-none cursor-pointer"
+                className="w-full bg-card border border-input rounded-lg px-12px py-8px text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ember appearance-none cursor-pointer"
               >
                 <option value="all">All recruiters</option>
                 {recruiters.map((r) => (
@@ -310,11 +310,11 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                   </option>
                 ))}
               </select>
-              <Users className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+              <Users className="absolute right-12px top-1/2 -translate-y-1/2 size-14px text-muted-foreground pointer-events-none" />
             </div>
           </div>
 
-          <div className="flex items-center gap-6 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-border">
+          <div className="flex items-center gap-24px shrink-0 pt-12px lg:pt-0px border-t lg:border-t-0 border-border">
             <Stat label="In pipeline" value={filtered.length} />
             <Stat label="Needs attention" value={blockedCount} accent />
             <Stat label="Pipeline Stages" value={activeStages.length} />
@@ -322,46 +322,49 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
         </div>
       </header>
 
-      <main data-lenis-prevent className="board-scroll overflow-x-auto py-6">
-        <div className="flex min-w-max gap-4">
+      <main data-lenis-prevent className="board-scroll overflow-x-auto py-24px">
+        <div className="flex min-w-max gap-16px">
           {activeStages.map((stageItem, stageIdx) => {
             const items = filtered.filter((c) => getCandidateStageIndex(c.stage) === stageIdx);
             return (
-              <section key={stageItem.id || stageItem.name} className="flex w-72 shrink-0 flex-col">
+              <section
+                key={stageItem.id || stageItem.name}
+                className="flex w-288px shrink-0 flex-col"
+              >
                 <div
-                  className="rounded-t-lg border border-b-0 border-border bg-surface px-3.5 py-3 shadow-2xs"
+                  className="rounded-t-lg border border-b-0 border-border bg-surface px-14px py-12px shadow-2xs"
                   style={{ borderTop: `3px solid ${stageItem.color || "#6366f1"}` }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="flex items-center justify-between gap-8px">
+                    <div className="flex items-center gap-6px min-w-0px">
                       <span
-                        className="size-2.5 rounded-full shrink-0"
+                        className="size-10px rounded-full shrink-0"
                         style={{ backgroundColor: stageItem.color || "#6366f1" }}
                       />
                       <h2 className="text-sm font-semibold text-foreground truncate font-display">
                         {stageItem.name}
                       </h2>
                     </div>
-                    <span className="bg-secondary text-secondary-foreground text-xs px-2 py-0.5 rounded-full font-mono font-semibold shrink-0">
+                    <span className="bg-secondary text-secondary-foreground text-xs px-8px py-2px rounded-full font-mono font-semibold shrink-0">
                       {items.length}
                     </span>
                   </div>
-                  <p className="mt-1 text-11px text-muted-foreground truncate">
+                  <p className="mt-4px text-11px text-muted-foreground truncate">
                     {stageItem.description || "Pipeline stage"}
                   </p>
-                  <div className="mt-2 flex items-center justify-between text-10px">
+                  <div className="mt-8px flex items-center justify-between text-10px">
                     <span className="text-muted-foreground font-mono">
                       Stage {stageIdx + 1} of {activeStages.length}
                     </span>
-                    <span className="bg-accent/80 text-accent-foreground px-1.5 py-0.5 rounded font-mono font-medium">
+                    <span className="bg-accent/80 text-accent-foreground px-6px py-2px rounded font-mono font-medium">
                       SLA: {stageItem.slaHours ?? 24}h
                     </span>
                   </div>
                 </div>
                 <div className="stage-rail h-px bg-border" />
-                <div className="flex flex-1 flex-col gap-3 rounded-b-lg border border-t-0 border-border bg-surface/40 p-3 min-h-380px">
+                <div className="flex flex-1 flex-col gap-12px rounded-b-lg border border-t-0 border-border bg-surface/40 p-12px min-h-380px">
                   {items.length === 0 ? (
-                    <p className="rounded-md border border-dashed border-border px-3 py-6 text-center text-xs text-muted-foreground">
+                    <p className="rounded-md border border-dashed border-border px-12px py-24px text-center text-xs text-muted-foreground">
                       No candidates in {stageItem.name}
                     </p>
                   ) : (
@@ -390,11 +393,11 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
           const isLastStage = currentStageIdx === activeStages.length - 1;
 
           return (
-            <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+            <div className="fixed inset-0px z-50 bg-black/50 backdrop-blur-xs flex justify-end">
               <div className="w-full max-w-xl bg-card border-l border-border h-full flex flex-col shadow-lifted animate-in slide-in-from-right duration-200">
-                <div className="border-b border-border px-6 py-5 flex items-start justify-between">
-                  <div className="flex items-start gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-foreground">
+                <div className="border-b border-border px-24px py-20px flex items-start justify-between">
+                  <div className="flex items-start gap-16px">
+                    <span className="grid size-48px shrink-0 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-foreground">
                       {selected.initials}
                     </span>
                     <div>
@@ -404,9 +407,9 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                       <p className="text-xs text-muted-foreground">
                         {selected.role} · {selected.department}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
+                      <div className="mt-8px flex flex-wrap gap-6px">
                         <span
-                          className="border border-ember/30 bg-ember/10 text-ember px-2.5 py-0.5 rounded text-11px font-semibold flex items-center gap-1.5"
+                          className="border border-ember/30 bg-ember/10 text-ember px-10px py-2px rounded text-11px font-semibold flex items-center gap-6px"
                           style={{
                             color: currentStageObj.color,
                             borderColor: `${currentStageObj.color}40`,
@@ -414,7 +417,7 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                           }}
                         >
                           <span
-                            className="size-1.5 rounded-full"
+                            className="size-6px rounded-full"
                             style={{ backgroundColor: currentStageObj.color }}
                           />
                           {currentStageObj.name}
@@ -425,14 +428,14 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
 
                   <button
                     onClick={() => setSelectedId(null)}
-                    className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    className="p-4px rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   >
-                    <X className="size-5" />
+                    <X className="size-20px" />
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
+                <div className="flex-1 overflow-y-auto px-24px py-20px space-y-24px">
+                  <dl className="grid grid-cols-2 gap-x-16px gap-y-16px text-xs">
                     <Field icon={Mail} label="Email" value={selected.email} />
                     <Field icon={CalendarDays} label="Applied" value={selected.appliedOn} />
                     <Field icon={User} label="Recruiter" value={selected.recruiter} />
@@ -441,24 +444,24 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                     <Field icon={Tag} label="Skills" value={selected.tags.join(", ")} />
                   </dl>
 
-                  <div className="border-t border-border pt-5">
+                  <div className="border-t border-border pt-20px">
                     <h3 className="text-xs font-semibold tracking-wide text-foreground uppercase">
                       Stage Lifecycle Tracker ({companyName})
                     </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-4px text-xs text-muted-foreground">
                       {currentStageIdx + 1} of {activeStages.length} pipeline stages complete
                     </p>
 
-                    <ol className="mt-4 space-y-0">
+                    <ol className="mt-16px space-y-0px">
                       {activeStages.map((stageItem, i) => {
                         const done = i <= currentStageIdx;
                         const isCurrent = i === currentStageIdx;
                         const event = selected.history[i];
                         return (
-                          <li key={stageItem.id || stageItem.name} className="flex gap-3">
+                          <li key={stageItem.id || stageItem.name} className="flex gap-12px">
                             <div className="flex flex-col items-center">
                               <span
-                                className={`grid size-5 shrink-0 place-items-center rounded-full border ${
+                                className={`grid size-20px shrink-0 place-items-center rounded-full border ${
                                   done
                                     ? "border-ember bg-ember text-ember-foreground"
                                     : "border-border bg-background text-muted-foreground"
@@ -473,9 +476,9 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                                 }
                               >
                                 {done ? (
-                                  <Check className="size-3 text-white" />
+                                  <Check className="size-12px text-white" />
                                 ) : (
-                                  <Circle className="size-1.5 fill-current" />
+                                  <Circle className="size-6px fill-current" />
                                 )}
                               </span>
                               {i < activeStages.length - 1 && (
@@ -485,7 +488,7 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                               )}
                             </div>
                             <div
-                              className={`pb-3.5 ${i === activeStages.length - 1 ? "pb-0" : ""}`}
+                              className={`pb-14px ${i === activeStages.length - 1 ? "pb-0px" : ""}`}
                             >
                               <p
                                 className={`text-xs leading-5 ${
@@ -512,7 +515,7 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-border bg-surface px-6 py-4">
+                <div className="flex items-center justify-between gap-12px border-t border-border bg-surface px-24px py-16px">
                   <p className="text-xs text-muted-foreground">
                     {isLastStage
                       ? "Pipeline lifecycle complete"
@@ -521,7 +524,7 @@ export const CompanyPipelineBoard: React.FC<CompanyPipelineBoardProps> = ({
                   <button
                     disabled={isLastStage}
                     onClick={() => onAdvanceCandidate(selected.id)}
-                    className="px-4 py-2 rounded-lg bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 disabled:opacity-50 transition-colors cursor-pointer"
+                    className="px-16px py-8px rounded-lg bg-ember text-ember-foreground font-semibold text-xs shadow-xs hover:bg-ember/90 disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     Advance Stage
                   </button>
@@ -542,7 +545,7 @@ function Stat({ label, value, accent }: { label: string; value: number; accent?:
       >
         {value}
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">{label}</p>
+      <p className="mt-4px text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }
@@ -564,33 +567,33 @@ function CandidateCard({
     <button
       type="button"
       onClick={() => onOpen(candidate)}
-      className="group w-full rounded-lg border border-border bg-card p-3 text-left shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+      className="group w-full rounded-lg border border-border bg-card p-12px text-left shadow-card transition-all hover:-translate-y-2px hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
     >
-      <div className="flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-accent text-xs font-semibold text-accent-foreground">
+      <div className="flex items-start gap-12px">
+        <span className="grid size-36px shrink-0 place-items-center rounded-md bg-accent text-xs font-semibold text-accent-foreground">
           {candidate.initials}
         </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0px flex-1">
+          <div className="flex items-center justify-between gap-8px">
             <p className="truncate text-sm font-medium text-foreground">{candidate.name}</p>
-            <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+            <ArrowUpRight className="size-14px shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
           </div>
           <p className="truncate text-xs text-muted-foreground">{candidate.role}</p>
         </div>
       </div>
 
-      <p className="mt-3 flex items-center gap-1.5 text-11px text-muted-foreground">
-        <MapPin className="size-3" />
+      <p className="mt-12px flex items-center gap-6px text-11px text-muted-foreground">
+        <MapPin className="size-12px" />
         <span className="truncate">{candidate.location}</span>
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="border border-border bg-surface font-normal text-11px px-2 py-0.5 rounded text-foreground">
+      <div className="mt-12px flex flex-wrap items-center gap-6px">
+        <span className="border border-border bg-surface font-normal text-11px px-8px py-2px rounded text-foreground">
           {candidate.stage}
         </span>
         {candidate.priority !== "standard" && (
           <span
-            className={`font-normal text-10px px-1.5 py-0.5 rounded font-semibold ${
+            className={`font-normal text-10px px-6px py-2px rounded font-semibold ${
               candidate.priority === "urgent"
                 ? "bg-ember text-ember-foreground"
                 : "bg-warning text-warning-foreground"
@@ -602,14 +605,14 @@ function CandidateCard({
       </div>
 
       {candidate.blocked && (
-        <p className="mt-2 flex items-start gap-1.5 rounded-md bg-destructive/10 px-2 py-1.5 text-11px text-destructive">
-          <AlertTriangle className="mt-px size-3 shrink-0" />
+        <p className="mt-8px flex items-start gap-6px rounded-md bg-destructive/10 px-8px py-6px text-11px text-destructive">
+          <AlertTriangle className="mt-px size-12px shrink-0" />
           <span>{candidate.blocked}</span>
         </p>
       )}
 
-      <div className="mt-3 flex items-center gap-2">
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+      <div className="mt-12px flex items-center gap-8px">
+        <div className="h-4px flex-1 overflow-hidden rounded-full bg-muted">
           <div
             className="h-full rounded-full bg-ember transition-all"
             style={{ width: `${progress}%` }}
@@ -626,11 +629,11 @@ function CandidateCard({
 function Field({ icon: Icon, label, value }: { icon: typeof Mail; label: string; value: string }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3" />
+      <dt className="flex items-center gap-6px text-xs text-muted-foreground">
+        <Icon className="size-12px" />
         {label}
       </dt>
-      <dd className="mt-0.5 truncate text-xs font-medium text-foreground">{value}</dd>
+      <dd className="mt-2px truncate text-xs font-medium text-foreground">{value}</dd>
     </div>
   );
 }

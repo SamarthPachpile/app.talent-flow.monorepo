@@ -21,22 +21,22 @@ export function CandidateDrawer({
 
   return (
     <Sheet open={!!candidate} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full gap-0 p-0 sm:max-w-xl">
+      <SheetContent className="w-full gap-0px p-0px sm:max-w-xl">
         {candidate && (
           <>
-            <SheetHeader className="border-b border-border px-6 pt-6 pb-5">
-              <div className="flex items-start gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-foreground">
+            <SheetHeader className="border-b border-border px-24px pt-24px pb-20px">
+              <div className="flex items-start gap-16px">
+                <span className="grid size-48px shrink-0 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-foreground">
                   {candidate.initials}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0px">
                   <SheetTitle className="font-display text-2xl leading-tight">
                     {candidate.name}
                   </SheetTitle>
                   <p className="text-sm text-muted-foreground">
                     {candidate.role} · {candidate.department}
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-8px flex flex-wrap gap-6px">
                     <Badge variant="outline" className="font-normal">
                       {phaseOfStage(candidate.stage).label}
                     </Badge>
@@ -49,8 +49,8 @@ export function CandidateDrawer({
             </SheetHeader>
 
             <ScrollArea className="flex-1">
-              <div className="px-6 py-5">
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-4 text-sm">
+              <div className="px-24px py-20px">
+                <dl className="grid grid-cols-2 gap-x-16px gap-y-16px text-sm">
                   <Field icon={Mail} label="Email" value={candidate.email} />
                   <Field icon={CalendarDays} label="Applied" value={candidate.appliedOn} />
                   <Field icon={User} label="Recruiter" value={candidate.recruiter} />
@@ -59,35 +59,35 @@ export function CandidateDrawer({
                   <Field icon={Tag} label="Skills" value={candidate.tags.join(", ")} />
                 </dl>
 
-                <Separator className="my-6" />
+                <Separator className="my-24px" />
 
                 <h3 className="text-sm font-semibold tracking-wide text-foreground uppercase">
                   Lifecycle
                 </h3>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-4px text-xs text-muted-foreground">
                   {current + 1} of {STAGES.length} micro-stages complete
                 </p>
 
-                <ol className="mt-4 space-y-0">
+                <ol className="mt-16px space-y-0px">
                   {STAGES.map((stage, i) => {
                     const done = i <= current;
                     const isCurrent = i === current;
                     const event = candidate.history[i];
                     return (
-                      <li key={stage} className="flex gap-3">
+                      <li key={stage} className="flex gap-12px">
                         <div className="flex flex-col items-center">
                           <span
                             className={cn(
-                              "grid size-5 shrink-0 place-items-center rounded-full border",
+                              "grid size-20px shrink-0 place-items-center rounded-full border",
                               done
                                 ? "border-ember bg-ember text-ember-foreground"
                                 : "border-border bg-background text-muted-foreground",
                             )}
                           >
                             {done ? (
-                              <Check className="size-3" />
+                              <Check className="size-12px" />
                             ) : (
-                              <Circle className="size-1.5 fill-current" />
+                              <Circle className="size-6px fill-current" />
                             )}
                           </span>
                           {i < STAGES.length - 1 && (
@@ -96,7 +96,7 @@ export function CandidateDrawer({
                             />
                           )}
                         </div>
-                        <div className={cn("pb-4", i === STAGES.length - 1 && "pb-0")}>
+                        <div className={cn("pb-16px", i === STAGES.length - 1 && "pb-0px")}>
                           <p
                             className={cn(
                               "text-sm leading-5",
@@ -120,7 +120,7 @@ export function CandidateDrawer({
               </div>
             </ScrollArea>
 
-            <div className="flex items-center justify-between gap-3 border-t border-border bg-surface px-6 py-4">
+            <div className="flex items-center justify-between gap-12px border-t border-border bg-surface px-24px py-16px">
               <p className="text-xs text-muted-foreground">
                 {atEnd ? "Lifecycle complete" : `Next: ${STAGES[current + 1]}`}
               </p>
@@ -142,11 +142,11 @@ export function CandidateDrawer({
 function Field({ icon: Icon, label, value }: { icon: typeof Mail; label: string; value: string }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3" />
+      <dt className="flex items-center gap-6px text-xs text-muted-foreground">
+        <Icon className="size-12px" />
         {label}
       </dt>
-      <dd className="mt-0.5 truncate text-sm text-foreground">{value}</dd>
+      <dd className="mt-2px truncate text-sm text-foreground">{value}</dd>
     </div>
   );
 }

@@ -25,7 +25,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
   if (/<[a-z][\s\S]*>/i.test(rawText)) {
     return (
       <div
-        className={`prose prose-slate dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-base [&_h2]:sm:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-slate-100 [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-100 dark:[&_h2]:border-slate-800 [&_h3]:text-sm [&_h3]:sm:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-slate-100 [&_h3]:mt-3 [&_h3]:mb-1 [&_h4]:text-xs [&_h4]:sm:text-sm [&_h4]:font-bold [&_h4]:text-slate-900 dark:[&_h4]:text-slate-100 [&_h4]:mt-2.5 [&_h4]:mb-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-2 [&_ol]:space-y-1.5 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:bg-orange-500/5 dark:[&_blockquote]:bg-orange-950/20 [&_blockquote]:p-3.5 [&_blockquote]:my-3 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-slate-700 dark:[&_blockquote]:text-slate-300 [&_hr]:my-4 [&_hr]:border-slate-200 dark:[&_hr]:border-slate-800 [&_a]:text-orange-600 dark:[&_a]:text-orange-400 [&_a]:underline [&_strong]:text-slate-900 dark:[&_strong]:text-slate-100 [&_strong]:font-bold [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:bg-slate-100 dark:[&_code]:bg-slate-800 [&_code]:text-orange-600 dark:[&_code]:text-orange-400 [&_code]:font-mono [&_code]:text-[11.5px] ${className}`}
+        className={`prose prose-slate dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-base [&_h2]:sm:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-slate-100 [&_h2]:mt-16px [&_h2]:mb-8px [&_h2]:pb-4px [&_h2]:border-b [&_h2]:border-slate-100 dark:[&_h2]:border-slate-800 [&_h3]:text-sm [&_h3]:sm:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-slate-100 [&_h3]:mt-12px [&_h3]:mb-4px [&_h4]:text-xs [&_h4]:sm:text-sm [&_h4]:font-bold [&_h4]:text-slate-900 dark:[&_h4]:text-slate-100 [&_h4]:mt-10px [&_h4]:mb-4px [&_ul]:list-disc [&_ul]:pl-20px [&_ul]:my-8px [&_ul]:space-y-6px [&_ol]:list-decimal [&_ol]:pl-20px [&_ol]:my-8px [&_ol]:space-y-6px [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:bg-orange-500/5 dark:[&_blockquote]:bg-orange-950/20 [&_blockquote]:p-14px [&_blockquote]:my-12px [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-slate-700 dark:[&_blockquote]:text-slate-300 [&_hr]:my-16px [&_hr]:border-slate-200 dark:[&_hr]:border-slate-800 [&_a]:text-orange-600 dark:[&_a]:text-orange-400 [&_a]:underline [&_strong]:text-slate-900 dark:[&_strong]:text-slate-100 [&_strong]:font-bold [&_code]:px-6px [&_code]:py-2px [&_code]:rounded [&_code]:bg-slate-100 dark:[&_code]:bg-slate-800 [&_code]:text-orange-600 dark:[&_code]:text-orange-400 [&_code]:font-mono [&_code]:text-11.5px ${className}`}
         dangerouslySetInnerHTML={{ __html: rawText }}
       />
     );
@@ -123,7 +123,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         tokens.push(
           <code
             key={match.index}
-            className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-orange-600 dark:text-orange-400 font-mono text-[11.5px] border border-slate-200/80 dark:border-slate-700"
+            className="px-6px py-2px rounded bg-slate-100 dark:bg-slate-800 text-orange-600 dark:text-orange-400 font-mono text-11.5px border border-slate-200/80 dark:border-slate-700"
           >
             {inner}
           </code>,
@@ -163,10 +163,10 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         elements.push(
           <ol
             key={`ol-${key}`}
-            className="list-decimal list-outside ml-6 space-y-2 my-3 text-slate-700 dark:text-slate-300"
+            className="list-decimal list-outside ml-24px space-y-8px my-12px text-slate-700 dark:text-slate-300"
           >
             {currentList.items.map((item, idx) => (
-              <li key={idx} className="leading-relaxed pl-1">
+              <li key={idx} className="leading-relaxed pl-4px">
                 {renderInlineFormattedText(item)}
               </li>
             ))}
@@ -174,10 +174,10 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         );
       } else {
         elements.push(
-          <ul key={`ul-${key}`} className="space-y-2 my-3 text-slate-700 dark:text-slate-300">
+          <ul key={`ul-${key}`} className="space-y-8px my-12px text-slate-700 dark:text-slate-300">
             {currentList.items.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                <span className="text-orange-500 font-bold text-base leading-none select-none shrink-0 mt-0.5">
+              <li key={idx} className="flex items-start gap-10px leading-relaxed">
+                <span className="text-orange-500 font-bold text-base leading-none select-none shrink-0 mt-2px">
                   •
                 </span>
                 <span className="flex-1">{renderInlineFormattedText(item)}</span>
@@ -195,7 +195,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
       elements.push(
         <blockquote
           key={`quote-${key}`}
-          className="p-3.5 my-3 bg-orange-500/5 dark:bg-orange-950/20 border-l-4 border-orange-500 rounded-r-xl text-slate-700 dark:text-slate-300 italic space-y-1.5"
+          className="p-14px my-12px bg-orange-500/5 dark:bg-orange-950/20 border-l-4 border-orange-500 rounded-r-xl text-slate-700 dark:text-slate-300 italic space-y-6px"
         >
           {currentQuote.map((q, idx) => (
             <p key={idx} className="leading-relaxed">
@@ -221,7 +221,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
       flushList(`div-${index}`);
       flushQuote(`div-${index}`);
       elements.push(
-        <hr key={`hr-${index}`} className="my-4 border-slate-200 dark:border-slate-800" />,
+        <hr key={`hr-${index}`} className="my-16px border-slate-200 dark:border-slate-800" />,
       );
       return;
     }
@@ -237,7 +237,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         elements.push(
           <h2
             key={`h1-${index}`}
-            className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 pt-3 pb-1 border-b border-slate-200 dark:border-slate-800 tracking-tight"
+            className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 pt-12px pb-4px border-b border-slate-200 dark:border-slate-800 tracking-tight"
           >
             {renderInlineFormattedText(headingContent)}
           </h2>,
@@ -246,7 +246,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         elements.push(
           <h3
             key={`h2-${index}`}
-            className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 pt-2.5 pb-0.5 tracking-tight"
+            className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 pt-10px pb-2px tracking-tight"
           >
             {renderInlineFormattedText(headingContent)}
           </h3>,
@@ -255,7 +255,7 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
         elements.push(
           <h4
             key={`h3-${index}`}
-            className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 pt-2"
+            className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 pt-8px"
           >
             {renderInlineFormattedText(headingContent)}
           </h4>,
@@ -312,6 +312,6 @@ export const RichJobDescriptionRenderer: React.FC<RichJobDescriptionRendererProp
   flushQuote("final");
 
   return (
-    <div className={`space-y-3 text-xs sm:text-sm leading-relaxed ${className}`}>{elements}</div>
+    <div className={`space-y-12px text-xs sm:text-sm leading-relaxed ${className}`}>{elements}</div>
   );
 };

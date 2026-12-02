@@ -59,26 +59,26 @@ export function DashboardPage() {
     <div className="min-h-screen bg-background font-sans">
       <AppNav onLogout={() => setIsAuthenticated(false)} />
       <header className="border-b border-border bg-surface">
-        <div className="px-6 py-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="px-24px py-24px">
+          <div className="flex flex-wrap items-end justify-between gap-16px">
             <div>
-              <div className="flex items-center gap-2">
-                <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+              <div className="flex items-center gap-8px">
+                <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
                   {OPERATOR.name} · Global CRM Operations
                 </p>
-                <span className="bg-ember/15 text-ember border border-ember/30 text-10px px-2 py-0.5 rounded font-semibold flex items-center gap-1">
-                  <Globe2 className="size-3" /> Route: /dashboard
+                <span className="bg-ember/15 text-ember border border-ember/30 text-10px px-8px py-2px rounded font-semibold flex items-center gap-4px">
+                  <Globe2 className="size-12px" /> Route: /dashboard
                 </span>
               </div>
-              <h1 className="mt-1 text-4xl leading-none font-display text-foreground font-semibold">
+              <h1 className="mt-4px text-4xl leading-none font-display text-foreground font-semibold">
                 Global Pipeline Dashboard
               </h1>
-              <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              <p className="mt-8px max-w-xl text-sm text-muted-foreground">
                 Overview of all candidates using your CRM portal across all onboarded enterprise
                 companies.
               </p>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-24px">
               <Stat label="Total Candidates" value={filtered.length} />
               <Stat label="Onboarded Companies" value={COMPANIES.length} />
               <Stat label="Needs Attention" value={blocked} accent />
@@ -86,20 +86,20 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-24px flex flex-wrap items-center gap-12px">
             <div className="relative w-full max-w-xs">
-              <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute top-1/2 left-12px size-16px -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search candidate, role, stage or company"
-                className="bg-card pl-9 text-xs"
+                className="bg-card pl-36px text-xs"
               />
             </div>
 
             <Select value={selectedCompanyFilter} onValueChange={setSelectedCompanyFilter}>
-              <SelectTrigger className="w-56 bg-card text-xs">
-                <Building2 className="size-3.5 text-muted-foreground" />
+              <SelectTrigger className="w-224px bg-card text-xs">
+                <Building2 className="size-14px text-muted-foreground" />
                 <SelectValue placeholder="Company filter" />
               </SelectTrigger>
               <SelectContent>
@@ -118,8 +118,8 @@ export function DashboardPage() {
             </Select>
 
             <Select value={role} onValueChange={setRole}>
-              <SelectTrigger className="w-48 bg-card text-xs">
-                <Filter className="size-3.5 text-muted-foreground" />
+              <SelectTrigger className="w-192px bg-card text-xs">
+                <Filter className="size-14px text-muted-foreground" />
                 <SelectValue placeholder="Role" />
               </SelectTrigger>
               <SelectContent>
@@ -133,8 +133,8 @@ export function DashboardPage() {
             </Select>
 
             <Select value={recruiter} onValueChange={setRecruiter}>
-              <SelectTrigger className="w-48 bg-card text-xs">
-                <Users className="size-3.5 text-muted-foreground" />
+              <SelectTrigger className="w-192px bg-card text-xs">
+                <Users className="size-14px text-muted-foreground" />
                 <SelectValue placeholder="Recruiter" />
               </SelectTrigger>
               <SelectContent>
@@ -150,14 +150,14 @@ export function DashboardPage() {
         </div>
       </header>
 
-      <main data-lenis-prevent className="board-scroll overflow-x-auto px-6 py-6">
-        <div className="flex min-w-max gap-4">
+      <main data-lenis-prevent className="board-scroll overflow-x-auto px-24px py-24px">
+        <div className="flex min-w-max gap-16px">
           {PHASES.map((phase) => {
             const items = filtered.filter((c) => phaseOfStage(c.stage).id === phase.id);
             return (
-              <section key={phase.id} className="flex w-72 shrink-0 flex-col">
-                <div className="rounded-t-lg border border-b-0 border-border bg-surface px-3 py-3">
-                  <div className="flex items-center justify-between gap-2">
+              <section key={phase.id} className="flex w-288px shrink-0 flex-col">
+                <div className="rounded-t-lg border border-b-0 border-border bg-surface px-12px py-12px">
+                  <div className="flex items-center justify-between gap-8px">
                     <h2 className="text-base font-display font-semibold leading-none text-foreground">
                       {phase.label}
                     </h2>
@@ -165,15 +165,15 @@ export function DashboardPage() {
                       {items.length}
                     </Badge>
                   </div>
-                  <p className="mt-1 text-11px text-muted-foreground">{phase.hint}</p>
-                  <p className="mt-2 text-10px tracking-wide text-muted-foreground uppercase font-semibold">
+                  <p className="mt-4px text-11px text-muted-foreground">{phase.hint}</p>
+                  <p className="mt-8px text-10px tracking-wide text-muted-foreground uppercase font-semibold">
                     {phase.stages.length} stages
                   </p>
                 </div>
                 <div className="stage-rail h-px bg-border" />
-                <div className="flex flex-1 flex-col gap-3 rounded-b-lg border border-t-0 border-border bg-surface/40 p-3">
+                <div className="flex flex-1 flex-col gap-12px rounded-b-lg border border-t-0 border-border bg-surface/40 p-12px">
                   {items.length === 0 ? (
-                    <p className="rounded-md border border-dashed border-border px-3 py-6 text-center text-xs text-muted-foreground">
+                    <p className="rounded-md border border-dashed border-border px-12px py-24px text-center text-xs text-muted-foreground">
                       No candidates here
                     </p>
                   ) : (
@@ -182,11 +182,11 @@ export function DashboardPage() {
                       return (
                         <div key={c.id} className="relative">
                           {companyObj && (
-                            <div className="mb-1 flex items-center justify-between px-1">
+                            <div className="mb-4px flex items-center justify-between px-4px">
                               <span className="text-10px font-mono text-ember font-semibold truncate">
                                 {companyObj.name}
                               </span>
-                              <span className="text-9px bg-accent px-1.5 py-0.2 rounded text-muted-foreground">
+                              <span className="text-9px bg-accent px-6px py-0.8px rounded text-muted-foreground">
                                 {companyObj.short}
                               </span>
                             </div>
@@ -234,7 +234,7 @@ function Stat({ label, value, accent }: { label: string; value: number; accent?:
       >
         {value}
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">{label}</p>
+      <p className="mt-4px text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }

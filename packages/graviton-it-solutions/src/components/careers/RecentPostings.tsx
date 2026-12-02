@@ -60,40 +60,42 @@ export default function RecentPostings() {
       id="postings"
       data-section="postings"
       data-label="Openings"
-      className="bg-[#545C78] text-white min-h-screen"
+      className="bg-portal-slate text-white min-h-screen"
     >
-      <div className="max-w-[1500px] mx-auto px-6">
-        <div className="grid lg:grid-cols-[420px_1fr] gap-10">
+      <div className="max-w-1500px mx-auto px-24px">
+        <div className="grid lg:grid-cols-sidebar-420 gap-40px">
           {/* Left Section */}
-          <div className="sticky top-0 h-screen flex flex-col justify-center">
-            <h2 className="text-5xl md:text-6xl font-medium mb-8 leading-tight">Newest Postings</h2>
+          <div className="sticky top-0px h-screen flex flex-col justify-center">
+            <h2 className="text-5xl md:text-6xl font-medium mb-32px leading-tight">
+              Newest Postings
+            </h2>
 
-            <p className="text-white/80 text-xl mb-10 max-w-sm leading-relaxed">
+            <p className="text-white/80 text-xl mb-40px max-w-sm leading-relaxed">
               Explore the latest opportunities in GlobalLogic
             </p>
 
             <Link
               to="/careers"
-              className="inline-flex items-center gap-3 text-2xl font-semibold hover:text-orange-400 transition"
+              className="inline-flex items-center gap-12px text-2xl font-semibold hover:text-orange-400 transition"
             >
               Explore more vacancies
-              <ArrowRight className="w-7 h-7" />
+              <ArrowRight className="w-28px h-28px" />
             </Link>
           </div>
 
           {/* Right Scrollable Jobs */}
-          <div data-lenis-prevent className="h-screen overflow-y-auto py-10 pr-3 scrollable">
-            <div className="grid sm:grid-cols-2 gap-5">
+          <div data-lenis-prevent className="h-screen overflow-y-auto py-40px pr-12px scrollable">
+            <div className="grid sm:grid-cols-2 gap-20px">
               {jobs.map((job, index) => (
                 <div
                   key={index}
-                  className="group relative bg-[#5B6381] hover:bg-[#ff5f2e] transition-all duration-300 p-8 min-h-[190px] cursor-pointer"
+                  className="group relative bg-portal-slate-light hover:bg-vivid-orange transition-all duration-300 p-32px min-h-190px cursor-pointer"
                 >
-                  <p className="text-sm text-white/80 mb-6">{job.country}</p>
+                  <p className="text-sm text-white/80 mb-24px">{job.country}</p>
 
-                  <h3 className="text-2xl font-medium leading-snug max-w-[85%]">{job.title}</h3>
+                  <h3 className="text-2xl font-medium leading-snug max-w-85pct">{job.title}</h3>
 
-                  <ArrowRight className="absolute top-8 right-8 w-7 h-7 text-white group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="absolute top-32px right-32px w-28px h-28px text-white group-hover:translate-x-4px transition-transform" />
                 </div>
               ))}
             </div>

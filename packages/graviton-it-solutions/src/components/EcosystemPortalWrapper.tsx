@@ -30,8 +30,8 @@ export function EcosystemPortalWrapper({ routePath }: EcosystemPortalWrapperProp
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background text-foreground font-sans">
-      <div className="text-center space-y-3">
-        <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+      <div className="text-center space-y-12px">
+        <div className="size-32px border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs text-muted-foreground">Redirecting to dedicated portal...</p>
       </div>
     </div>

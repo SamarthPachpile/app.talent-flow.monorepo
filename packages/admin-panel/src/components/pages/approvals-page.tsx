@@ -65,26 +65,26 @@ export function ApprovalsPage() {
   return (
     <div className="min-h-screen bg-background font-sans">
       <AppNav onLogout={() => setIsAuthenticated(false)} />
-      <header className="border-b border-border bg-surface px-6 py-6">
-        <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase font-semibold">
+      <header className="border-b border-border bg-surface px-24px py-24px">
+        <p className="text-xs tracking-0.18em text-muted-foreground uppercase font-semibold">
           {company.name} · Approval engine
         </p>
-        <h1 className="mt-1 text-4xl leading-none font-display font-semibold">Approvals</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <h1 className="mt-4px text-4xl leading-none font-display font-semibold">Approvals</h1>
+        <p className="mt-8px max-w-2xl text-sm text-muted-foreground">
           Hiring Manager and HR review pending actions, record a decision with notes, and an
           approval automatically triggers the next lifecycle stage.
         </p>
       </header>
 
-      <div className="grid gap-6 px-6 py-6 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-6">
+      <div className="grid gap-24px px-24px py-24px xl:grid-cols-split-16-10">
+        <div className="space-y-24px">
           <SettingsCard
             icon={UserPlus}
             title="Raise an approval request"
             description="Route a candidate to the Hiring Manager or HR queue."
           >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid gap-16px sm:grid-cols-2">
+              <div className="space-y-8px">
                 <Label>Candidate</Label>
                 <Select value={candidateId} onValueChange={setCandidateId}>
                   <SelectTrigger>
@@ -99,7 +99,7 @@ export function ApprovalsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label>Approver</Label>
                 <Select
                   value={approverRole}
@@ -115,9 +115,9 @@ export function ApprovalsPage() {
                 </Select>
               </div>
             </div>
-            <div className="mt-5">
+            <div className="mt-20px">
               <Button onClick={raise}>
-                <ClipboardCheck className="size-4" /> Request approval
+                <ClipboardCheck className="size-16px" /> Request approval
               </Button>
             </div>
           </SettingsCard>
@@ -136,23 +136,25 @@ export function ApprovalsPage() {
               ))}
             </TabsList>
             {queues.map((q) => (
-              <TabsContent key={q.key} value={q.key} className="mt-4 space-y-3">
+              <TabsContent key={q.key} value={q.key} className="mt-16px space-y-12px">
                 {approvals.filter((a) => a.approverRole === q.key).length === 0 && (
-                  <p className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+                  <p className="rounded-md border border-dashed border-border px-16px py-32px text-center text-sm text-muted-foreground">
                     Nothing in the {q.label} queue.
                   </p>
                 )}
                 {approvals
                   .filter((a) => a.approverRole === q.key)
                   .map((a) => (
-                    <article key={a.id} className="rounded-lg border border-border bg-card p-4">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
+                    <article key={a.id} className="rounded-lg border border-border bg-card p-16px">
+                      <div className="flex flex-wrap items-start justify-between gap-12px">
                         <div>
                           <p className="text-sm font-medium text-foreground">
                             {a.candidateName} · {a.role}
                           </p>
-                          <p className="mt-1 max-w-xl text-xs text-muted-foreground">{a.summary}</p>
-                          <p className="mt-1 text-11px text-muted-foreground">
+                          <p className="mt-4px max-w-xl text-xs text-muted-foreground">
+                            {a.summary}
+                          </p>
+                          <p className="mt-4px text-11px text-muted-foreground">
                             Approver {a.approver} · requested {a.requestedOn} · unlocks{" "}
                             {a.nextStage}
                           </p>
@@ -171,14 +173,14 @@ export function ApprovalsPage() {
                       </div>
 
                       {a.status === "pending" ? (
-                        <div className="mt-3 space-y-2">
+                        <div className="mt-12px space-y-8px">
                           <Textarea
                             value={notes[a.id] ?? ""}
                             onChange={(e) => setNotes({ ...notes, [a.id]: e.target.value })}
                             placeholder="Decision note (visible in the audit log)"
                             rows={2}
                           />
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex flex-wrap gap-8px">
                             <Button
                               size="sm"
                               onClick={() => {
@@ -186,7 +188,7 @@ export function ApprovalsPage() {
                                 toast.success(`${a.nextStage} — lifecycle advanced`);
                               }}
                             >
-                              <ThumbsUp className="size-3.5" /> Approve
+                              <ThumbsUp className="size-14px" /> Approve
                             </Button>
                             <Button
                               size="sm"
@@ -196,12 +198,12 @@ export function ApprovalsPage() {
                                 toast("Decision recorded: rejected");
                               }}
                             >
-                              <ThumbsDown className="size-3.5" /> Reject
+                              <ThumbsDown className="size-14px" /> Reject
                             </Button>
                           </div>
                         </div>
                       ) : (
-                        <p className="mt-3 rounded-md bg-surface px-3 py-2 text-xs text-muted-foreground">
+                        <p className="mt-12px rounded-md bg-surface px-12px py-8px text-xs text-muted-foreground">
                           {a.status === "approved" ? "Approved" : "Rejected"} {a.decidedOn}
                           {a.decisionNote ? ` — ${a.decisionNote}` : ""}
                         </p>

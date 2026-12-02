@@ -46,22 +46,22 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+    <div className="fixed inset-0px z-50 flex items-center justify-center p-16px bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
       <div
-        className="bg-white dark:bg-slate-900 shadow-2xl rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
+        className="bg-white dark:bg-slate-900 shadow-2xl rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl max-h-90vh flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Bar */}
-        <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-850">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
-              <FileText className="w-4 h-4" />
+        <div className="p-16px border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-850">
+          <div className="flex items-center gap-10px">
+            <div className="w-32px h-32px rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
+              <FileText className="w-16px h-16px" />
             </div>
             <div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 leading-tight">
                 Applied Resume Preview
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-11px text-slate-500">
                 Attached to application for:{" "}
                 <span className="font-semibold text-slate-700 dark:text-slate-300">
                   {job?.jobTitle || "Applied Role"}
@@ -70,27 +70,27 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             <button
               onClick={handlePrint}
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer text-xs flex items-center gap-1"
+              className="p-6px rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer text-xs flex items-center gap-4px"
               title="Print Resume"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-14px h-14px" />
               <span className="hidden sm:inline">Print</span>
             </button>
             <button
               onClick={handleDownload}
-              className="px-3.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-14px py-6px rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer flex items-center gap-6px"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-14px h-14px" />
               <span>Download PDF</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-6px rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-16px h-16px" />
             </button>
           </div>
         </div>
@@ -98,37 +98,37 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
         {/* Scrollable Resume Sheet Content */}
         <div
           data-lenis-prevent
-          className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 bg-[#fbfcfd] dark:bg-slate-900"
+          className="flex-1 overflow-y-auto p-24px sm:p-32px space-y-24px bg-snow-tint dark:bg-slate-900"
         >
           {/* Resume Header */}
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-5">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-20px">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
               {candidateName}
             </h1>
-            <p className="text-sm font-semibold text-[#00c0ef] mt-0.5">{roleTitle}</p>
+            <p className="text-sm font-semibold text-sky-cyan mt-2px">{roleTitle}</p>
 
-            <div className="flex flex-wrap items-center gap-y-1.5 gap-x-4 text-xs text-slate-500 dark:text-slate-400 mt-3">
-              <span className="flex items-center gap-1">
-                <Mail className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex flex-wrap items-center gap-y-6px gap-x-16px text-xs text-slate-500 dark:text-slate-400 mt-12px">
+              <span className="flex items-center gap-4px">
+                <Mail className="w-14px h-14px text-slate-400" />
                 {email}
               </span>
-              <span className="flex items-center gap-1">
-                <Phone className="w-3.5 h-3.5 text-slate-400" />
+              <span className="flex items-center gap-4px">
+                <Phone className="w-14px h-14px text-slate-400" />
                 {phone}
               </span>
-              <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-slate-400" />
+              <span className="flex items-center gap-4px">
+                <MapPin className="w-14px h-14px text-slate-400" />
                 {location}
               </span>
-              <span className="flex items-center gap-1 text-[#00c0ef]">
-                <Globe className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-4px text-sky-cyan">
+                <Globe className="w-14px h-14px" />
                 alexrivera.dev
               </span>
             </div>
           </div>
 
           {/* Professional Summary */}
-          <div className="space-y-1.5">
+          <div className="space-y-6px">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Professional Summary
             </h2>
@@ -141,11 +141,11 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
           </div>
 
           {/* Core Competencies & Technical Skills */}
-          <div className="space-y-2">
+          <div className="space-y-8px">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Core Skills & Technologies
             </h2>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-6px">
               {[
                 "TypeScript",
                 "React 19",
@@ -164,7 +164,7 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
               ].map((skill, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium border border-slate-200 dark:border-slate-700"
+                  className="px-10px py-4px rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-11px font-medium border border-slate-200 dark:border-slate-700"
                 >
                   {skill}
                 </span>
@@ -173,19 +173,19 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
           </div>
 
           {/* Work Experience */}
-          <div className="space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-slate-500" />
+          <div className="space-y-12px">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-6px">
+              <Briefcase className="w-14px h-14px text-slate-500" />
               <span>Work Experience</span>
             </h2>
 
-            <div className="space-y-4">
-              <div className="relative pl-4 border-l-2 border-[#00c0ef]/40 space-y-1">
+            <div className="space-y-16px">
+              <div className="relative pl-16px border-l-2 border-sky-cyan/40 space-y-4px">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs">
                   <span className="font-bold text-slate-900 dark:text-slate-100">
                     Senior Frontend Engineer • Apex Software Systems
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">2023 - Present</span>
+                  <span className="text-11px text-slate-400 font-mono">2023 - Present</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
                   • Spearheaded migration of legacy portals to React & TypeScript, boosting page
@@ -198,12 +198,12 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
                 </p>
               </div>
 
-              <div className="relative pl-4 border-l-2 border-slate-300 dark:border-slate-700 space-y-1">
+              <div className="relative pl-16px border-l-2 border-slate-300 dark:border-slate-700 space-y-4px">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs">
                   <span className="font-bold text-slate-900 dark:text-slate-100">
                     Full Stack Developer • CloudCore Technologies
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">2020 - 2023</span>
+                  <span className="text-11px text-slate-400 font-mono">2020 - 2023</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
                   • Designed and implemented RESTful and GraphQL APIs handling over 2M requests/day
@@ -216,43 +216,43 @@ export const AppliedResumeModal: React.FC<AppliedResumeModalProps> = ({
           </div>
 
           {/* Education & Certifications */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div className="space-y-1">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-slate-500" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px pt-8px border-t border-slate-100 dark:border-slate-800">
+            <div className="space-y-4px">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-6px">
+                <GraduationCap className="w-14px h-14px text-slate-500" />
                 <span>Education</span>
               </h2>
               <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                 B.S. in Computer Science
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-11px text-slate-500">
                 University of California, Berkeley • 2016 - 2020
               </p>
             </div>
 
-            <div className="space-y-1">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-slate-500" />
+            <div className="space-y-4px">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-6px">
+                <Award className="w-14px h-14px text-slate-500" />
                 <span>Certifications</span>
               </h2>
               <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                 AWS Certified Solutions Architect (Associate)
               </p>
-              <p className="text-[11px] text-slate-500">Issued by Amazon Web Services • 2024</p>
+              <p className="text-11px text-slate-500">Issued by Amazon Web Services • 2024</p>
             </div>
           </div>
         </div>
 
         {/* Modal Bottom Footer */}
-        <div className="p-3.5 bg-slate-50 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+        <div className="p-14px bg-slate-50 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center gap-6px text-emerald-600 dark:text-emerald-400 font-semibold text-11px">
+            <CheckCircle2 className="w-14px h-14px" />
             <span>Verified Candidate Submission • Application ID: {job?.jobCode || "TF-9482"}</span>
           </div>
 
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-750 transition-colors cursor-pointer"
+            className="px-16px py-6px rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-750 transition-colors cursor-pointer"
           >
             Close Preview
           </button>

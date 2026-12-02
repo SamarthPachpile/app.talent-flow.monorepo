@@ -37,10 +37,10 @@ export default function CarouselSection() {
       id="capabilities-preview"
       data-section="capabilities-preview"
       data-label="Capabilities"
-      className="h-screen w-full flex flex-col justify-center max-w-[1400px] mx-auto px-2 sm:px-2 py-10"
+      className="h-screen w-full flex flex-col justify-center max-w-1400px mx-auto px-8px sm:px-8px py-40px"
     >
       {/* Desktop (Single Row with flex-nowrap and exact width math) */}
-      <div className="max-md:hidden flex flex-nowrap gap-2 overflow-hidden flex-1 max-h-[78vh]">
+      <div className="max-md:hidden flex flex-nowrap gap-8px overflow-hidden flex-1 max-h-78vh">
         {slides.map((slide, i) => {
           const active = i === current;
 
@@ -48,7 +48,7 @@ export default function CarouselSection() {
             <div
               key={i}
               onClick={() => setCurrent(i)}
-              className={`relative flex-shrink-0 overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+              className={`relative flex-shrink-0 overflow-hidden cursor-pointer transition-all duration-700 ease-smooth-expo ${
                 active ? "w-[calc(60%-0.5rem)]" : "w-[calc(20%-0.5rem)]"
               }`}
             >
@@ -79,7 +79,7 @@ export default function CarouselSection() {
                       opacity: 0,
                       transition: { duration: 0.15 },
                     }}
-                    className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
+                    className="absolute bottom-0px left-0px right-0px p-24px sm:p-32px bg-gradient-to-t from-black/80 via-black/40 to-transparent"
                   >
                     <motion.p
                       initial={{
@@ -143,7 +143,7 @@ export default function CarouselSection() {
                 y: 20,
                 transition: { duration: 0.2 },
               }}
-              className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/80 to-transparent"
+              className="absolute bottom-0px left-0px right-0px p-20px bg-gradient-to-t from-black/80 to-transparent"
             >
               <p className="text-white text-sm">{slides[current].caption}</p>
             </motion.div>
@@ -152,9 +152,9 @@ export default function CarouselSection() {
       </div>
 
       {/* Bottom Controls */}
-      <div className="flex items-center justify-center gap-4 mt-6">
+      <div className="flex items-center justify-center gap-16px mt-24px">
         {/* Progress Bar */}
-        <div className="flex-1 h-1 bg-muted rounded-full overflow-hidden">
+        <div className="flex-1 h-4px bg-muted rounded-full overflow-hidden">
           <div
             className="h-full bg-primary rounded-full transition-all duration-300"
             style={{
@@ -167,20 +167,20 @@ export default function CarouselSection() {
         <button
           onClick={prevSlide}
           disabled={current === 0}
-          className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="w-32px h-32px rounded-full border border-border flex items-center justify-center hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           aria-label="Previous"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="w-16px h-16px" />
         </button>
 
         {/* Next */}
         <button
           onClick={nextSlide}
           disabled={current === slides.length - 1}
-          className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="w-32px h-32px rounded-full border border-border flex items-center justify-center hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           aria-label="Next"
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-16px h-16px" />
         </button>
       </div>
     </section>

@@ -427,37 +427,37 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
   ];
 
   return (
-    <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 space-y-6 font-sans">
+    <div className="max-w-7xl mx-auto py-24px px-16px sm:px-24px space-y-24px font-sans">
       {/* Top Header Card */}
-      <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex items-center gap-4">
+      <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-24px">
+        <div className="flex items-center gap-16px">
           {/* Logo preview or Monogram */}
           {formData.profile.logoUrl ? (
             <img
               src={formData.profile.logoUrl}
               alt={formData.profile.name}
-              className="h-12 w-auto max-w-[200px] object-contain shrink-0"
+              className="h-48px w-auto max-w-200px object-contain shrink-0"
             />
           ) : (
-            <div className="size-12 rounded-xl bg-ember text-ember-foreground font-bold text-lg flex items-center justify-center shrink-0 shadow-xs">
+            <div className="size-48px rounded-xl bg-ember text-ember-foreground font-bold text-lg flex items-center justify-center shrink-0 shadow-xs">
               {formData.profile.name ? formData.profile.name.substring(0, 2).toUpperCase() : "TF"}
             </div>
           )}
 
           <div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-8px">
               <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
                 {formData.profile.name || "Workspace Settings"}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="px-10px py-2px rounded-full text-11px font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-4px">
+                <span className="size-6px rounded-full bg-emerald-500 animate-pulse" />
                 Live Workspace
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-secondary text-secondary-foreground">
+              <span className="px-10px py-2px rounded-full text-11px font-medium bg-secondary text-secondary-foreground">
                 {formData.plan.name} Plan
               </span>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-4px">
               Subdomain:{" "}
               <span className="font-mono text-foreground font-semibold">
                 {formData.profile.subdomain}.talentflow.hub
@@ -467,14 +467,14 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-12px">
           {isDirty && (
             <button
               onClick={handleDiscardChanges}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 bg-secondary hover:bg-secondary/80 text-secondary-foreground font-semibold text-xs px-4 py-2.5 rounded-xl transition-all border border-border cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-6px bg-secondary hover:bg-secondary/80 text-secondary-foreground font-semibold text-xs px-16px py-10px rounded-xl transition-all border border-border cursor-pointer disabled:opacity-50"
             >
-              <RotateCcw className="size-3.5" />
+              <RotateCcw className="size-14px" />
               <span>Discard</span>
             </button>
           )}
@@ -482,12 +482,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           <button
             onClick={handleSaveToDatabase}
             disabled={isSaving}
-            className="inline-flex items-center gap-2 bg-ember hover:bg-ember/90 text-ember-foreground font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-8px bg-ember hover:bg-ember/90 text-ember-foreground font-semibold text-xs px-20px py-10px rounded-xl transition-all shadow-sm cursor-pointer disabled:opacity-50"
           >
             {isSaving ? (
-              <RefreshCw className="size-4 animate-spin" />
+              <RefreshCw className="size-16px animate-spin" />
             ) : (
-              <Database className="size-4" />
+              <Database className="size-16px" />
             )}
             <span>{isSaving ? "Saving to DB..." : "Save to Database"}</span>
           </button>
@@ -496,9 +496,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
 
       {/* Unsaved Changes Banner */}
       {isDirty && (
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-fadeIn">
-          <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400 font-medium">
-            <AlertCircle className="size-4 shrink-0" />
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-16px flex flex-col sm:flex-row sm:items-center justify-between gap-12px text-xs animate-fadeIn">
+          <div className="flex items-center gap-10px text-amber-600 dark:text-amber-400 font-medium">
+            <AlertCircle className="size-16px shrink-0" />
             <span>
               <strong>Unsaved Front-End Changes:</strong> You have made edits that are currently
               held in front-end memory only. Click &apos;Save to Database&apos; to persist to
@@ -506,19 +506,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
             </span>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+          <div className="flex items-center gap-8px self-end sm:self-auto shrink-0">
             <button
               onClick={handleDiscardChanges}
-              className="px-3 py-1.5 rounded-lg bg-surface border border-border text-foreground hover:bg-accent font-semibold text-[11px] transition-colors cursor-pointer"
+              className="px-12px py-6px rounded-lg bg-surface border border-border text-foreground hover:bg-accent font-semibold text-11px transition-colors cursor-pointer"
             >
               Discard Changes
             </button>
             <button
               onClick={handleSaveToDatabase}
               disabled={isSaving}
-              className="px-3.5 py-1.5 rounded-lg bg-ember text-ember-foreground hover:bg-ember/90 font-semibold text-[11px] transition-colors cursor-pointer flex items-center gap-1"
+              className="px-14px py-6px rounded-lg bg-ember text-ember-foreground hover:bg-ember/90 font-semibold text-11px transition-colors cursor-pointer flex items-center gap-4px"
             >
-              <Save className="size-3.5" />
+              <Save className="size-14px" />
               {isSaving ? "Saving..." : "Save to DB"}
             </button>
           </div>
@@ -526,7 +526,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
       )}
 
       {/* Horizontal Sub-Tab Navigation Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
+      <div className="flex items-center gap-8px overflow-x-auto pb-8px scrollbar-thin">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeSubTab === tab.id;
@@ -535,17 +535,17 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               key={tab.id}
               onClick={() => setActiveSubTab(tab.id as SubTabType)}
               className={
-                "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer " +
+                "flex items-center gap-8px px-14px py-8px rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer " +
                 (isActive
                   ? "bg-foreground text-background shadow-xs"
                   : "bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-card")
               }
             >
-              <Icon className="size-3.5 shrink-0" />
+              <Icon className="size-14px shrink-0" />
               <span>{tab.label}</span>
               <span
                 className={
-                  "text-[10px] px-1.5 py-0.2 rounded-full font-mono " +
+                  "text-10px px-6px py-0.8px rounded-full font-mono " +
                   (isActive
                     ? "bg-background/20 text-background"
                     : "bg-secondary text-muted-foreground")
@@ -562,40 +562,40 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 1: COMPANY PROFILE, BRANDING & LEGAL IDENTITY
          ========================================================================= */}
       {activeSubTab === "profile" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-24px animate-fadeIn">
           {/* Logo & Cover Banner Upload Section */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-6">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <ImageIcon className="size-4 text-ember" /> Company Brand Visual Assets
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-24px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <ImageIcon className="size-16px text-ember" /> Company Brand Visual Assets
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-24px">
               {/* Logo Upload */}
-              <div className="p-4 rounded-xl bg-card border border-border space-y-3">
+              <div className="p-16px rounded-xl bg-card border border-border space-y-12px">
                 <label className="block text-xs font-bold text-foreground">
                   Company Official Logo
                 </label>
-                <div className="flex items-center gap-4">
-                  <div className="size-20 rounded-xl bg-surface border border-border flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+                <div className="flex items-center gap-16px">
+                  <div className="size-80px rounded-xl bg-surface border border-border flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                     {formData.profile.logoUrl ? (
                       <img
                         src={formData.profile.logoUrl}
                         alt="Logo Preview"
-                        className="w-full h-full object-contain p-2"
+                        className="w-full h-full object-contain p-8px"
                       />
                     ) : (
-                      <Building2 className="size-8 text-muted-foreground" />
+                      <Building2 className="size-32px text-muted-foreground" />
                     )}
                   </div>
 
-                  <div className="space-y-2 flex-1">
-                    <p className="text-[11px] text-muted-foreground">
+                  <div className="space-y-8px flex-1">
+                    <p className="text-11px text-muted-foreground">
                       Upload high-res PNG, SVG, or JPG (Max 5MB). Changes remain in front-end memory
                       until you click Save to Database.
                     </p>
-                    <div className="flex items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent cursor-pointer transition-colors">
-                        <Upload className="size-3.5 text-ember" />
+                    <div className="flex items-center gap-8px">
+                      <label className="inline-flex items-center gap-6px px-12px py-6px rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent cursor-pointer transition-colors">
+                        <Upload className="size-14px text-ember" />
                         <span>Choose File</span>
                         <input
                           type="file"
@@ -615,9 +615,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                               careerPortal: { ...prev.careerPortal, logoUrl: "" },
                             }))
                           }
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-destructive hover:bg-destructive/10 text-xs font-medium cursor-pointer"
+                          className="inline-flex items-center gap-4px px-10px py-6px rounded-lg text-destructive hover:bg-destructive/10 text-xs font-medium cursor-pointer"
                         >
-                          <Trash2 className="size-3.5" /> Remove
+                          <Trash2 className="size-14px" /> Remove
                         </button>
                       )}
                     </div>
@@ -626,12 +626,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               {/* Cover Banner Upload */}
-              <div className="p-4 rounded-xl bg-card border border-border space-y-3">
+              <div className="p-16px rounded-xl bg-card border border-border space-y-12px">
                 <label className="block text-xs font-bold text-foreground">
                   Career Portal Cover Banner
                 </label>
-                <div className="flex items-center gap-4">
-                  <div className="h-20 w-36 rounded-xl bg-surface border border-border flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+                <div className="flex items-center gap-16px">
+                  <div className="h-80px w-144px rounded-xl bg-surface border border-border flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                     {formData.profile.coverImageUrl ? (
                       <img
                         src={formData.profile.coverImageUrl}
@@ -639,18 +639,18 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <ImageIcon className="size-8 text-muted-foreground" />
+                      <ImageIcon className="size-32px text-muted-foreground" />
                     )}
                   </div>
 
-                  <div className="space-y-2 flex-1">
-                    <p className="text-[11px] text-muted-foreground">
+                  <div className="space-y-8px flex-1">
+                    <p className="text-11px text-muted-foreground">
                       Upload wide landscape cover banner (Max 10MB). Used on public jobs portal
                       header.
                     </p>
-                    <div className="flex items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent cursor-pointer transition-colors">
-                        <Upload className="size-3.5 text-ember" />
+                    <div className="flex items-center gap-8px">
+                      <label className="inline-flex items-center gap-6px px-12px py-6px rounded-lg bg-surface border border-border text-xs font-semibold text-foreground hover:bg-accent cursor-pointer transition-colors">
+                        <Upload className="size-14px text-ember" />
                         <span>Choose Banner</span>
                         <input
                           type="file"
@@ -670,9 +670,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                               careerPortal: { ...prev.careerPortal, bannerUrl: "" },
                             }))
                           }
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-destructive hover:bg-destructive/10 text-xs font-medium cursor-pointer"
+                          className="inline-flex items-center gap-4px px-10px py-6px rounded-lg text-destructive hover:bg-destructive/10 text-xs font-medium cursor-pointer"
                         >
-                          <Trash2 className="size-3.5" /> Remove
+                          <Trash2 className="size-14px" /> Remove
                         </button>
                       )}
                     </div>
@@ -682,11 +682,11 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
             </div>
 
             {/* Brand Theme Colors */}
-            <div className="border-t border-border pt-4">
-              <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Palette className="size-3.5 text-ember" /> Brand Primary Theme Color
+            <div className="border-t border-border pt-16px">
+              <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-8px flex items-center gap-6px">
+                <Palette className="size-14px text-ember" /> Brand Primary Theme Color
               </label>
-              <div className="flex flex-wrap gap-2.5 items-center">
+              <div className="flex flex-wrap gap-10px items-center">
                 {brandColors.map((col) => {
                   const isSelected = formData.profile.brandColor === col.hex;
                   return (
@@ -701,23 +701,23 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         }))
                       }
                       className={
-                        "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer " +
+                        "flex items-center gap-8px px-12px py-6px rounded-xl border text-xs font-semibold transition-all cursor-pointer " +
                         (isSelected
                           ? "border-ember ring-2 ring-ember/30 bg-card text-foreground"
                           : "border-border bg-card text-muted-foreground hover:text-foreground")
                       }
                     >
                       <span
-                        className="size-3.5 rounded-full border border-black/10 shadow-xs"
+                        className="size-14px rounded-full border border-black/10 shadow-xs"
                         style={{ backgroundColor: col.hex }}
                       />
                       <span>{col.name}</span>
-                      {isSelected && <Check className="size-3.5 text-ember" />}
+                      {isSelected && <Check className="size-14px text-ember" />}
                     </button>
                   );
                 })}
 
-                <div className="flex items-center gap-2 ml-2 pl-3 border-l border-border">
+                <div className="flex items-center gap-8px ml-8px pl-12px border-l border-border">
                   <span className="text-xs text-muted-foreground">Custom:</span>
                   <input
                     type="color"
@@ -733,7 +733,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         careerPortal: { ...prev.careerPortal, primaryColor: e.target.value },
                       }))
                     }
-                    className="size-7 rounded cursor-pointer border border-border bg-card p-0"
+                    className="size-28px rounded cursor-pointer border border-border bg-card p-0px"
                   />
                   <span className="font-mono text-xs text-foreground font-semibold">
                     {formData.profile.brandColor}
@@ -744,14 +744,14 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* Core Company Profile Details Grid */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-6">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Building2 className="size-4 text-ember" /> Company Legal & Commercial Identity
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-24px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Building2 className="size-16px text-ember" /> Company Legal & Commercial Identity
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-16px text-xs">
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Company Display Name
                 </label>
                 <input
@@ -763,12 +763,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, name: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Registered Legal Name
                 </label>
                 <input
@@ -780,12 +780,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, legalName: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Subdomain Handle
                 </label>
                 <div className="flex items-center">
@@ -801,16 +801,16 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         },
                       }))
                     }
-                    className="w-full bg-card border border-border rounded-l-xl px-3.5 py-2.5 text-foreground font-mono font-medium focus:outline-none focus:border-ember"
+                    className="w-full bg-card border border-border rounded-l-xl px-14px py-10px text-foreground font-mono font-medium focus:outline-none focus:border-ember"
                   />
-                  <span className="bg-secondary border border-l-0 border-border text-muted-foreground px-3 py-2.5 rounded-r-xl text-[11px] font-mono">
+                  <span className="bg-secondary border border-l-0 border-border text-muted-foreground px-12px py-10px rounded-r-xl text-11px font-mono">
                     .talentflow.hub
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Corporate Primary Domain
                 </label>
                 <input
@@ -823,12 +823,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, domain: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Industry Sector
                 </label>
                 <select
@@ -839,7 +839,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, industry: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
                 >
                   {INDUSTRY_OPTIONS.map((ind) => (
                     <option key={ind} value={ind}>
@@ -850,7 +850,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Company Size
                 </label>
                 <select
@@ -861,7 +861,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, size: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
                 >
                   {COMPANY_SIZE_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -872,7 +872,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">Country</label>
+                <label className="block text-muted-foreground font-semibold mb-4px">Country</label>
                 <select
                   value={formData.profile.country || "India"}
                   onChange={(e) =>
@@ -881,7 +881,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, country: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember cursor-pointer"
                 >
                   {Object.keys(COUNTRY_OPTIONS).map((cntry) => (
                     <option key={cntry} value={cntry}>
@@ -892,7 +892,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Year Founded
                 </label>
                 <input
@@ -905,12 +905,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, yearFounded: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Official Website
                 </label>
                 <input
@@ -923,12 +923,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, website: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   LinkedIn Page URL
                 </label>
                 <input
@@ -941,12 +941,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, linkedin: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Default Timezone
                 </label>
                 <input
@@ -959,12 +959,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, timezone: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Standard Business Hours
                 </label>
                 <input
@@ -977,13 +977,15 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, businessHours: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               {/* Tax Identifiers */}
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">GST Number</label>
+                <label className="block text-muted-foreground font-semibold mb-4px">
+                  GST Number
+                </label>
                 <input
                   type="text"
                   placeholder="27AAACG0000A1Z5"
@@ -994,12 +996,14 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, gstNumber: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">PAN Number</label>
+                <label className="block text-muted-foreground font-semibold mb-4px">
+                  PAN Number
+                </label>
                 <input
                   type="text"
                   placeholder="AAACG0000A"
@@ -1010,12 +1014,14 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, panNumber: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">CIN Number</label>
+                <label className="block text-muted-foreground font-semibold mb-4px">
+                  CIN Number
+                </label>
                 <input
                   type="text"
                   placeholder="U72900MH2020PTC000000"
@@ -1026,12 +1032,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       profile: { ...prev.profile, cinNumber: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-mono font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div className="sm:col-span-2 md:col-span-3">
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Company Description & About Bio
                 </label>
                 <textarea
@@ -1045,7 +1051,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       careerPortal: { ...prev.careerPortal, aboutCompany: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
             </div>
@@ -1057,15 +1063,15 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 2: SUPER ADMIN & SIGNUP METADATA
          ========================================================================= */}
       {activeSubTab === "admin" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-6">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <ShieldCheck className="size-4 text-ember" /> Primary Super Admin & Account Owner
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-24px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <ShieldCheck className="size-16px text-ember" /> Primary Super Admin & Account Owner
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px text-xs">
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Super Admin Full Name
                 </label>
                 <input
@@ -1077,12 +1083,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       admin: { ...prev.admin, fullName: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Primary Work Email
                 </label>
                 <input
@@ -1094,12 +1100,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       admin: { ...prev.admin, workEmail: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Mobile / Phone Number
                 </label>
                 <input
@@ -1111,12 +1117,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       admin: { ...prev.admin, phone: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Job Designation
                 </label>
                 <input
@@ -1129,12 +1135,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       admin: { ...prev.admin, jobTitle: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Billing & Invoices Contact Email
                 </label>
                 <input
@@ -1147,7 +1153,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       admin: { ...prev.admin, billingEmail: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember"
                 />
               </div>
             </div>
@@ -1159,16 +1165,16 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 3: OFFICE LOCATIONS & REMOTE POLICY
          ========================================================================= */}
       {activeSubTab === "locations" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-24px animate-fadeIn">
           {/* Head Office */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <MapPin className="size-4 text-ember" /> Headquarters Location
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <MapPin className="size-16px text-ember" /> Headquarters Location
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-16px text-xs">
               <div className="sm:col-span-2 md:col-span-3">
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Street Address
                 </label>
                 <input
@@ -1183,12 +1189,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">City</label>
+                <label className="block text-muted-foreground font-semibold mb-4px">City</label>
                 <input
                   type="text"
                   value={formData.officeLocations.headOffice.city}
@@ -1201,12 +1207,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   State / Province
                 </label>
                 <input
@@ -1221,12 +1227,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Pincode / ZIP
                 </label>
                 <input
@@ -1241,35 +1247,35 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
           </div>
 
           {/* Branch Offices Management */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                <MapPin className="size-4 text-ember" /> Regional & Branch Offices (
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <div className="flex items-center justify-between border-b border-border pb-12px">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-8px">
+                <MapPin className="size-16px text-ember" /> Regional & Branch Offices (
                 {formData.officeLocations.branchOffices.length})
               </h2>
             </div>
 
             {/* List Existing Branches */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12px text-xs">
               {formData.officeLocations.branchOffices.map((branch) => (
                 <div
                   key={branch.id}
-                  className="p-4 border border-border rounded-xl bg-card flex items-start justify-between gap-3"
+                  className="p-16px border border-border rounded-xl bg-card flex items-start justify-between gap-12px"
                 >
-                  <div className="space-y-1">
+                  <div className="space-y-4px">
                     <p className="font-bold text-foreground text-sm">{branch.name}</p>
                     <p className="text-muted-foreground">
                       {branch.address}, {branch.city}, {branch.state} - {branch.pincode} (
                       {branch.country})
                     </p>
-                    <span className="inline-block text-[10.5px] px-2 py-0.5 rounded bg-secondary text-secondary-foreground font-mono">
+                    <span className="inline-block text-10.5px px-8px py-2px rounded bg-secondary text-secondary-foreground font-mono">
                       Capacity: {branch.capacity} Seats
                     </span>
                   </div>
@@ -1288,52 +1294,52 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         "Removed branch " + branch.name + " (click Save to DB to persist)",
                       );
                     }}
-                    className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors cursor-pointer"
+                    className="p-6px text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors cursor-pointer"
                   >
-                    <Trash2 className="size-4" />
+                    <Trash2 className="size-16px" />
                   </button>
                 </div>
               ))}
             </div>
 
             {/* Add Branch Form */}
-            <div className="border-t border-border pt-4 space-y-3 text-xs">
+            <div className="border-t border-border pt-16px space-y-12px text-xs">
               <h3 className="font-bold text-foreground">Add New Regional Office</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
                 <input
                   type="text"
                   placeholder="Branch Name (e.g. Pune R&D Center)"
                   value={newBranch.name}
                   onChange={(e) => setNewBranch({ ...newBranch, name: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <input
                   type="text"
                   placeholder="Street Address"
                   value={newBranch.address}
                   onChange={(e) => setNewBranch({ ...newBranch, address: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <input
                   type="text"
                   placeholder="City"
                   value={newBranch.city}
                   onChange={(e) => setNewBranch({ ...newBranch, city: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <input
                   type="text"
                   placeholder="State"
                   value={newBranch.state}
                   onChange={(e) => setNewBranch({ ...newBranch, state: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <input
                   type="text"
                   placeholder="Pincode"
                   value={newBranch.pincode}
                   onChange={(e) => setNewBranch({ ...newBranch, pincode: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <button
                   onClick={() => {
@@ -1364,25 +1370,25 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         "' to front-end. Click Save to persist.",
                     );
                   }}
-                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center justify-center gap-6px cursor-pointer shadow-xs"
                 >
-                  <Plus className="size-4" /> Add Branch
+                  <Plus className="size-16px" /> Add Branch
                 </button>
               </div>
             </div>
           </div>
 
           {/* Remote Policy & Working Hours */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Globe className="size-4 text-ember" /> Remote Hiring Policy & Corporate Calendar
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Globe className="size-16px text-ember" /> Remote Hiring Policy & Corporate Calendar
             </h2>
 
-            <div className="space-y-4">
-              <label className="flex items-center justify-between p-4 rounded-xl border border-border bg-card cursor-pointer">
+            <div className="space-y-16px">
+              <label className="flex items-center justify-between p-16px rounded-xl border border-border bg-card cursor-pointer">
                 <div>
                   <p className="font-bold text-foreground">Allow Remote Work & Hiring Worldwide</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-11px text-muted-foreground">
                     Enables remote work flags across all job requisitions and candidate
                     applications.
                   </p>
@@ -1402,13 +1408,13 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="accent-ember size-4 cursor-pointer"
+                  className="accent-ember size-16px cursor-pointer"
                 />
               </label>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
                 <div>
-                  <label className="block text-muted-foreground font-semibold mb-1">
+                  <label className="block text-muted-foreground font-semibold mb-4px">
                     Standard Working Hours Window
                   </label>
                   <input
@@ -1420,12 +1426,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         officeLocations: { ...prev.officeLocations, workingHours: e.target.value },
                       }))
                     }
-                    className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                    className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-muted-foreground font-semibold mb-1">
+                  <label className="block text-muted-foreground font-semibold mb-4px">
                     Corporate Holiday Calendar Policy
                   </label>
                   <input
@@ -1440,7 +1446,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         },
                       }))
                     }
-                    className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                    className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                   />
                 </div>
               </div>
@@ -1453,39 +1459,39 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 4: HR TEAM MEMBERS & USER ROLES
          ========================================================================= */}
       {activeSubTab === "team" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <div className="flex flex-wrap items-center justify-between gap-12px border-b border-border pb-12px">
               <div>
-                <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                  <Users className="size-4 text-ember" /> HR Team Directory & Access Control
+                <h2 className="text-base font-bold text-foreground flex items-center gap-8px">
+                  <Users className="size-16px text-ember" /> HR Team Directory & Access Control
                 </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-2px">
                   Manage recruiter, hiring manager, and interviewer accounts for your company.
                 </p>
               </div>
             </div>
 
             {/* List Team Members */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12px text-xs">
               {(formData.hrTeam || []).map((member) => (
                 <div
                   key={member.id}
-                  className="p-4 border border-border rounded-xl bg-card flex items-start justify-between gap-3"
+                  className="p-16px border border-border rounded-xl bg-card flex items-start justify-between gap-12px"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="size-10 rounded-full bg-ember/15 text-ember font-bold text-sm flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-12px">
+                    <div className="size-40px rounded-full bg-ember/15 text-ember font-bold text-sm flex items-center justify-center shrink-0">
                       {member.name.substring(0, 2).toUpperCase()}
                     </div>
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
+                    <div className="space-y-2px">
+                      <div className="flex items-center gap-8px">
                         <p className="font-bold text-foreground">{member.name}</p>
-                        <span className="text-[10px] px-2 py-0.2 rounded-full font-semibold bg-ember/15 text-ember border border-ember/20">
+                        <span className="text-10px px-8px py-0.8px rounded-full font-semibold bg-ember/15 text-ember border border-ember/20">
                           {member.role}
                         </span>
                       </div>
-                      <p className="text-muted-foreground text-[11px]">{member.email}</p>
-                      <p className="text-muted-foreground text-[10.5px]">
+                      <p className="text-muted-foreground text-11px">{member.email}</p>
+                      <p className="text-muted-foreground text-10.5px">
                         {member.designation} · {member.department}
                       </p>
                     </div>
@@ -1501,36 +1507,36 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         "Removed team member " + member.name + " (click Save to DB to persist)",
                       );
                     }}
-                    className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors cursor-pointer"
+                    className="p-6px text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors cursor-pointer"
                   >
-                    <Trash2 className="size-4" />
+                    <Trash2 className="size-16px" />
                   </button>
                 </div>
               ))}
             </div>
 
             {/* Add Team Member Form */}
-            <div className="border-t border-border pt-4 space-y-3 text-xs">
+            <div className="border-t border-border pt-16px space-y-12px text-xs">
               <h3 className="font-bold text-foreground">Add New Team Member</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12px">
                 <input
                   type="text"
                   placeholder="Full Name"
                   value={newTeamMember.name}
                   onChange={(e) => setNewTeamMember({ ...newTeamMember, name: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <input
                   type="email"
                   placeholder="Work Email"
                   value={newTeamMember.email}
                   onChange={(e) => setNewTeamMember({ ...newTeamMember, email: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember"
                 />
                 <select
                   value={newTeamMember.role}
                   onChange={(e) => setNewTeamMember({ ...newTeamMember, role: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember cursor-pointer"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember cursor-pointer"
                 >
                   <option value="HR Admin">HR Admin</option>
                   <option value="Recruiter">Recruiter</option>
@@ -1567,9 +1573,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         "' to front-end team. Click Save to persist to DB.",
                     );
                   }}
-                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center justify-center gap-6px cursor-pointer shadow-xs"
                 >
-                  <Plus className="size-4" /> Add Member
+                  <Plus className="size-16px" /> Add Member
                 </button>
               </div>
             </div>
@@ -1581,19 +1587,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 5: DEPARTMENTS & JOB DESIGNATIONS
          ========================================================================= */}
       {activeSubTab === "org_structure" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-24px animate-fadeIn">
           {/* Departments */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Network className="size-4 text-ember" /> Company Departments (
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Network className="size-16px text-ember" /> Company Departments (
               {formData.departments.length})
             </h2>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-8px">
               {formData.departments.map((dept) => (
                 <div
                   key={dept}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-semibold text-foreground shadow-2xs"
+                  className="inline-flex items-center gap-8px px-12px py-6px rounded-xl bg-card border border-border text-xs font-semibold text-foreground shadow-2xs"
                 >
                   <span>{dept}</span>
                   <button
@@ -1608,19 +1614,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                     }}
                     className="text-muted-foreground hover:text-destructive cursor-pointer"
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 className="size-14px" />
                   </button>
                 </div>
               ))}
             </div>
 
-            <div className="flex gap-2 pt-2 text-xs">
+            <div className="flex gap-8px pt-8px text-xs">
               <input
                 type="text"
                 placeholder="Type department name..."
                 value={newDepartmentInput}
                 onChange={(e) => setNewDepartmentInput(e.target.value)}
-                className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember flex-1"
+                className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember flex-1"
               />
               <button
                 onClick={() => {
@@ -1634,18 +1640,18 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                   setNewDepartmentInput("");
                   toast.info("Department added to front-end! Click Save to DB to persist.");
                 }}
-                className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center gap-6px cursor-pointer shadow-xs"
               >
-                <Plus className="size-4" /> Add Department
+                <Plus className="size-16px" /> Add Department
               </button>
             </div>
 
             {/* Quick Suggestions */}
-            <div className="pt-2 border-t border-border">
-              <p className="text-[11px] text-muted-foreground font-semibold mb-2">
+            <div className="pt-8px border-t border-border">
+              <p className="text-11px text-muted-foreground font-semibold mb-8px">
                 Quick Add Suggestions:
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-6px">
                 {DEFAULT_DEPARTMENTS_SUGGESTIONS.filter(
                   (d) => !formData.departments.includes(d),
                 ).map((sug) => (
@@ -1655,7 +1661,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       setFormData((prev) => ({ ...prev, departments: [...prev.departments, sug] }));
                       toast.info("Added " + sug + " to front-end");
                     }}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-card border border-border/70 hover:border-ember text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                    className="text-11px px-10px py-4px rounded-lg bg-card border border-border/70 hover:border-ember text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
                   >
                     + {sug}
                   </button>
@@ -1665,17 +1671,17 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* Job Titles */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Briefcase className="size-4 text-ember" /> Job Designations & Roles (
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Briefcase className="size-16px text-ember" /> Job Designations & Roles (
               {formData.jobTitles.length})
             </h2>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-8px">
               {formData.jobTitles.map((title) => (
                 <div
                   key={title}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-semibold text-foreground shadow-2xs"
+                  className="inline-flex items-center gap-8px px-12px py-6px rounded-xl bg-card border border-border text-xs font-semibold text-foreground shadow-2xs"
                 >
                   <span>{title}</span>
                   <button
@@ -1688,19 +1694,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                     }}
                     className="text-muted-foreground hover:text-destructive cursor-pointer"
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 className="size-14px" />
                   </button>
                 </div>
               ))}
             </div>
 
-            <div className="flex gap-2 pt-2 text-xs">
+            <div className="flex gap-8px pt-8px text-xs">
               <input
                 type="text"
                 placeholder="Type job designation..."
                 value={newJobTitleInput}
                 onChange={(e) => setNewJobTitleInput(e.target.value)}
-                className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember flex-1"
+                className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember flex-1"
               />
               <button
                 onClick={() => {
@@ -1714,18 +1720,18 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                   setNewJobTitleInput("");
                   toast.info("Job title added to front-end! Click Save to DB to persist.");
                 }}
-                className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center gap-6px cursor-pointer shadow-xs"
               >
-                <Plus className="size-4" /> Add Designation
+                <Plus className="size-16px" /> Add Designation
               </button>
             </div>
 
             {/* Quick Suggestions */}
-            <div className="pt-2 border-t border-border">
-              <p className="text-[11px] text-muted-foreground font-semibold mb-2">
+            <div className="pt-8px border-t border-border">
+              <p className="text-11px text-muted-foreground font-semibold mb-8px">
                 Quick Add Suggestions:
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-6px">
                 {DEFAULT_JOB_TITLES_SUGGESTIONS.filter((j) => !formData.jobTitles.includes(j)).map(
                   (sug) => (
                     <button
@@ -1734,7 +1740,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         setFormData((prev) => ({ ...prev, jobTitles: [...prev.jobTitles, sug] }));
                         toast.info("Added " + sug + " to front-end");
                       }}
-                      className="text-[11px] px-2.5 py-1 rounded-lg bg-card border border-border/70 hover:border-ember text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                      className="text-11px px-10px py-4px rounded-lg bg-card border border-border/70 hover:border-ember text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
                     >
                       + {sug}
                     </button>
@@ -1750,53 +1756,53 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 6: RECRUITMENT PIPELINE STAGES & SLA
          ========================================================================= */}
       {activeSubTab === "pipeline" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <div className="flex flex-wrap items-center justify-between gap-12px border-b border-border pb-12px">
               <div>
-                <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                  <GitMerge className="size-4 text-ember" /> Custom Recruitment Pipeline Stages (
+                <h2 className="text-base font-bold text-foreground flex items-center gap-8px">
+                  <GitMerge className="size-16px text-ember" /> Custom Recruitment Pipeline Stages (
                   {formData.recruitmentWorkflow.length})
                 </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-2px">
                   Configure SLA turnarounds, micro-stage advancement triggers, and color themes.
                 </p>
               </div>
 
               <button
                 onClick={resetToDefault28Stages}
-                className="text-xs text-ember font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs text-ember font-semibold hover:underline flex items-center gap-4px cursor-pointer"
               >
-                <RefreshCw className="size-3.5" /> Reset to 28 Micro-Stages
+                <RefreshCw className="size-14px" /> Reset to 28 Micro-Stages
               </button>
             </div>
 
             {/* List Stages */}
-            <div className="space-y-2.5 text-xs max-h-[480px] overflow-y-auto pr-1">
+            <div className="space-y-10px text-xs max-h-480px overflow-y-auto pr-4px">
               {formData.recruitmentWorkflow.map((stage, idx) => (
                 <div
                   key={stage.id}
-                  className="p-3 border border-border rounded-xl bg-card flex flex-wrap items-center justify-between gap-3 hover:border-ember/40 transition-colors"
+                  className="p-12px border border-border rounded-xl bg-card flex flex-wrap items-center justify-between gap-12px hover:border-ember/40 transition-colors"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-12px">
                     <span
-                      className="size-3.5 rounded-full shrink-0"
+                      className="size-14px rounded-full shrink-0"
                       style={{ backgroundColor: stage.color }}
                     />
                     <div>
                       <p className="font-bold text-foreground">
                         {idx + 1}. {stage.name}
                       </p>
-                      <p className="text-muted-foreground text-[11px]">
+                      <p className="text-muted-foreground text-11px">
                         {stage.description || "Micro-stage"} · SLA Turnaround:{" "}
                         {stage.slaHours ?? 24} hours
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
-                      <span className="text-[11px] text-muted-foreground">SLA (hrs):</span>
+                  <div className="flex items-center gap-12px">
+                    <div className="flex items-center gap-4px">
+                      <span className="text-11px text-muted-foreground">SLA (hrs):</span>
                       <input
                         type="number"
                         value={stage.slaHours ?? 24}
@@ -1806,7 +1812,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                           updated[idx] = { ...stage, slaHours: val };
                           setFormData((prev) => ({ ...prev, recruitmentWorkflow: updated }));
                         }}
-                        className="w-16 bg-surface border border-border rounded-lg px-2 py-1 text-center font-mono text-xs text-foreground focus:outline-none focus:border-ember"
+                        className="w-64px bg-surface border border-border rounded-lg px-8px py-4px text-center font-mono text-xs text-foreground focus:outline-none focus:border-ember"
                       />
                     </div>
 
@@ -1820,9 +1826,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         }));
                         toast.info("Removed stage '" + stage.name + "' from front-end");
                       }}
-                      className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg cursor-pointer"
+                      className="p-6px text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg cursor-pointer"
                     >
-                      <Trash2 className="size-4" />
+                      <Trash2 className="size-16px" />
                     </button>
                   </div>
                 </div>
@@ -1830,15 +1836,15 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
             </div>
 
             {/* Add Custom Stage */}
-            <div className="border-t border-border pt-4 space-y-3 text-xs">
+            <div className="border-t border-border pt-16px space-y-12px text-xs">
               <h3 className="font-bold text-foreground">Add Custom Stage</h3>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-12px">
                 <input
                   type="text"
                   placeholder="Stage Name (e.g. AI Technical Screening)"
                   value={newStageInput.name}
                   onChange={(e) => setNewStageInput({ ...newStageInput, name: e.target.value })}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember flex-1"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember flex-1"
                 />
                 <input
                   type="number"
@@ -1847,7 +1853,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                   onChange={(e) =>
                     setNewStageInput({ ...newStageInput, slaHours: parseInt(e.target.value) || 24 })
                   }
-                  className="w-24 bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember font-mono"
+                  className="w-96px bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember font-mono"
                 />
                 <button
                   onClick={() => {
@@ -1872,9 +1878,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                     });
                     toast.info("Added stage '" + newStage.name + "' to front-end");
                   }}
-                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center gap-6px cursor-pointer shadow-xs"
                 >
-                  <Plus className="size-4" /> Add Stage
+                  <Plus className="size-16px" /> Add Stage
                 </button>
               </div>
             </div>
@@ -1886,27 +1892,27 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 7: CANDIDATE VERIFICATION DOCUMENTS
          ========================================================================= */}
       {activeSubTab === "candidate_docs" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <FileCheck className="size-4 text-ember" /> Candidate Verification & Onboarding
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <FileCheck className="size-16px text-ember" /> Candidate Verification & Onboarding
               Documents Matrix
             </h2>
 
             <div className="overflow-x-auto border border-border rounded-xl bg-card">
               <table className="w-full text-left text-xs">
-                <thead className="bg-surface border-b border-border text-muted-foreground font-bold uppercase text-[10px]">
+                <thead className="bg-surface border-b border-border text-muted-foreground font-bold uppercase text-10px">
                   <tr>
-                    <th className="p-3.5">Document Requirement</th>
-                    <th className="p-3.5 text-center">Enable Upload</th>
-                    <th className="p-3.5 text-center">Mandatory / Strict Blocking</th>
+                    <th className="p-14px">Document Requirement</th>
+                    <th className="p-14px text-center">Enable Upload</th>
+                    <th className="p-14px text-center">Mandatory / Strict Blocking</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
                   {Object.entries(formData.candidateDocuments).map(([docKey, config]) => (
                     <tr key={docKey} className="hover:bg-surface/50 transition-colors">
-                      <td className="p-3.5 font-bold text-foreground">{docKey}</td>
-                      <td className="p-3.5 text-center">
+                      <td className="p-14px font-bold text-foreground">{docKey}</td>
+                      <td className="p-14px text-center">
                         <input
                           type="checkbox"
                           checked={config.enabled}
@@ -1919,10 +1925,10 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                               },
                             }))
                           }
-                          className="accent-ember size-4 cursor-pointer"
+                          className="accent-ember size-16px cursor-pointer"
                         />
                       </td>
-                      <td className="p-3.5 text-center">
+                      <td className="p-14px text-center">
                         <input
                           type="checkbox"
                           checked={config.required}
@@ -1935,7 +1941,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                               },
                             }))
                           }
-                          className="accent-ember size-4 cursor-pointer"
+                          className="accent-ember size-16px cursor-pointer"
                         />
                       </td>
                     </tr>
@@ -1951,15 +1957,16 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 8: INTERVIEW DEFAULTS & SCORECARDS
          ========================================================================= */}
       {activeSubTab === "interviews" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-6">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Calendar className="size-4 text-ember" /> Interview Scheduling & Evaluation Defaults
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-24px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Calendar className="size-16px text-ember" /> Interview Scheduling & Evaluation
+              Defaults
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px text-xs">
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Default Meeting Platform
                 </label>
                 <select
@@ -1973,7 +1980,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember cursor-pointer"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember cursor-pointer"
                 >
                   <option value="Google Meet">Google Meet</option>
                   <option value="Zoom">Zoom</option>
@@ -1983,7 +1990,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Default Interview Slot Duration
                 </label>
                 <select
@@ -1997,7 +2004,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember cursor-pointer"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember cursor-pointer"
                 >
                   <option value="15">15 Minutes (Screening)</option>
                   <option value="30">30 Minutes (Standard)</option>
@@ -2008,7 +2015,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Custom Video Platform Link Pattern (if applicable)
                 </label>
                 <input
@@ -2024,19 +2031,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
 
             {/* Scorecard Templates */}
-            <div className="border-t border-border pt-4 space-y-3 text-xs">
+            <div className="border-t border-border pt-16px space-y-12px text-xs">
               <h3 className="font-bold text-foreground">Scorecard Evaluation Criteria Templates</h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-8px">
                 {formData.interviewSettings.scorecardTemplates.map((template) => (
                   <span
                     key={template}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border text-foreground font-semibold shadow-2xs"
+                    className="inline-flex items-center gap-8px px-12px py-6px rounded-xl bg-card border border-border text-foreground font-semibold shadow-2xs"
                   >
                     {template}
                     <button
@@ -2053,19 +2060,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       }
                       className="text-muted-foreground hover:text-destructive cursor-pointer"
                     >
-                      <Trash2 className="size-3.5" />
+                      <Trash2 className="size-14px" />
                     </button>
                   </span>
                 ))}
               </div>
 
-              <div className="flex gap-2 pt-2">
+              <div className="flex gap-8px pt-8px">
                 <input
                   type="text"
                   placeholder="New evaluation criteria (e.g. System Design Mastery)..."
                   value={newScorecardTemplateInput}
                   onChange={(e) => setNewScorecardTemplateInput(e.target.value)}
-                  className="bg-card border border-border rounded-xl px-3.5 py-2 text-foreground focus:outline-none focus:border-ember flex-1"
+                  className="bg-card border border-border rounded-xl px-14px py-8px text-foreground focus:outline-none focus:border-ember flex-1"
                 />
                 <button
                   onClick={() => {
@@ -2083,9 +2090,9 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                     setNewScorecardTemplateInput("");
                     toast.info("Added criteria template to front-end");
                   }}
-                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-ember hover:bg-ember/90 text-ember-foreground font-semibold px-16px py-8px rounded-xl flex items-center gap-6px cursor-pointer shadow-xs"
                 >
-                  <Plus className="size-4" /> Add Criteria
+                  <Plus className="size-16px" /> Add Criteria
                 </button>
               </div>
             </div>
@@ -2097,15 +2104,15 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 9: EMAIL & AUTOMATION TRIGGERS
          ========================================================================= */}
       {activeSubTab === "email_comms" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-6">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Mail className="size-4 text-ember" /> Email Inboxes & Automated Candidate Triggers
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-24px">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Mail className="size-16px text-ember" /> Email Inboxes & Automated Candidate Triggers
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-16px text-xs">
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Recruitment Outbox Email
                 </label>
                 <input
@@ -2117,12 +2124,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       emailConfig: { ...prev.emailConfig, recruitmentEmail: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Reply-To Address
                 </label>
                 <input
@@ -2134,12 +2141,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       emailConfig: { ...prev.emailConfig, replyEmail: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Career Inquiries Email
                 </label>
                 <input
@@ -2151,19 +2158,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       emailConfig: { ...prev.emailConfig, careerEmail: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
 
             {/* Email Triggers */}
-            <div className="border-t border-border pt-4 space-y-3 text-xs">
+            <div className="border-t border-border pt-16px space-y-12px text-xs">
               <h3 className="font-bold text-foreground">Automated Notification Triggers</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-12px">
                 {Object.entries(formData.emailConfig.autoEmails).map(([key, enabled]) => (
                   <label
                     key={key}
-                    className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card cursor-pointer"
+                    className="flex items-center justify-between p-14px rounded-xl border border-border bg-card cursor-pointer"
                   >
                     <span className="capitalize font-semibold text-foreground">
                       {key.replace(/([A-Z])/g, " $1")}
@@ -2180,7 +2187,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                           },
                         }))
                       }
-                      className="accent-ember size-4 cursor-pointer"
+                      className="accent-ember size-16px cursor-pointer"
                     />
                   </label>
                 ))}
@@ -2194,15 +2201,15 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 10: CAREER PORTAL & CANDIDATE EXPERIENCE
          ========================================================================= */}
       {activeSubTab === "career_portal" && (
-        <div className="space-y-6 animate-fadeIn">
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Globe className="size-4 text-ember" /> Public Career Portal Configuration
+        <div className="space-y-24px animate-fadeIn">
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Globe className="size-16px text-ember" /> Public Career Portal Configuration
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Public Jobs Portal URL
                 </label>
                 <input
@@ -2214,12 +2221,12 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       careerPortal: { ...prev.careerPortal, url: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-mono text-xs focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-mono text-xs focus:outline-none focus:border-ember"
                 />
               </div>
 
               <div>
-                <label className="block text-muted-foreground font-semibold mb-1">
+                <label className="block text-muted-foreground font-semibold mb-4px">
                   Career Portal Headline
                 </label>
                 <input
@@ -2231,20 +2238,20 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                       careerPortal: { ...prev.careerPortal, aboutCompany: e.target.value },
                     }))
                   }
-                  className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-foreground font-medium focus:outline-none focus:border-ember"
+                  className="w-full bg-card border border-border rounded-xl px-14px py-10px text-foreground font-medium focus:outline-none focus:border-ember"
                 />
               </div>
             </div>
 
             {/* Application form fields requirements */}
-            <div className="border-t border-border pt-4 space-y-3">
+            <div className="border-t border-border pt-16px space-y-12px">
               <h3 className="font-bold text-foreground">Application Form Requirements</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-12px">
                 {Object.entries(formData.careerPortal.applicationFormFields).map(
                   ([key, enabled]) => (
                     <label
                       key={key}
-                      className="flex items-center justify-between p-3 rounded-xl border border-border bg-card cursor-pointer"
+                      className="flex items-center justify-between p-12px rounded-xl border border-border bg-card cursor-pointer"
                     >
                       <span className="font-semibold text-foreground capitalize">
                         {key.replace(/^require/, "").replace(/([A-Z])/g, " $1")}
@@ -2264,7 +2271,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                             },
                           }))
                         }
-                        className="accent-ember size-4 cursor-pointer"
+                        className="accent-ember size-16px cursor-pointer"
                       />
                     </label>
                   ),
@@ -2274,16 +2281,16 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* Candidate Experience Features */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Sparkles className="size-4 text-ember" /> Candidate Experience Enhancements
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Sparkles className="size-16px text-ember" /> Candidate Experience Enhancements
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12px">
               {Object.entries(formData.candidateExperience).map(([key, enabled]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card cursor-pointer"
+                  className="flex items-center justify-between p-14px rounded-xl border border-border bg-card cursor-pointer"
                 >
                   <span className="capitalize font-semibold text-foreground">
                     {key.replace(/([A-Z])/g, " $1")}
@@ -2300,7 +2307,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         },
                       }))
                     }
-                    className="accent-ember size-4 cursor-pointer"
+                    className="accent-ember size-16px cursor-pointer"
                   />
                 </label>
               ))}
@@ -2313,18 +2320,19 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 11: IT PROVISIONING & SOFTWARE CONNECTORS
          ========================================================================= */}
       {activeSubTab === "it_integrations" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-24px animate-fadeIn">
           {/* IT Provisioning */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Laptop className="size-4 text-ember" /> IT Equipment & Account Provisioning Workflows
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Laptop className="size-16px text-ember" /> IT Equipment & Account Provisioning
+              Workflows
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
               {Object.entries(formData.itSetup).map(([key, enabled]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card cursor-pointer"
+                  className="flex items-center justify-between p-14px rounded-xl border border-border bg-card cursor-pointer"
                 >
                   <span className="capitalize font-semibold text-foreground">
                     {key.replace(/([A-Z])/g, " $1")}
@@ -2338,7 +2346,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         itSetup: { ...prev.itSetup, [key]: e.target.checked },
                       }))
                     }
-                    className="accent-ember size-4 cursor-pointer"
+                    className="accent-ember size-16px cursor-pointer"
                   />
                 </label>
               ))}
@@ -2346,16 +2354,16 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* Integrations */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Puzzle className="size-4 text-ember" /> Multi-Channel Connectors & HRIS Sync
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Puzzle className="size-16px text-ember" /> Multi-Channel Connectors & HRIS Sync
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
               {Object.entries(formData.integrations).map(([key, enabled]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card cursor-pointer"
+                  className="flex items-center justify-between p-14px rounded-xl border border-border bg-card cursor-pointer"
                 >
                   <span className="capitalize font-semibold text-foreground">
                     {key.replace(/([A-Z])/g, " $1")}
@@ -2369,7 +2377,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                         integrations: { ...prev.integrations, [key]: e.target.checked },
                       }))
                     }
-                    className="accent-ember size-4 cursor-pointer"
+                    className="accent-ember size-16px cursor-pointer"
                   />
                 </label>
               ))}
@@ -2382,21 +2390,25 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           SUB-TAB 12: APPROVAL MATRIX, NOTIFICATIONS & SYSTEM SECURITY
          ========================================================================= */}
       {activeSubTab === "approvals_system" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-24px animate-fadeIn">
           {/* Approval Matrix */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <ShieldCheck className="size-4 text-ember" /> Multi-Stage Governance & Approval Matrix
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <ShieldCheck className="size-16px text-ember" /> Multi-Stage Governance & Approval
+              Matrix
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12px">
               {Object.entries(formData.approvalMatrix).map(([key, config]) => (
-                <div key={key} className="p-3.5 rounded-xl border border-border bg-card space-y-2">
+                <div
+                  key={key}
+                  className="p-14px rounded-xl border border-border bg-card space-y-8px"
+                >
                   <p className="font-bold text-foreground capitalize">
                     {key.replace(/([A-Z])/g, " $1")}
                   </p>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-muted-foreground">Approver Role:</span>
+                  <div className="flex items-center justify-between gap-8px">
+                    <span className="text-11px text-muted-foreground">Approver Role:</span>
                     <select
                       value={config.approverRole}
                       onChange={(e) =>
@@ -2408,7 +2420,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                           },
                         }))
                       }
-                      className="bg-surface border border-border rounded-lg px-2 py-1 text-xs text-foreground focus:outline-none cursor-pointer"
+                      className="bg-surface border border-border rounded-lg px-8px py-4px text-xs text-foreground focus:outline-none cursor-pointer"
                     >
                       <option value="Admin">Admin</option>
                       <option value="HR Head">HR Head</option>
@@ -2423,17 +2435,17 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* Notification Channels */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-              <Bell className="size-4 text-ember" /> Notification Delivery Channels
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px">
+              <Bell className="size-16px text-ember" /> Notification Delivery Channels
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-12px">
               {Object.entries(formData.notificationPreferences.channels).map(
                 ([channel, enabled]) => (
                   <label
                     key={channel}
-                    className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card cursor-pointer"
+                    className="flex items-center justify-between p-14px rounded-xl border border-border bg-card cursor-pointer"
                   >
                     <span className="capitalize font-semibold text-foreground">{channel}</span>
                     <input
@@ -2451,7 +2463,7 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
                           },
                         }))
                       }
-                      className="accent-ember size-4 cursor-pointer"
+                      className="accent-ember size-16px cursor-pointer"
                     />
                   </label>
                 ),
@@ -2460,42 +2472,42 @@ export const CompanySettingsComponent: React.FC<CompanySettingsProps> = ({ state
           </div>
 
           {/* System Metadata & API Key */}
-          <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs space-y-4 text-xs font-mono">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2 border-b border-border pb-3 font-sans">
-              <Key className="size-4 text-ember" /> System Identifiers & API Keys
+          <div className="bg-surface border border-border rounded-2xl p-24px shadow-xs space-y-16px text-xs font-mono">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-8px border-b border-border pb-12px font-sans">
+              <Key className="size-16px text-ember" /> System Identifiers & API Keys
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3.5 bg-card border border-border rounded-xl flex items-center justify-between">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px">
+              <div className="p-14px bg-card border border-border rounded-xl flex items-center justify-between">
                 <span className="text-muted-foreground font-sans text-xs">Tenant ID:</span>
                 <span className="font-bold text-foreground">
                   {formData.systemMetadata?.tenantId || "tenant-default"}
                 </span>
               </div>
-              <div className="p-3.5 bg-card border border-border rounded-xl flex items-center justify-between">
+              <div className="p-14px bg-card border border-border rounded-xl flex items-center justify-between">
                 <span className="text-muted-foreground font-sans text-xs">Company Slug:</span>
                 <span className="font-bold text-foreground">{formData.profile.subdomain}</span>
               </div>
 
-              <div className="p-3.5 bg-card border border-border rounded-xl flex items-center justify-between sm:col-span-2">
+              <div className="p-14px bg-card border border-border rounded-xl flex items-center justify-between sm:col-span-2">
                 <span className="text-muted-foreground font-sans text-xs">Secret API Key:</span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-8px">
                   <span className="text-ember font-bold truncate max-w-xs sm:max-w-md">
                     {formData.systemMetadata?.apiKey || "tf_live_default_key"}
                   </span>
                   <button
                     onClick={copyApiKeyToClipboard}
-                    className="p-1.5 rounded-lg bg-surface border border-border hover:bg-accent text-foreground cursor-pointer shadow-2xs"
+                    className="p-6px rounded-lg bg-surface border border-border hover:bg-accent text-foreground cursor-pointer shadow-2xs"
                     title="Copy API Key"
                   >
-                    <Copy className="size-3.5" />
+                    <Copy className="size-14px" />
                   </button>
                   <button
                     onClick={regenerateApiKey}
-                    className="p-1.5 rounded-lg bg-surface border border-border hover:bg-accent text-foreground cursor-pointer shadow-2xs"
+                    className="p-6px rounded-lg bg-surface border border-border hover:bg-accent text-foreground cursor-pointer shadow-2xs"
                     title="Regenerate API Key"
                   >
-                    <RefreshCw className="size-3.5" />
+                    <RefreshCw className="size-14px" />
                   </button>
                 </div>
               </div>

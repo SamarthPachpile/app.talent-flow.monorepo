@@ -93,8 +93,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-2xs h-14 flex items-center px-4 sm:px-6">
-        <div className="w-full flex items-center justify-between gap-3 min-w-0">
+      <header className="fixed top-0px left-0px right-0px z-50 border-b border-border bg-card/95 backdrop-blur-md font-sans shadow-2xs h-56px flex items-center px-16px sm:px-24px">
+        <div className="w-full flex items-center justify-between gap-12px min-w-0px">
           {/* Company Section (Left) */}
           <div
             onClick={() => {
@@ -104,21 +104,21 @@ export const Header: React.FC<HeaderProps> = ({
                 setActiveTab("home");
               }
             }}
-            className="flex items-center gap-2.5 cursor-pointer group shrink-0 min-w-0"
+            className="flex items-center gap-10px cursor-pointer group shrink-0 min-w-0px"
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-xs shadow-xs transition-transform group-hover:scale-105 shrink-0">
+            <span className="grid size-32px place-items-center rounded-lg bg-ember text-ember-foreground font-bold text-xs shadow-xs transition-transform group-hover:scale-105 shrink-0">
               {companyName ? companyName.slice(0, 2).toUpperCase() : "CO"}
             </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <h1 className="font-display text-sm text-foreground font-bold leading-tight group-hover:text-ember transition-colors truncate max-w-140px sm:max-w-[180px]">
+            <div className="min-w-0px">
+              <div className="flex items-center gap-6px min-w-0px">
+                <h1 className="font-display text-sm text-foreground font-bold leading-tight group-hover:text-ember transition-colors truncate max-w-140px sm:max-w-180px">
                   {companyName || "Company Workspace"}
                 </h1>
-                <span className="bg-success/15 text-success border border-success/30 text-9px px-1.5 py-0.5 rounded-full font-semibold shrink-0">
+                <span className="bg-success/15 text-success border border-success/30 text-9px px-6px py-2px rounded-full font-semibold shrink-0">
                   {isCompleted ? "Active" : `${progressPercent}%`}
                 </span>
               </div>
-              <p className="text-10px text-muted-foreground mt-0.5 flex items-center gap-1 truncate max-w-[180px] sm:max-w-240px">
+              <p className="text-10px text-muted-foreground mt-2px flex items-center gap-4px truncate max-w-180px sm:max-w-240px">
                 <span className="font-mono text-ember font-medium truncate">
                   {subdomain || companySlug}.talentflow.hub
                 </span>
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Navigation Tabs (Center) */}
-          <nav className="flex items-center gap-0.5 overflow-x-auto no-scrollbar py-1 whitespace-nowrap">
+          <nav className="flex items-center gap-2px overflow-x-auto no-scrollbar py-4px whitespace-nowrap">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = isCompleted
@@ -144,13 +144,13 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleRouteClick(item.id)}
-                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                  className={`flex items-center gap-6px rounded-md px-10px py-4px text-xs font-medium transition-colors cursor-pointer shrink-0 ${
                     isActive
                       ? "bg-ember text-ember-foreground font-semibold shadow-2xs"
                       : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   }`}
                 >
-                  <Icon className="size-3.5" />
+                  <Icon className="size-14px" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -158,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right Section: Admin Account Info & Sign Out Button */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-12px shrink-0">
             {adminEmail && (
               <div className="text-right hidden xl:block text-11px leading-tight">
                 <p className="text-muted-foreground text-9px uppercase font-semibold tracking-wider">
@@ -173,10 +173,10 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Company Logout Button */}
             <button
               onClick={handleLogoutCompany}
-              className="p-1.5 rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs text-xs"
+              className="p-6px rounded-md bg-surface border border-border text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer flex items-center gap-6px shadow-2xs text-xs"
               title="Sign Out Company Session"
             >
-              <LogOut className="size-3.5 text-ember" />
+              <LogOut className="size-14px text-ember" />
               <span className="text-11px font-medium hidden sm:inline">Sign Out</span>
             </button>
           </div>
@@ -184,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
       </header>
 
       {/* Fixed Navbar Spacer */}
-      <div className="h-14 shrink-0" aria-hidden="true" />
+      <div className="h-56px shrink-0" aria-hidden="true" />
     </>
   );
 };

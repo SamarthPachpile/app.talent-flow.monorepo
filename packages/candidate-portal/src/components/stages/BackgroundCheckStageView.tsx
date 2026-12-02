@@ -30,19 +30,19 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
   const isCleared = backgroundCheck.status === "clear";
 
   return (
-    <div className="space-y-5 font-sans">
+    <div className="space-y-20px font-sans">
       {/* Header */}
-      <div className="bg-card border border-border rounded-lg p-5 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-card border border-border rounded-lg p-20px shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-16px">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-8px">
             {isCleared ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-success/10 text-success text-xs font-semibold border border-success/20 flex items-center gap-1">
-                <CheckCircle2 className="size-3.5" />
+              <span className="px-10px py-2px rounded-full bg-success/10 text-success text-xs font-semibold border border-success/20 flex items-center gap-4px">
+                <CheckCircle2 className="size-14px" />
                 <span>Background Report CLEARED</span>
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-full bg-ember/10 text-ember text-xs font-semibold border border-ember/20 flex items-center gap-1">
-                <ShieldCheck className="size-3.5" />
+              <span className="px-10px py-2px rounded-full bg-ember/10 text-ember text-xs font-semibold border border-ember/20 flex items-center gap-4px">
+                <ShieldCheck className="size-14px" />
                 <span>Background Check In Progress</span>
               </span>
             )}
@@ -50,7 +50,7 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
               Powered by {backgroundCheck.provider}
             </span>
           </div>
-          <h2 className="text-2xl font-display font-normal text-foreground mt-1">
+          <h2 className="text-2xl font-display font-normal text-foreground mt-4px">
             Background Check & Compliance Documents
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -59,33 +59,33 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-20px">
         {/* Documents Upload Section */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="bg-card border border-border rounded-lg p-5 shadow-card">
-            <h3 className="text-lg font-display font-normal text-foreground mb-4 flex items-center gap-2">
-              <FileText className="size-4 text-ember" />
+        <div className="lg:col-span-2 space-y-16px">
+          <div className="bg-card border border-border rounded-lg p-20px shadow-card">
+            <h3 className="text-lg font-display font-normal text-foreground mb-16px flex items-center gap-8px">
+              <FileText className="size-16px text-ember" />
               <span>Required Verification Documents</span>
             </h3>
 
-            <div className="space-y-2.5">
+            <div className="space-y-10px">
               {backgroundCheck.documents.map((doc) => (
                 <div
                   key={doc.id}
-                  className="p-3.5 bg-surface rounded-md border border-border flex items-center justify-between transition-colors"
+                  className="p-14px bg-surface rounded-md border border-border flex items-center justify-between transition-colors"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-12px">
                     <div
-                      className={`p-2 rounded-md ${
+                      className={`p-8px rounded-md ${
                         doc.status === "verified"
                           ? "bg-success/10 text-success"
                           : "bg-card text-muted-foreground border border-border"
                       }`}
                     >
                       {doc.status === "verified" ? (
-                        <CheckCircle2 className="size-4" />
+                        <CheckCircle2 className="size-16px" />
                       ) : (
-                        <FileText className="size-4" />
+                        <FileText className="size-16px" />
                       )}
                     </div>
                     <div>
@@ -95,7 +95,7 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
                   </div>
 
                   {doc.status === "verified" ? (
-                    <span className="text-xs font-semibold text-success bg-success/10 px-2.5 py-0.5 rounded-full border border-success/20">
+                    <span className="text-xs font-semibold text-success bg-success/10 px-10px py-2px rounded-full border border-success/20">
                       Uploaded & Verified
                     </span>
                   ) : (
@@ -104,9 +104,9 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
                         onUploadDoc(doc.id);
                         toast.success(`Uploaded document: ${doc.name}`);
                       }}
-                      className="px-3 py-1.5 rounded-md bg-ember text-ember-foreground font-semibold text-xs flex items-center gap-1.5 shadow-xs hover:bg-ember/90 transition-colors cursor-pointer"
+                      className="px-12px py-6px rounded-md bg-ember text-ember-foreground font-semibold text-xs flex items-center gap-6px shadow-xs hover:bg-ember/90 transition-colors cursor-pointer"
                     >
-                      <Upload className="size-3.5" />
+                      <Upload className="size-14px" />
                       <span>Upload File</span>
                     </button>
                   )}
@@ -117,16 +117,16 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
         </div>
 
         {/* SSN Security & Background Status */}
-        <div className="space-y-5">
-          <div className="bg-card border border-border rounded-lg p-5 shadow-card space-y-4">
-            <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-2">
-              <Lock className="size-4 text-ember" />
+        <div className="space-y-20px">
+          <div className="bg-card border border-border rounded-lg p-20px shadow-card space-y-16px">
+            <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-8px">
+              <Lock className="size-16px text-ember" />
               <span>Identity SSN Consent</span>
             </h3>
 
-            <form onSubmit={handleSSNSubmit} className="space-y-3">
+            <form onSubmit={handleSSNSubmit} className="space-y-12px">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-4px">
                   SSN (Last 4 Digits)
                 </label>
                 <input
@@ -136,26 +136,26 @@ export const BackgroundCheckStageView: React.FC<BackgroundCheckStageViewProps> =
                   onChange={(e) => setSsnInput(e.target.value)}
                   disabled={ssnSaved}
                   placeholder="***-**-4892"
-                  className="w-full px-3 py-2 rounded-md bg-surface border border-border text-foreground font-mono text-xs focus:outline-none focus:border-ember disabled:opacity-60"
+                  className="w-full px-12px py-8px rounded-md bg-surface border border-border text-foreground font-mono text-xs focus:outline-none focus:border-ember disabled:opacity-60"
                 />
               </div>
 
               {!ssnSaved ? (
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-md bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 cursor-pointer shadow-xs"
+                  className="w-full py-8px rounded-md bg-ember text-ember-foreground text-xs font-semibold hover:bg-ember/90 cursor-pointer shadow-xs"
                 >
                   Save Encrypted SSN
                 </button>
               ) : (
-                <div className="text-xs font-semibold text-success bg-success/10 px-3 py-1.5 rounded-md border border-success/20 flex items-center gap-2">
-                  <CheckCircle2 className="size-4" />
+                <div className="text-xs font-semibold text-success bg-success/10 px-12px py-6px rounded-md border border-success/20 flex items-center gap-8px">
+                  <CheckCircle2 className="size-16px" />
                   <span>SSN Consent Signed & Encrypted</span>
                 </div>
               )}
             </form>
 
-            <div className="pt-2 border-t border-border text-11px text-muted-foreground space-y-1">
+            <div className="pt-8px border-t border-border text-11px text-muted-foreground space-y-4px">
               <div className="font-semibold text-foreground">Privacy Notice:</div>
               <p>
                 Your SSN and documents are encrypted using AES-256 and transmitted directly to

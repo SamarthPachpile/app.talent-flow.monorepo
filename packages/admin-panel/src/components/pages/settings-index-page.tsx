@@ -69,21 +69,21 @@ export function AdminSettingsPage() {
 
   return (
     <div className="font-sans">
-      <div className="px-5 py-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-lg bg-ember/15 text-ember font-bold">
-            <Server className="size-5" />
+      <div className="px-20px py-20px flex flex-wrap items-center justify-between gap-16px">
+        <div className="flex items-center gap-12px">
+          <div className="grid size-40px place-items-center rounded-lg bg-ember/15 text-ember font-bold">
+            <Server className="size-20px" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-8px">
               <h2 className="font-display font-semibold text-foreground text-base">
                 MongoDB Atlas & REST API Backend
               </h2>
-              <span className="inline-flex items-center gap-1 bg-success/15 text-success border border-success/30 text-11px px-2.5 py-0.5 rounded-full font-semibold">
-                <CheckCircle2 className="size-3" /> Connected · {backendStatus.database}
+              <span className="inline-flex items-center gap-4px bg-success/15 text-success border border-success/30 text-11px px-10px py-2px rounded-full font-semibold">
+                <CheckCircle2 className="size-12px" /> Connected · {backendStatus.database}
               </span>
             </div>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <p className="text-xs text-muted-foreground mt-2px">
               Database Engine:{" "}
               <span className="text-foreground font-mono">{backendStatus.engine}</span> · Auth:{" "}
               <span className="text-foreground font-mono">{backendStatus.authStatus}</span>
@@ -91,26 +91,26 @@ export function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-12px">
           <Button
             variant="outline"
             size="sm"
             onClick={handleRefreshStatus}
-            className="gap-1.5 text-xs"
+            className="gap-6px text-xs"
           >
-            <RefreshCw className="size-3.5" /> Refresh Status
+            <RefreshCw className="size-14px" /> Refresh Status
           </Button>
           <Button
             onClick={handleSave}
             disabled={loading}
-            className="gap-1.5 text-xs bg-ember hover:bg-ember/90 text-ember-foreground"
+            className="gap-6px text-xs bg-ember hover:bg-ember/90 text-ember-foreground"
           >
-            <Save className="size-3.5" /> {loading ? "Saving..." : "Save Admin Settings"}
+            <Save className="size-14px" /> {loading ? "Saving..." : "Save Admin Settings"}
           </Button>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 px-5 pb-3">
+      <div className="flex flex-wrap gap-8px px-20px pb-12px">
         {[
           { id: "general", label: "Platform General", icon: Shield },
           { id: "health", label: "System Health & Backend", icon: Activity },
@@ -124,13 +124,13 @@ export function AdminSettingsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex items-center gap-8px px-14px py-8px rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 isActive
                   ? "bg-ember text-ember-foreground shadow-xs"
                   : "bg-card border border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon className="size-3.5" />
+              <Icon className="size-14px" />
               <span>{tab.label}</span>
             </button>
           );
@@ -143,8 +143,8 @@ export function AdminSettingsPage() {
           title="Platform System & Infrastructure Control"
           description="Global configuration for the TalentFlow CRM platform backend."
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid gap-16px sm:grid-cols-2">
+            <div className="space-y-8px">
               <Label htmlFor="systemName">System Control Name</Label>
               <Input
                 id="systemName"
@@ -153,7 +153,7 @@ export function AdminSettingsPage() {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-8px">
               <Label htmlFor="environment">Deployment Environment</Label>
               <Select
                 value={settings.environment}
@@ -175,7 +175,7 @@ export function AdminSettingsPage() {
               </Select>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-8px">
               <Label htmlFor="supportEmail">Platform Support Email</Label>
               <Input
                 id="supportEmail"
@@ -185,7 +185,7 @@ export function AdminSettingsPage() {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-8px">
               <Label htmlFor="branding">Global App Title</Label>
               <Input
                 id="branding"
@@ -195,7 +195,7 @@ export function AdminSettingsPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
+          <div className="mt-24px pt-16px border-t border-border flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-foreground">Global Maintenance Mode</p>
               <p className="text-xs text-muted-foreground">
@@ -220,11 +220,11 @@ export function AdminSettingsPage() {
             {healthMetrics.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 bg-surface flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="p-14px bg-surface flex flex-wrap items-center justify-between gap-12px text-xs"
               >
-                <div className="flex items-center gap-3">
-                  <div className="grid size-8 place-items-center rounded bg-accent">
-                    <Cpu className="size-4 text-ember" />
+                <div className="flex items-center gap-12px">
+                  <div className="grid size-32px place-items-center rounded bg-accent">
+                    <Cpu className="size-16px text-ember" />
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">{item.service}</p>
@@ -234,12 +234,12 @@ export function AdminSettingsPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-12px">
                   <span className="font-mono text-muted-foreground text-11px">
                     {item.latencyMs} ms
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded text-10px font-semibold uppercase ${
+                    className={`px-8px py-2px rounded text-10px font-semibold uppercase ${
                       item.status === "healthy"
                         ? "bg-success/15 text-success border border-success/30"
                         : "bg-warning/15 text-warning-foreground border border-warning/30"
@@ -260,8 +260,8 @@ export function AdminSettingsPage() {
           title="Platform Security & Compliance Rules"
           description="Enforce authentication policies, session lifetimes, and IP restrictions across all tenant portals."
         >
-          <div className="space-y-4 text-xs">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-surface">
+          <div className="space-y-16px text-xs">
+            <div className="flex items-center justify-between p-12px rounded-lg border border-border bg-surface">
               <div>
                 <p className="font-semibold text-foreground">
                   Require Multi-Factor Authentication (MFA)
@@ -276,8 +276,8 @@ export function AdminSettingsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px pt-8px">
+              <div className="space-y-8px">
                 <Label>Admin Session Timeout (Minutes)</Label>
                 <Select
                   value={String(settings.sessionTimeoutMinutes)}
@@ -297,7 +297,7 @@ export function AdminSettingsPage() {
                 </Select>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-8px">
                 <Label>Audit Log Retention (Days)</Label>
                 <Select
                   value={String(settings.auditLogRetentionDays)}
@@ -318,7 +318,7 @@ export function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="space-y-2 pt-2">
+            <div className="space-y-8px pt-8px">
               <Label>Allowed IP Whitelist Ranges (CIDR notation)</Label>
               <Input
                 value={settings.allowedIpRanges}
@@ -336,8 +336,8 @@ export function AdminSettingsPage() {
           title="Tenant Quotas & Module Feature Flags"
           description="Control default tenant limits and toggle modules across all onboarding companies."
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-6">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-16px text-xs mb-24px">
+            <div className="space-y-8px">
               <Label>Max Tenant Quota Limit</Label>
               <Input
                 type="number"
@@ -347,7 +347,7 @@ export function AdminSettingsPage() {
                 }
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-8px">
               <Label>Default Seat Limit per Company</Label>
               <Input
                 type="number"
@@ -359,14 +359,14 @@ export function AdminSettingsPage() {
             </div>
           </div>
 
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-12px">
             Global Platform Modules
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-12px text-xs">
             {Object.entries(settings.featureFlags).map(([flagKey, enabled]) => (
               <div
                 key={flagKey}
-                className="flex items-center justify-between p-3 rounded-lg border border-border bg-surface"
+                className="flex items-center justify-between p-12px rounded-lg border border-border bg-surface"
               >
                 <span className="font-semibold text-foreground capitalize">
                   {flagKey.replace("enable", "")} Module
@@ -396,26 +396,26 @@ export function AdminSettingsPage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-surface border-b border-border text-muted-foreground font-semibold uppercase text-10px">
                 <tr>
-                  <th className="p-3">Timestamp</th>
-                  <th className="p-3">Actor / Role</th>
-                  <th className="p-3">Action Executed</th>
-                  <th className="p-3">Target</th>
-                  <th className="p-3">Status</th>
+                  <th className="p-12px">Timestamp</th>
+                  <th className="p-12px">Actor / Role</th>
+                  <th className="p-12px">Action Executed</th>
+                  <th className="p-12px">Target</th>
+                  <th className="p-12px">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {auditLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-surface/50">
-                    <td className="p-3 text-muted-foreground font-mono text-11px">
+                    <td className="p-12px text-muted-foreground font-mono text-11px">
                       {log.timestamp}
                     </td>
-                    <td className="p-3 font-semibold text-foreground">
+                    <td className="p-12px font-semibold text-foreground">
                       {log.actor} ({log.role})
                     </td>
-                    <td className="p-3 text-foreground">{log.action}</td>
-                    <td className="p-3 text-muted-foreground">{log.target}</td>
-                    <td className="p-3">
-                      <span className="bg-success/15 text-success border border-success/30 px-2 py-0.5 rounded text-10px font-semibold">
+                    <td className="p-12px text-foreground">{log.action}</td>
+                    <td className="p-12px text-muted-foreground">{log.target}</td>
+                    <td className="p-12px">
+                      <span className="bg-success/15 text-success border border-success/30 px-8px py-2px rounded text-10px font-semibold">
                         {log.status}
                       </span>
                     </td>

@@ -39,20 +39,20 @@ export default function WhatSetsUsApartSection() {
   const isTopRow = (index: number) => index < 3;
 
   return (
-    <section ref={ref} className="py-10">
-      <div className="max-w-[1600px] mx-auto px-6">
+    <section ref={ref} className="py-40px">
+      <div className="max-w-1600px mx-auto px-24px">
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-6xl mb-16"
+          className="text-6xl mb-64px"
         >
           What sets us apart
         </motion.h2>
 
         {/* Top Divider (only reacts to first row) */}
-        <div className="grid grid-cols-3 mb-7">
+        <div className="grid grid-cols-3 mb-28px">
           {[0, 1, 2].map((col) => (
             <div
               key={col}
@@ -66,7 +66,7 @@ export default function WhatSetsUsApartSection() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-48px gap-y-64px">
           {cards.map((card, i) => (
             <motion.div
               key={card.title}
@@ -89,7 +89,7 @@ export default function WhatSetsUsApartSection() {
               transition={{ duration: 0.5, delay: 0.1 * i }}
               className="group"
             >
-              <h3 className="text-4xl text-gray-500 group-hover:text-black transition-colors mb-4">
+              <h3 className="text-4xl text-gray-500 group-hover:text-black transition-colors mb-16px">
                 {card.title}
               </h3>
 
@@ -99,7 +99,7 @@ export default function WhatSetsUsApartSection() {
         </div>
 
         {/* Bottom Divider (only reacts to second row) */}
-        <div className="grid grid-cols-3 mt-7">
+        <div className="grid grid-cols-3 mt-28px">
           {[0, 1, 2].map((col) => (
             <div
               key={col}

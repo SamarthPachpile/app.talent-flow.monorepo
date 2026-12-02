@@ -44,23 +44,23 @@ export const StageStepper: React.FC<StageStepperProps> = ({
   };
 
   return (
-    <div className="bg-card border border-border rounded-lg p-5 mb-6 shadow-card font-sans">
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-card border border-border rounded-lg p-20px mb-24px shadow-card font-sans">
+      <div className="flex items-center justify-between mb-16px">
         <div>
-          <h2 className="text-xl font-display font-normal text-foreground flex items-center gap-2">
+          <h2 className="text-xl font-display font-normal text-foreground flex items-center gap-8px">
             <span>Onboarding Roadmap & Stage Tracker</span>
           </h2>
           <p className="text-xs text-muted-foreground">
             Track all 7 stages from application submission to laptop delivery & Day 1 orientation
           </p>
         </div>
-        <span className="hidden md:inline-block text-11px font-medium text-muted-foreground bg-surface px-2.5 py-1 rounded-md border border-border">
+        <span className="hidden md:inline-block text-11px font-medium text-muted-foreground bg-surface px-10px py-4px rounded-md border border-border">
           Click any stage to view details
         </span>
       </div>
 
       {/* Responsive Horizontal Stepper */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-10px">
         {stages.map((stage) => {
           const Icon = getStageIcon(stage.id);
           const isActive = stage.id === activeStageId;
@@ -72,7 +72,7 @@ export const StageStepper: React.FC<StageStepperProps> = ({
             <button
               key={stage.id}
               onClick={() => onSelectStage(stage.id)}
-              className={`relative text-left p-3 rounded-md border transition-colors duration-150 flex flex-col justify-between cursor-pointer group ${
+              className={`relative text-left p-12px rounded-md border transition-colors duration-150 flex flex-col justify-between cursor-pointer group ${
                 isActive
                   ? "bg-ember text-ember-foreground border-ember font-medium shadow-xs"
                   : isCompleted
@@ -85,9 +85,9 @@ export const StageStepper: React.FC<StageStepperProps> = ({
               }`}
             >
               {/* Top Row: Stage Step Number & Icon */}
-              <div className="flex items-center justify-between w-full mb-2">
+              <div className="flex items-center justify-between w-full mb-8px">
                 <div
-                  className={`size-6 rounded-md flex items-center justify-center font-bold text-xs ${
+                  className={`size-24px rounded-md flex items-center justify-center font-bold text-xs ${
                     isActive
                       ? "bg-ember-foreground text-ember"
                       : isCompleted
@@ -97,11 +97,11 @@ export const StageStepper: React.FC<StageStepperProps> = ({
                           : "bg-surface text-muted-foreground border border-border"
                   }`}
                 >
-                  {isCompleted ? <CheckCircle2 className="size-3.5" /> : stage.stepNumber}
+                  {isCompleted ? <CheckCircle2 className="size-14px" /> : stage.stepNumber}
                 </div>
 
                 <Icon
-                  className={`size-3.5 ${
+                  className={`size-14px ${
                     isActive
                       ? "text-ember-foreground"
                       : isCompleted
@@ -115,28 +115,28 @@ export const StageStepper: React.FC<StageStepperProps> = ({
 
               {/* Title & Short Details */}
               <div>
-                <div className="text-xs font-semibold leading-tight mb-1 truncate">
+                <div className="text-xs font-semibold leading-tight mb-4px truncate">
                   {stage.shortTitle}
                 </div>
 
                 {/* Status pill badge */}
                 {isCompleted && (
-                  <span className="text-10px font-semibold text-success bg-success/10 px-1.5 py-0.5 rounded-xs inline-block">
+                  <span className="text-10px font-semibold text-success bg-success/10 px-6px py-2px rounded-xs inline-block">
                     Done
                   </span>
                 )}
                 {isActionRequired && (
-                  <span className="text-10px font-semibold text-warning-foreground bg-warning/20 px-1.5 py-0.5 rounded-xs inline-block border border-warning/30">
+                  <span className="text-10px font-semibold text-warning-foreground bg-warning/20 px-6px py-2px rounded-xs inline-block border border-warning/30">
                     Action Required
                   </span>
                 )}
                 {isInProgress && (
-                  <span className="text-10px font-semibold text-ember bg-ember/10 px-1.5 py-0.5 rounded-xs inline-block">
+                  <span className="text-10px font-semibold text-ember bg-ember/10 px-6px py-2px rounded-xs inline-block">
                     In Progress
                   </span>
                 )}
                 {stage.status === "pending" && (
-                  <span className="text-10px font-medium text-muted-foreground bg-surface px-1.5 py-0.5 rounded-xs inline-block border border-border">
+                  <span className="text-10px font-medium text-muted-foreground bg-surface px-6px py-2px rounded-xs inline-block border border-border">
                     Upcoming
                   </span>
                 )}

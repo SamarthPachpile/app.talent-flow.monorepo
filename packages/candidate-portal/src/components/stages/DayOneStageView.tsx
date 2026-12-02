@@ -30,20 +30,20 @@ export const DayOneStageView: React.FC<DayOneStageViewProps> = ({ dayOne, candid
   };
 
   return (
-    <div className="space-y-5 font-sans">
+    <div className="space-y-20px font-sans">
       {/* Header */}
-      <div className="bg-card border border-border rounded-lg p-5 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-card border border-border rounded-lg p-20px shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-16px">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-success/10 text-success text-xs font-semibold border border-success/20 flex items-center gap-1">
-              <Rocket className="size-3.5" />
+          <div className="flex items-center gap-8px">
+            <span className="px-10px py-2px rounded-full bg-success/10 text-success text-xs font-semibold border border-success/20 flex items-center gap-4px">
+              <Rocket className="size-14px" />
               <span>Day 1 Readiness · {progressPercent}% Ready</span>
             </span>
             <span className="text-xs text-muted-foreground">
               Target Start: {candidate.targetStartDate}
             </span>
           </div>
-          <h2 className="text-2xl font-display font-normal text-foreground mt-1">
+          <h2 className="text-2xl font-display font-normal text-foreground mt-4px">
             Team Orientation & First Day Schedule
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -53,14 +53,14 @@ export const DayOneStageView: React.FC<DayOneStageViewProps> = ({ dayOne, candid
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-20px">
         {/* Left Column: Onboarding Buddy & Pre-boarding Checklist */}
-        <div className="lg:col-span-2 space-y-5">
+        <div className="lg:col-span-2 space-y-20px">
           {/* Onboarding Buddy Card */}
-          <div className="bg-card border border-border rounded-lg p-5 shadow-card space-y-3">
+          <div className="bg-card border border-border rounded-lg p-20px shadow-card space-y-12px">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-ember uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="size-3.5 text-ember" />
+              <span className="text-xs font-semibold text-ember uppercase tracking-wider flex items-center gap-6px">
+                <Sparkles className="size-14px text-ember" />
                 <span>Your Assigned Onboarding Buddy</span>
               </span>
               <span className="text-xs font-medium text-muted-foreground">
@@ -68,74 +68,74 @@ export const DayOneStageView: React.FC<DayOneStageViewProps> = ({ dayOne, candid
               </span>
             </div>
 
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-12px">
               <img
                 src={dayOne.buddy.avatarUrl}
                 alt={dayOne.buddy.name}
-                className="size-12 rounded-full object-cover ring-2 ring-ember/30"
+                className="size-48px rounded-full object-cover ring-2 ring-ember/30"
               />
               <div>
                 <h3 className="text-base font-display font-normal text-foreground">
                   {dayOne.buddy.name}
                 </h3>
                 <div className="text-xs text-ember font-medium">{dayOne.buddy.role}</div>
-                <p className="text-xs text-muted-foreground italic mt-1.5 bg-surface p-2.5 rounded-md border border-border">
+                <p className="text-xs text-muted-foreground italic mt-6px bg-surface p-10px rounded-md border border-border">
                   "{dayOne.buddy.welcomeNote}"
                 </p>
               </div>
             </div>
 
             {/* Quick Slack Message Input */}
-            <form onSubmit={handleSendBuddyMsg} className="flex items-center gap-2 pt-1">
+            <form onSubmit={handleSendBuddyMsg} className="flex items-center gap-8px pt-4px">
               <input
                 type="text"
                 value={buddyMessage}
                 onChange={(e) => setBuddyMessage(e.target.value)}
                 placeholder={`Send quick message to ${dayOne.buddy.name}...`}
-                className="flex-1 px-3.5 py-1.5 rounded-md bg-surface border border-border text-foreground text-xs focus:outline-none focus:border-ember"
+                className="flex-1 px-14px py-6px rounded-md bg-surface border border-border text-foreground text-xs focus:outline-none focus:border-ember"
               />
               <button
                 type="submit"
-                className="px-3.5 py-1.5 rounded-md bg-ember text-ember-foreground text-xs font-semibold flex items-center gap-1 transition-colors hover:bg-ember/90 cursor-pointer shadow-xs"
+                className="px-14px py-6px rounded-md bg-ember text-ember-foreground text-xs font-semibold flex items-center gap-4px transition-colors hover:bg-ember/90 cursor-pointer shadow-xs"
               >
-                <Send className="size-3.5" />
+                <Send className="size-14px" />
                 <span>Send</span>
               </button>
             </form>
           </div>
 
           {/* Pre-boarding Checklist */}
-          <div className="bg-card border border-border rounded-lg p-5 shadow-card space-y-3">
+          <div className="bg-card border border-border rounded-lg p-20px shadow-card space-y-12px">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-ember" />
+              <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-8px">
+                <CheckCircle2 className="size-16px text-ember" />
                 <span>Pre-boarding Task Checklist</span>
               </h3>
-              <span className="text-xs font-semibold text-foreground bg-surface px-2.5 py-0.5 rounded-full border border-border">
+              <span className="text-xs font-semibold text-foreground bg-surface px-10px py-2px rounded-full border border-border">
                 {completedCount} / {checklist.length} Completed
               </span>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-8px">
               {checklist.map((task) => (
                 <div
                   key={task.id}
                   onClick={() => toggleTask(task.id)}
-                  className={`p-3 rounded-md border transition-colors cursor-pointer flex items-center justify-between ${
+                  className={`p-12px rounded-md border transition-colors cursor-pointer flex items-center justify-between ${
                     task.completed
                       ? "bg-surface/50 border-border opacity-75"
                       : "bg-surface border-border hover:border-accent"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-10px">
                     <div
-                      className={`size-4 rounded border flex items-center justify-center ${
+                      className={`size-16px rounded border flex items-center justify-center ${
                         task.completed
                           ? "bg-success border-success text-success-foreground"
                           : "border-border"
                       }`}
                     >
-                      {task.completed && <CheckCircle2 className="size-3" />}
+                      {task.completed && <CheckCircle2 className="size-12px" />}
                     </div>
                     <div>
                       <div
@@ -155,25 +155,25 @@ export const DayOneStageView: React.FC<DayOneStageViewProps> = ({ dayOne, candid
         </div>
 
         {/* Right Column: First Day Schedule */}
-        <div className="space-y-5">
-          <div className="bg-card border border-border rounded-lg p-5 shadow-card space-y-3">
-            <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-2">
-              <Calendar className="size-4 text-ember" />
+        <div className="space-y-20px">
+          <div className="bg-card border border-border rounded-lg p-20px shadow-card space-y-12px">
+            <h3 className="text-lg font-display font-normal text-foreground flex items-center gap-8px">
+              <Calendar className="size-16px text-ember" />
               <span>Day 1 Schedule (August 15)</span>
             </h3>
 
-            <div className="space-y-2">
+            <div className="space-y-8px">
               {dayOne.firstDaySchedule.map((slot) => (
                 <div
                   key={slot.id}
-                  className="p-3 bg-surface rounded-md border border-border space-y-1"
+                  className="p-12px bg-surface rounded-md border border-border space-y-4px"
                 >
                   <div className="flex items-center justify-between text-11px">
-                    <span className="font-semibold text-ember flex items-center gap-1">
-                      <Clock className="size-3" />
+                    <span className="font-semibold text-ember flex items-center gap-4px">
+                      <Clock className="size-12px" />
                       <span>{slot.time}</span>
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-card text-muted-foreground font-medium border border-border text-10px">
+                    <span className="px-6px py-2px rounded bg-card text-muted-foreground font-medium border border-border text-10px">
                       {slot.meetingType}
                     </span>
                   </div>
